@@ -1,0 +1,46 @@
+// Icons use a common 24-unit grid and follow the button foreground.
+const paths = {
+  volume: 'M3 9H7L13 4V20L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',
+  mute: 'M3 9H7L13 4V20L7 15H3ZM17 10L21 14M21 10L17 14',
+  play: 'M7 4L20 12L7 20Z',
+  pause: 'M8 5V19M16 5V19',
+  back: 'M15 5L8 12L15 19',
+  next: 'M9 5L16 12L9 19',
+  close: 'M5 5L19 19M19 5L5 19',
+  gear: 'M9 4L10 2H14L15 4L18 4L21 8L19 11V13L21 16L18 20L15 20L14 22H10L9 20L6 20L3 16L5 13V11L3 8L6 4ZM15.5 12A3.5 3.5 0 1 1 8.5 12A3.5 3.5 0 1 1 15.5 12',
+  grid: 'M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z',
+  split:
+    'M10 15L15 10M10 17A3.5 3.5 0 1 1 3 17A3.5 3.5 0 1 1 10 17M21 7A3.5 3.5 0 1 1 14 7A3.5 3.5 0 1 1 21 7',
+  wave: 'M4.8 5Q-1 12 4.8 19M19.2 5Q25 12 19.2 19M8.3 8Q5 12 8.3 16M15.7 8Q19 12 15.7 16M13 12A1 1 0 1 1 11 12A1 1 0 1 1 13 12',
+  dash: 'M15 2L4 14H11L9 22L20 9H13Z',
+  ghost: 'M3 19V11A9 9 0 0 1 21 11V19Q19 22 16 18Q12 23 8 18Q5 22 3 19M9 10V12M15 10V12',
+  beacon: 'M7 20L9 7H15L17 20ZM8 7L12 2L16 7M3 7L1 5M21 7L23 5M11 14H13',
+  pull: 'M4 4H9V13A3 3 0 0 0 15 13V4H20V13A8 8 0 0 1 4 13ZM4 9H9M15 9H20',
+  ring: 'M20 12A8 8 0 1 1 4 12A8 8 0 1 1 20 12M2 12H6M18 12H22M12 2V6M12 18V22',
+  shield: 'M12 2L21 6Q21 17 12 22Q3 17 3 6ZM8 12L11 15L16 9',
+  grow: 'M12 4V20M4 12H20M4 4L6 6M18 6L20 4M4 20L6 18M18 18L20 20',
+  trail: 'M4 20C4 11 15 13 15 4M10 21C10 15 21 14 21 6M3 12Q9 10 9 3',
+  home: 'M3 11L12 3L21 11M6 10V21H18V10M11 21V15H13V21',
+  sprout: 'M12 21V12Q12 4 21 4Q21 13 12 13M12 16Q2 16 3 7Q12 7 12 16',
+  spark: 'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
+  slow: 'M4 5L12 12L20 5M4 13L12 20L20 13',
+  heart: 'M12 21L4 13C-2 7 6 -1 12 6C18 -1 26 7 20 13Z',
+  trophy: 'M6 3H18V9Q18 16 12 16Q6 16 6 9ZM6 5H2Q2 12 6 12M18 5H22Q22 12 18 12M12 16V21M8 21H16',
+  warn: 'M12 3L22 20H2ZM12 10V13M12 16V16.5',
+};
+export const powerIcons = ['wave', 'dash', 'ghost', 'beacon', 'pull', 'ring'];
+export const evoIcons = [
+  'dash',
+  'trail',
+  'shield',
+  'pull',
+  'home',
+  'sprout',
+  'spark',
+  'wave',
+  'split',
+  'slow',
+  'beacon',
+  'heart',
+];
+export const icon = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + paths[k] + '"/></svg>';
