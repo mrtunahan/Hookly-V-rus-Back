@@ -14,7 +14,9 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `veri.js` | Bütün sayılar, metinler, haritalar, ruhlar, evrimler |
 | `dunya.js` | Kurallar ve rakipler (ekrandan habersiz, Node'da da çalışır) |
 | `sanat.js` | Bütün çizimler ve zemin dokuları (resim dosyası yok, hepsi kodla çizilir) |
-| `cizim.js` | WebGL 2 çizim motoru |
+| `cizim.js` | WebGL 2 çizim motoru: ışıktan sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `oyun.js` | Menü, kamera, giriş, ses, döngü |
+
+**Görüntü nasıl çalışır:** Her sürünün beş tonlu bir paleti vardır (`sanat.js`, `TONE`). Resimler renk değil açıklık bilgisi taşır, rengi paletten alır; böylece aynı çizim sekiz sürüde ve uyuyan hâlinde kullanılır. Her resmin yanında yüzey yönü de saklanır, geçen sürünün ışığı bitkiye doğru taraftan vurur. Yavaş telefonda önce çözünürlük, sonra parlama ve iz, en son sürüdeki parça sayısı düşer (`oyun.js`, `adapt`).
 
 Açmak için klasörü herhangi bir statik sunucuyla sun. `#debug` ile `window.__isik` açılır. Yalnızca Türkçe; oyuna alınırsa 6 dil, kayıt ve ses kuralları (`AGENTS.md`) ayrıca uygulanmalı.
