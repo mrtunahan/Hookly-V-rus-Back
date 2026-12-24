@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Sürü Avı</title>
+<meta name="claude:search" content="A survivor-style arcade game on a bounded arena with a minimap, rocks, trap zones, falling strikes and power shrines: steer a captain with one thumb while they fire on their own at waves of illustrated creatures. Pick one of three power cards on each level-up, open elite chests and face a map boss at the five-minute mark. Twenty-five maps unlocked one by one, five captains per map with different starting weapons, and permanent upgrades bought with gold.">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="floor"></div>
+<canvas id="cv"></canvas>
+
+<div id="hud">
+  <div id="xpbar"><div id="xpfill"></div><span id="lvl">Sv 1</span></div>
+  <div id="hrow">
+    <div><canvas id="mini" width="96" height="96"></canvas><div id="where"></div></div>
+    <div class="runClock">
+      <div id="timer">0:00</div>
+      <div id="bossbar"><b id="bossName">Boss</b><div><i id="bossFill"></i></div></div>
+    </div>
+    <div class="rcol"><button id="pauseBtn" aria-label="Duraklat" data-tl="pause">❚❚</button><div class="pill">💀 <span id="kills">0</span></div><div class="pill">🪙 <span id="gold">0</span></div></div>
+  </div>
+  <div id="buffs"></div>
+  <div id="weps"></div>
+</div>
+<div id="banner"></div>
+
+<div id="menu" class="ov on">
+  <header id="menuBar">
+    <div class="brand"><h1 class="big" id="brandName">Sürü Avı</h1></div>
+    <div class="wallet"><div id="purse">🪙 <span id="purseN">0</span></div></div>
+  </header>
+  <div class="menuBody">
+    <section>
+      <div class="lab"><span data-t="map">Harita</span> <small id="mapCount"></small></div>
+      <div class="maps" id="maps"></div>
+      <div id="mapInfo"></div>
+      <div id="best"></div>
+    </section>
+    <section>
+      <div class="lab" data-t="cap">Kaptan</div>
+      <div id="capInfo"></div>
+      <div class="caps" id="caps"></div>
+      <button class="btn" id="playBtn">OYNA</button>
+      <button class="btn alt" id="shopBtn" data-t="upg">⬆️ Geliştir</button>
+    </section>
+  </div>
+</div>
+
+<div id="shop" class="ov">
+  <h1 class="big" data-t="shop_h">Geliştir</h1>
+  <div class="sub"><span data-t="shop_sub">Kalıcı güçler · her turda geçerli · 🪙 </span><b id="shopGold">0</b></div>
+  <div class="cards" id="ups"></div>
+  <div class="stack"><button class="btn alt" id="shopClose" data-t="close">Kapat</button></div>
+</div>
+
+<div id="lvup" class="ov">
+  <h1 class="big" data-t="lvup">SEVİYE ATLADIN!</h1>
+  <div class="sub" data-t="pick">Bir güç seç</div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<div id="pause" class="ov">
+  <div class="pauseMark" aria-hidden="true">❚❚</div>
+  <h1 class="big" data-t="paused">Duraklatıldı</h1>
+  <div class="stack">
+    <button class="btn" id="resumeBtn" data-t="resume">Devam</button>
+    <button class="btn alt" id="quitBtn" data-t="menu">Ana menü</button>
+  </div>
+</div>
+
+<div id="over" class="ov">
+  <h1 class="big" id="overTitle">Yenildin!</h1>
+  <div class="sub" id="overSub"></div>
+  <div class="stats" id="overStats"></div>
+  <div class="stack">
+    <button class="btn ad" id="reviveBtn" data-t="revive">▶ Reklam izle, canlan</button>
+    <button class="btn ad" id="x2Btn">▶ x2</button>
+    <button class="btn" id="againBtn" data-t="again">Tekrar oyna</button>
+    <button class="btn alt" id="homeBtn" data-t="menu">Ana menü</button>
+  </div>
+</div>
+
+<div id="loading" role="status"><h1 class="big" id="loadName">Sürü Avı</h1><span data-t="loading">Yükleniyor…</span></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="screens.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

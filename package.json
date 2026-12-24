@@ -1,0 +1,25 @@
+{
+  "name": "suru-avi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sürü Avı: tek parmakla kaptanını yönet, yaratık sürülerine karşı hayatta kal, boss'u devir.",
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tests/run-all.js",
+    "shots": "node tools/shots.js",
+    "bot": "node tools/survivor-bot.js",
+    "serve": "npx --yes http-server www -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^7.2.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.6.11",
+    "@revenuecat/purchases-capacitor": "^11.3.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
