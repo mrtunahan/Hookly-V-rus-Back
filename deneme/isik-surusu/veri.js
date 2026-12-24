@@ -33,7 +33,7 @@ const MAPS = [
     flow(x, y){ const d = Math.hypot(x, y) || 1; if (Math.abs(d - 1080) > 105 || MAPS[3].edge(x, y) > 10) return null; return [-y / d * 230 - x / d * (d - 1080) * .8, x / d * 230 - y / d * (d - 1080) * .8]; },
     marks:[{ x:0, y:0 }, ...[1, 2, 3, 4, 5, 6].filter(i => i % 2 === 0).map(i => ({ x:ISLES[i].x, y:ISLES[i].y }))],
     sleep:['#7f86b8', '#a9b0da', '#eceefc'], stone:['#6b5876', '#fff8ee'], sky:['#5f7fd6', '#ffd8cf'], rock:['#6f6aa8', '#d9c3d8'] },
-  { id:'sehir', name:'Uyuyan Şehir', rule:'Caddelerde %30 daha hızlısın. Kuleler ise yolunu keser.', mark:'Enerji kulesi', cliff:70, edge:(x, y) => 1400 - hex(x, y),
+  { id:'sehir', name:'Uyuyan Şehir', rule:'Caddelerde %30 daha hızlısın. Kuleler ise yolunu keser.', mark:'Enerji kulesi', cliff:70, edge:(x, y) => Math.min(1400 - hex(x, y), 1505 - Math.hypot(x, y)), // the corners are rounded: the ground picture ends at 1570
     road(x, y){ const h = hex(x, y); if (Math.abs(h - 480) < 42 || Math.abs(h - 960) < 42) return true; if (h < 150) return true; const a = ((Math.atan2(y, x) * 180 / Math.PI + 360) % 60) - 30; return Math.abs(Math.sin(a * Math.PI / 180) * Math.hypot(x, y)) < 42; },
     walls:[0, 60, 120, 180, 240, 300].flatMap(a => [{ ...at(a - 13, 735), r:62 }, { ...at(a + 13, 735), r:62 }, { ...at(a, 300), r:44 }, { ...at(a - 16, 1215), r:66 }, { ...at(a, 1190), r:70 }, { ...at(a + 16, 1215), r:66 }]),
     marks:[{ x:0, y:0 }, at(30, 1108), at(150, 1108), at(270, 1108)],
