@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Işık Sürüsü</title>
+<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a swarm of light creatures that flies in the shape of an animal. Pick one of five worlds and one of six swarm spirits, each with its own power. Drag to fly fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the swarm passes turns from grey to colour; after three minutes the swarm that woke the most land wins against seven computer-run rivals.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Oyun alanı"></canvas>
+<div id="fade" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="share" role="img" aria-label="Dünyanın paylaşımı"></div>
+  <div class="top">
+    <canvas id="mini" width="184" height="184" aria-label="Dünya haritası"></canvas>
+    <div class="mid"><b id="clock">3:00</b><span id="mine">%0</span><i id="xp" role="img" aria-label="Sonraki evrime kalan"><u></u></i></div>
+    <button id="snd" aria-label="Sesi kapat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg></button>
+  </div>
+  <p id="msg" role="status"></p>
+  <button id="split" aria-label="Sürüyü böl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="16" r="4"/><circle cx="17" cy="8" r="4"/><path d="M10 13.500l4-3"/></svg><span>Böl</span></button>
+  <button id="power"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
+</div>
+
+<section id="evo" hidden aria-labelledby="evoT"><h2 id="evoT">Sürün evrimleşiyor</h2><div id="cards"></div></section>
+
+<main id="menu">
+  <h1>Işık Sürüsü</h1>
+  <div id="world">
+    <button id="prev" class="nav" aria-label="Önceki harita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div><h2 id="mapName"></h2><p id="mapRule"></p></div>
+    <button id="next" class="nav" aria-label="Sonraki harita"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div id="pick">
+    <div id="spirits" role="radiogroup" aria-label="Sürünün ruhu"></div>
+    <p id="spiritText"></p>
+    <button class="go" id="go">Başla</button>
+    <p class="note">Oynanabilir deneme. 7 rakip sürüyü bilgisayar yönetiyor.</p>
+  </div>
+</main>
+
+<section id="end" hidden aria-labelledby="endT">
+  <h2 id="endT"></h2>
+  <p id="endS"></p>
+  <ol id="rank"></ol>
+  <button class="go" id="again">Tekrar oyna</button>
+  <button class="plain" id="change">Harita ve sürü değiştir</button>
+</section>
+
+<p id="nogl" hidden>Bu cihazın tarayıcısı oyunun çizim motorunu (WebGL 2) açamadı. Güncel bir tarayıcıyla dene.</p>
+
+<script src="veri.js"></script>
+<script src="dunya.js"></script>
+<script src="sanat.js"></script>
+<script src="cizim.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>
