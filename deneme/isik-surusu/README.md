@@ -19,4 +19,6 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Görüntü nasıl çalışır:** Her sürünün beş tonlu bir paleti vardır (`sanat.js`, `TONE`). Resimler renk değil açıklık bilgisi taşır, rengi paletten alır; böylece aynı çizim sekiz sürüde ve uyuyan hâlinde kullanılır. Her resmin yanında yüzey yönü de saklanır, geçen sürünün ışığı bitkiye doğru taraftan vurur. Yavaş telefonda önce çözünürlük, sonra parlama ve iz, en son sürüdeki parça sayısı düşer (`oyun.js`, `adapt`).
 
+Harita, arayüz ve karakter görselleri: `docs/inceleme/isik-surusu/`.
+
 Açmak için klasörü herhangi bir statik sunucuyla sun. `#debug` ile `window.__isik` açılır. Yalnızca Türkçe; oyuna alınırsa 6 dil, kayıt ve ses kuralları (`AGENTS.md`) ayrıca uygulanmalı.
