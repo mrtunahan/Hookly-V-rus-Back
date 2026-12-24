@@ -33,7 +33,7 @@ const SAYFA = {
 function ac(s){ if (acik === s || !s) return kapat(); const yeni = !acik; acik = s; $('#sayfa').hidden = !yeni; ciz(); $('#sayfa').hidden = false; $('#sayfa .ic').scrollTop = 0; kilit(); $('#sayfaX').focus({ preventScroll:true }); }
 function ciz(){ $('#sayfaT').textContent = SAYFA[acik][0]; $('#sayfa .ic').innerHTML = SAYFA[acik][1](); }
 function kapat(){ const b = acik && $(`[data-s=${acik}]`); acik = null; $('#sayfa').hidden = true; kilit(); if (b) b.focus({ preventScroll:true }); }
-function kilit(){ for (const q of ['#logo', '#vitrin', '#alt']) $(q).inert = !!acik; document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-expanded', b.dataset.s === acik)); const ust = !$('#perde').hidden || !$('#esles').hidden; for (const q of ['#lobi', '#sekme', '#sayfa']) $(q).inert = ust; }
+function kilit(){ for (const q of ['#logo', '#vitrin', '#alt']) $(q).inert = !!acik; document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-expanded', b.dataset.s === acik)); const ust = !$('#perde').hidden || !$('#esles').hidden; for (const q of ['#menu', '#sekme', '#sayfa']) $(q).inert = ust; }
 document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => ac(b.dataset.s)); $('#sayfaX').onclick = kapat; $('#gem').onclick = () => { if (acik !== 'etkinlikler') ac('etkinlikler'); };
 $('#sayfa .ic').onclick = async e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.yukselt){ const k = KAR[d.yukselt]; gem -= k.sv * 40; k.sv++; diz(); ust(); ciz(); zip($('#gem')); const y = $(`[data-yukselt="${k.i}"]`); zip(y.parentNode.firstChild); y.focus({ preventScroll:true }); haber(`${k.ad} artık seviye ${k.sv}`); }
@@ -55,7 +55,7 @@ $('#perde').onclick = e => { if (e.target === $('#perde') || e.target.closest('[
 async function ara(){ const no = ++arama, biz = $('#esles .biz'), siz = $('#esles .takim'), kisi = [[biz, 0, ad, [0, hero, 0]], [siz, 1, 'Poyraz', [0, 1, 0]], [biz, 1, 'Ada', [0, 5, 0]], [siz, 0, 'Mira', [0, 2, 0]], [siz, 2, 'Kuzey', [0, 4, 2]], [biz, 2, 'Nehir', [0, 4, 0]], [siz, 3, 'Defne', [0, 5, 0]], [biz, 3, 'Atlas', [0, 3, 0]]].slice(0, mod ? 8 : 6), of = kisi.length; for (const t of [biz, siz]) t.innerHTML = '<div><span></span>?</div>'.repeat(of / 2); $('#esles').hidden = false; kilit(); $('#vazgec').textContent = 'Vazgeç'; $('#vazgec').focus({ preventScroll:true });
   for (let i = 0; i < of; i++){ if (i) await wait(420 + Math.random() * 380); if (no !== arama) return; const [t, s, n, f] = kisi[i]; t.children[s].innerHTML = `<span>${face(f)}</span>${esc(n)}`; $('#eslesT').textContent = 'Oyuncular aranıyor'; $('#esles p').textContent = `${MOD[mod].ad} · ${i + 1}/${of} hazır`; }
   await wait(500); if (no !== arama) return; $('#eslesT').textContent = 'Maç bulundu!'; $('#esles p').textContent = 'Oyunda burada maç başlayacak.'; $('#vazgec').textContent = 'Ana ekrana dön'; }
-$('#oyna').onclick = ara; $('#vazgec').onclick = () => { arama++; $('#esles').hidden = true; kilit(); $(acik ? '#sayfaX' : '#oyna').focus({ preventScroll:true }); };
+$('#go').onclick = ara; $('#vazgec').onclick = () => { arama++; $('#esles').hidden = true; kilit(); $(acik ? '#sayfaX' : '#go').focus({ preventScroll:true }); };
 addEventListener('keydown', e => { if (e.code !== 'Escape') return; if (!$('#esles').hidden) $('#vazgec').click(); else if (!$('#perde').hidden) indir(); else if (acik) kapat(); });
 diz(); ust(); kilit();
 }

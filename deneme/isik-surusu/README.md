@@ -18,19 +18,21 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `sanat.js` | Kodla çizilen her şey: bitkiler, evler, anıtlar, zemin, yavru mikroplar, sürü paletleri |
 | `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `giris.js`, `video/` | Giriş filmi: `giris-dikey.mp4` (telefon), `giris-yatay.mp4` (yan tutulan telefon, bilgisayar) |
-| `sahne.js` | Menüdeki büyük karakter, yavruları ve gücünün küçük gösterisi |
-| `oyun.js` | Menü, ayarlar, kamera, giriş, ses, döngü |
-| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, Bulut Adaları tablosu |
+| `ana.js`, `lobi.css` | Ana ekran: vitrin, profil, mod ve harita, ayarlar, dört sekme |
+| `oyun.js` | Tur ekranları, ayarların kaydı, kamera, dokunma, ses, döngü |
+| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş harita yan yana) |
+| `yazi.css` | Yazı tipi, tek dosya |
+| `lobi.html`, `lobi.js` | Dört sekmenin dolu hâlini gösteren tıklanabilir taslak, oyuna bağlı değil |
 
 **Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.
 
 **Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
 
-**Ana ekran tasarımı:** `lobi.html`, `lobi.css`, `lobi.js`. Oyuna bağlı değildir; tıklanabilen bir taslaktır. Ad, puan, fiyat ve görevler örnektir, hiçbir şey kaydedilmez, maç başlamaz.
+**Ana ekran:** Çalışanlar: karakter, harita, ad, avatar, ayarlar ve OYNA. Oyunda henüz olmayanların yeri hazır, içleri "Yakında" der: Sıralama, Çevrimiçi, Atölye, Etkinlikler, Işık Koşusu 3v3, müzik. Seviye (1), canlar (5) ve VirusGem (0) herkeste aynıdır, `ana.js` başında durur ve hiçbir şeyi etkilemez. Kayıt anahtarları: `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz`.
 
-**Giriş filmi:** 10 saniye. İlk açılışta kendiliğinden oynar, sonra Ayarlar'daki "Giriş filmini izle" ile açılır; "Geç" düğmesi hep vardır. Tarayıcı sesi ilk dokunuşa kadar engellerse film sessiz başlar. Dosya gelmez ya da takılırsa doğrudan menü açılır, sistemde hareket azaltma açıksa kendiliğinden oynamaz. Yalnızca ekrana uyan dosya indirilir (1,8 MB). Dikey dosya aynı filmin karakterleri izleyen kadrajıdır; üst ve alt boşluk sahnenin kendi renkleriyle dolar. Sondaki logo filmin içinde değil, sayfanın üstündedir.
+**Taslak:** `lobi.html` dört sekmenin dolu hâlini ve eşleşme ekranını gösterir. Ad, puan, fiyat ve görevler örnektir, hiçbir şey kaydedilmez, maç başlamaz.
 
-**Menü arkası:** Haritanın `scene` alanında bir tablo varsa menüde o görünür (şimdilik yalnızca Bulut Adaları). Yoksa haritanın kendi dünyası canlı döner.
+**Giriş filmi:** 10 saniye. İlk açılışta kendiliğinden oynar, sonra Ayarlar'daki "Giriş filmini izle" ile açılır; "Geç" düğmesi hep vardır. Tarayıcı sesi ilk dokunuşa kadar engellerse film sessiz başlar. Dosya gelmez ya da takılırsa doğrudan ana ekran açılır, sistemde hareket azaltma açıksa kendiliğinden oynamaz. Yalnızca ekrana uyan dosya indirilir (1,8 MB). Dikey dosya aynı filmin karakterleri izleyen kadrajıdır; üst ve alt boşluk sahnenin kendi renkleriyle dolar. Sondaki logo filmin içinde değil, sayfanın üstündedir.
 
 **Görüntü nasıl çalışır:** Her rengin beş tonlu bir paleti vardır (`sanat.js`, `TONE`). Kodla çizilen resimler renk değil açıklık bilgisi taşır, rengi paletten alır; böylece aynı çizim sekiz sürüde ve uyuyan hâlinde kullanılır. Her resmin yanında yüzey yönü de saklanır, geçen sürünün ışığı bitkiye doğru taraftan vurur. Yavaş telefonda önce çözünürlük, sonra parlama ve iz, en son sürüdeki parça sayısı düşer (`oyun.js`, `adapt`). Ayarlardaki "Sade görüntü" doğrudan en hafif basamağı açar.
 
