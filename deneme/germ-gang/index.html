@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#21112f" />
+    <title>Germ Gang</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="board"></canvas>
+    <main id="menu">
+      <div class="brand">
+        <button class="round" id="sound" data-icon="volume"></button>
+        <h1 aria-label="Germ Gang"><b>Germ</b><b>Gang</b></h1>
+        <button class="round" data-icon="gear" id="settings" data-label="settings"></button>
+      </div>
+      <div class="tray">
+        <div class="world">
+          <button id="prev" data-icon="back" data-label="previous" class="round"></button>
+          <button id="gallery" data-label="map"><i data-icon="grid"></i><strong></strong></button>
+          <button id="next" data-icon="next" data-label="next" class="round"></button>
+        </div>
+        <div id="leaders" role="group" data-label="pick"></div>
+        <div id="bio"></div>
+        <button class="play" id="start"><span data-i="start"></span><i data-icon="play"></i></button>
+      </div>
+    </main>
+    <section id="hud" hidden>
+      <div id="strip"></div>
+      <div id="top">
+        <canvas id="mini" width="184" height="184" data-label="map"></canvas>
+        <div class="score">
+          <strong id="clock"></strong><b id="rank"></b>
+          <div id="growth"><i></i></div>
+        </div>
+        <button id="pause" class="round" data-icon="pause" data-label="pause"></button>
+      </div>
+      <div id="message" role="status" hidden></div>
+      <div id="items"></div>
+      <div id="actions">
+        <button id="split"><i data-icon="split"></i><span data-i="split"></span></button>
+        <button id="power"></button>
+      </div>
+      <output id="meter" hidden></output>
+    </section>
+    <dialog id="modal"><div id="panel"></div></dialog>
+    <div id="loading">
+      <b>Germ Gang</b>
+      <div></div>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
