@@ -50,7 +50,9 @@ Tarayıcıda `http://localhost:8080` adresini aç. Sonuna `#debug` eklersen test
 | `tests/` | Otomatik testler (Playwright) |
 | `tools/` | Derleme, ekran görüntüsü, denge botu |
 
-`android/` ve `ios/` henüz yok; uygulama kimliği kesinleşince oluşturulacak.
+| `android/`, `ios/` | Capacitor projeleri. Paket kimliği `com.mrtunahan.suruavi` (değiştirilemez). |
+
+**Telefonda denemek (Android):** her `main` gönderiminde GitHub Actions "Test APK" iş akışı bir deneme APK'sı üretir; çalışmanın sayfasındaki *Artifacts* bölümünden `suru-avi-test-apk` indirilir. Simge ve açılış ekranı henüz Capacitor'ın varsayılanları. AdMob için şimdilik Google'ın örnek uygulama kimliği kullanılıyor (`AndroidManifest.xml`, `Info.plist`); yayından önce oyunun kendi kimliğiyle değiştirilmeli.
 
 ## Ortak çalışma
 

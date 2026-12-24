@@ -1,0 +1,11 @@
+{
+  "appId": "com.mrtunahan.suruavi",
+  "appName": "Sürü Avı",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#120d0a"
+  },
+  "ios": {
+    "backgroundColor": "#120d0a"
+  }
+}

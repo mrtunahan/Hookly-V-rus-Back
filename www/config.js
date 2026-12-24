@@ -5,7 +5,7 @@
 window.GAME_CONFIG = {
   NAME: 'Sürü Avı',                // shown in the menu, loading screen and settings
   IOS_APP_ID: '',                  // App Store numeric ID, for the update prompt
-  ANDROID_ID: '',                  // package ID, e.g. com.mrtunahan.suruavi
+  ANDROID_ID: 'com.mrtunahan.suruavi',  // package ID (same as capacitor.config.json; cannot change after release)
   PRIVACY_URL: '',                 // privacy policy page (required by the stores before release)
   API_SERVER: '',                  // statistics, error reports, update check, cloud backup
   ADMOB_IOS: { interstitial:'', reward:'' },

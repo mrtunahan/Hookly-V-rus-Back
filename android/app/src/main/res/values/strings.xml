@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sürü Avı</string>
+    <string name="title_activity_main">Sürü Avı</string>
+    <string name="package_name">com.mrtunahan.suruavi</string>
+    <string name="custom_url_scheme">com.mrtunahan.suruavi</string>
+</resources>

@@ -8,7 +8,10 @@
     "test": "node tests/run-all.js",
     "shots": "node tools/shots.js",
     "bot": "node tools/survivor-bot.js",
-    "serve": "npx --yes http-server www -p 8080 -c-1"
+    "serve": "npx --yes http-server www -p 8080 -c-1",
+    "sync": "npm run build && npx cap sync",
+    "android": "npx cap open android",
+    "ios": "npx cap open ios"
   },
   "dependencies": {
     "@capacitor-community/admob": "^7.2.0",
