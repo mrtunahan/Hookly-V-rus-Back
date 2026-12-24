@@ -4,49 +4,37 @@ Oyunun eski adı Işık Sürüsü. Klasör adları aynı kaldı.
 
 Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü görünümünü gösterir. Sürü Avı'nın kendi ekranları değildir.
 
-Görüntülerin hepsi oyunun kendi çizimidir. Oyun resim dosyası kullanmaz: haritalar, bitkiler ve karakterler kodla çizilir. Buradaki dosyalar bakmak içindir, oyun bunları yüklemez.
+Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz paketinden gelir (`deneme/isik-surusu/resim/`). Haritalar, bitkiler, yavru mikroplar ve ışık kodla çizilir. Buradaki dosyalar bakmak içindir, oyun bunları yüklemez.
 
-![Bütün yüzler](karakterler/yuzler-tumu.webp)
+![Karakterler ve ikiz renkleri](karakterler/karakterler-tumu.webp)
 
 ## Klasörler
 
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `evrim-secimi`, `tur-sonu`. Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
-| `arayuz/ikonlar/` | 22 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (4 düğme). Oyunda rengi `currentColor` belirler |
-| `karakterler/yuz/` | 6 ruh × 8 renk, 504×504, saydam zemin: `<ruh>-<renk>.webp` |
-| `karakterler/` | `suru-*-ucarken`, `suru-*-toplanmis`: sürünün hayvan biçimi. `guc-*`: güç kullanılırken |
+| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `evrim-secimi`, `tur-sonu`, `ayarlar`. Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
+| `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
+| `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
 Kuşbakışı uyanık ve uyuyan resimler aynı açıdandır, ama ağaç ve ev gibi süsler her turda yeniden dağıldığı için birebir örtüşmez.
 
-## Ruhlar ve güçleri
+## Karakterler, güçleri ve renkleri
 
-| Dosya adı | Ruh | Güç |
-|---|---|---|
-| `kirlangic` | Kırlangıç | Kuyruklu yıldız |
-| `balina` | Balina | Işık dalgası |
-| `baykus` | Baykuş | Görünmezlik |
-| `kaplumbaga` | Kaplumbağa | Fener |
-| `denizanasi` (kodda `deniz`) | Denizanası | Çekim |
-| `ejder` | Ejder | Çember |
+Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü olduğu için iki karakter iki kez çıkar, ikincisi Gece ya da Çimen rengini alır. Beş ton: derin gölge, gölge, ana renk, ışık, ikinci renk (`sanat.js`, `TONE`).
 
-## Renkler
+| Karakter | Kodda | Güç | Yavruların dizilişi | Derin | Gölge | Ana | Işık | İkinci |
+|---|---|---|---|---|---|---|---|---|
+| Fişek | `kirlangic` | Kuyruklu yıldız | Kuyruklu yıldız | `#4a0d28` | `#b3222c` | `#f5483a` | `#ffc49c` | `#ffe07a` |
+| Şıpır | `balina` | Işık dalgası | Üç dalga | `#171862` | `#1f62cc` | `#2cb0f0` | `#c4f7ff` | `#ffa6dc` |
+| Puf | `baykus` | Görünmezlik | Etekli hayalet | `#2b0a56` | `#6826b6` | `#a058f0` | `#efccff` | `#ffcf6e` |
+| Lümen | `kaplumbaga` | Fener | Lamba ve ışınları | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
+| Çekçek | `deniz` | Çekim | Mıknatıs | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
+| Kıvıl | `ejder` | Çember | Halka | `#430e50` | `#b01f78` | `#f552a4` | `#ffc8e2` | `#fff39a` |
+| Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
+| Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Her sürünün beş tonu vardır: derin gölge, gölge, ana renk, ışık, ikinci renk (`sanat.js`, `TONE`). Oyuncu her zaman sarıdır.
-
-| Dosya adı | Oyundaki ad | Derin | Gölge | Ana | Işık | İkinci |
-|---|---|---|---|---|---|---|
-| `sari` | Sen | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
-| `mercan` | Mercan | `#3a0b40` | `#b51d50` | `#ff5550` | `#ffc59c` | `#ffe07a` |
-| `nane` | Nane | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
-| `buz` | Buz | `#171862` | `#1f62cc` | `#2cb0f0` | `#c4f7ff` | `#ffa6dc` |
-| `gece` | Gece | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
-| `menekse` | Menekşe | `#2b0a56` | `#6826b6` | `#a058f0` | `#efccff` | `#ffcf6e` |
-| `gul` | Gül | `#430e50` | `#ae2488` | `#f552ac` | `#ffc8e2` | `#fff39a` |
-| `cimen` | Çimen | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
-
-Arayüz: koyu zemin `#12121e`, yazı `#fffaf0`, soluk yazı `#c9cce0`, ana düğme `#ffc93c`, düğme altı `#b6750c`, düğme yazısı `#3a2207`. Yazı tipi Fredoka (lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz: koyu zemin `#170c33`, panel `#23143f`, kenar `#7f6db4`, yazı `#fffaf4`, soluk yazı `#cfc4ea`, altın düğme `#ffe765` → `#ffb01c`, düğme altı `#d9760d`, düğme yazısı `#3a1730`. Yazı tipi Fredoka (lisansı `deneme/isik-surusu/OFL.txt`).
 
 ## Görünümü değiştirmek için nereye bakmalı
 
@@ -54,16 +42,17 @@ Arayüz: koyu zemin `#12121e`, yazı `#fffaf0`, soluk yazı `#c9cce0`, ana düğ
 |---|---|
 | Menü, düğmeler, kartlar, yerleşim | `index.html`, `stil.css` |
 | Güç ve evrim ikonları | `oyun.js`, `ICON` |
-| Yüzler, bitkiler, evler, zemin, sürü paletleri | `sanat.js` (`FACE`, `TONE`) |
-| Işık, gölge, parlama, sürü gövdesi | `cizim.js` |
+| Menüdeki büyük karakter ve güç gösterisi | `sahne.js` (`SHOW`) |
+| Karakter resimleri, logo, menü tablosu | `resim/`; tablo için `veri.js` içinde haritanın `scene` alanı |
+| Yavrular, dizilişler, bitkiler, evler, zemin, paletler | `sanat.js` (`baby`, `HERD`, `TONE`) |
+| Lider, ışık, gölge, parlama, sürü gövdesi | `cizim.js` |
 | Metinler, haritalar, sayılar | `veri.js` |
 
 Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 
 ## Bilinen eksikler
 
-- Hızlı uçarken bazı hayvanlar, özellikle kırlangıç ve ejder, biçimini yitirip boncuk gibi dağılıyor (`suru-kirlangic-ucarken`, `suru-ejder-ucarken`).
-- Güç düğmesi dolarken beyaz yazı sarı zeminde zor okunuyor (`oyun-1-cayir`).
-- Tablette menü ve kart yazıları ekrana göre küçük kalıyor (`tablet-768x1024-*`).
+- Menü tablosu yalnızca Bulut Adaları için var. Öteki dört haritanın menüsünde haritanın kendi dünyası canlı döner; aynı tarzda tablo gelirse `scene` alanına eklemek yeter.
+- Liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz ve yüzü değişmez.
 - Gerçek telefonda akıcılık ölçülmedi.
 - Metinler yalnızca Türkçe. Ana oyuna alınırsa `AGENTS.md` içindeki 6 dil, kayıt ve akıcılık kuralları uygulanmalı.

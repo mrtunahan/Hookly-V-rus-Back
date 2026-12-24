@@ -5,21 +5,27 @@ Oyunun eski adı Işık Sürüsü. Klasör adı (`isik-surusu`) aynı kaldı. Bi
 Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. Derlemeye, mağaza sürümüne ve kayıtlara dokunmaz.
 
 - **Amaç:** 3 dakikada uyuyan dünyanın en büyük kısmını kendi rengine boyamak.
-- **Kontrol:** sürükle = uza ve hızlan, bırak = toplan ve 1,5 kat güçlen. Böl = sürünün yarısını fırlat. Büyük düğme = ruhunun gücü. Klavyede ok tuşları/WASD, boşluk (güç), E (böl), 1-2-3 (evrim).
+- **Kontrol:** sürükle = uza ve hızlan, bırak = toplan ve 1,5 kat güçlen. Böl = sürünün yarısını fırlat. Büyük düğme = karakterinin gücü. Klavyede ok tuşları/WASD, boşluk (güç), E (böl), 1-2-3 (evrim).
 - **5 harita:** Uyanan Çayır (ışık yağmuru), Mercan Derinliği (akıntılar), Kristal Mağara (duvarlar, geçitler), Bulut Adaları (rüzgâr, boşluk), Uyuyan Şehir (hızlı caddeler, kuleler).
-- **6 sürü ruhu:** Kırlangıç, Balina, Baykuş, Kaplumbağa, Denizanası, Ejder. Sürü seçilen hayvanın şeklinde uçar, her birinin ayrı gücü vardır.
+- **6 karakter:** Fişek (Kuyruklu yıldız), Şıpır (Işık dalgası), Puf (Görünmezlik), Lümen (Fener), Çekçek (Çekim), Kıvıl (Çember). Lider önde gider, yavruları gücünü anlatan bir biçimde çevresini sarar.
 - **12 evrim:** ışık topladıkça üç karttan biri seçilir. **Anıtlar:** yanında toplanınca uyanır, çevresini boyar ve ışık verir.
 - **Rakipler:** 7 sürü, hepsini bilgisayar yönetir; sunucu yoktur.
 
 | Dosya | İçinde |
 |---|---|
-| `veri.js` | Bütün sayılar, metinler, haritalar, ruhlar, evrimler |
+| `veri.js` | Bütün sayılar, metinler, haritalar, karakterler, renkler, evrimler |
 | `dunya.js` | Kurallar ve rakipler (ekrandan habersiz, Node'da da çalışır) |
-| `sanat.js` | Bütün çizimler ve zemin dokuları (resim dosyası yok, hepsi kodla çizilir) |
-| `cizim.js` | WebGL 2 çizim motoru: ışıktan sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
-| `oyun.js` | Menü, kamera, giriş, ses, döngü |
+| `sanat.js` | Kodla çizilen her şey: bitkiler, evler, anıtlar, zemin, yavru mikroplar, sürü paletleri |
+| `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
+| `sahne.js` | Menüdeki büyük karakter, yavruları ve gücünün küçük gösterisi |
+| `oyun.js` | Menü, ayarlar, kamera, giriş, ses, döngü |
+| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, Bulut Adaları tablosu |
 
-**Görüntü nasıl çalışır:** Her sürünün beş tonlu bir paleti vardır (`sanat.js`, `TONE`). Resimler renk değil açıklık bilgisi taşır, rengi paletten alır; böylece aynı çizim sekiz sürüde ve uyuyan hâlinde kullanılır. Her resmin yanında yüzey yönü de saklanır, geçen sürünün ışığı bitkiye doğru taraftan vurur. Yavaş telefonda önce çözünürlük, sonra parlama ve iz, en son sürüdeki parça sayısı düşer (`oyun.js`, `adapt`).
+**Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.
+
+**Menü arkası:** Haritanın `scene` alanında bir tablo varsa menüde o görünür (şimdilik yalnızca Bulut Adaları). Yoksa haritanın kendi dünyası canlı döner.
+
+**Görüntü nasıl çalışır:** Her rengin beş tonlu bir paleti vardır (`sanat.js`, `TONE`). Kodla çizilen resimler renk değil açıklık bilgisi taşır, rengi paletten alır; böylece aynı çizim sekiz sürüde ve uyuyan hâlinde kullanılır. Her resmin yanında yüzey yönü de saklanır, geçen sürünün ışığı bitkiye doğru taraftan vurur. Yavaş telefonda önce çözünürlük, sonra parlama ve iz, en son sürüdeki parça sayısı düşer (`oyun.js`, `adapt`). Ayarlardaki "Sade görüntü" doğrudan en hafif basamağı açar.
 
 Harita, arayüz ve karakter görselleri: `docs/inceleme/isik-surusu/`.
 
