@@ -13,7 +13,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `tur-sonu`, `ayarlar`. Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
+| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `tur-sonu`, `ayarlar`. `ana-ekran-1..7`: yeni ana ekran taslağı (henüz oyunda değil). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
 | `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -34,7 +34,7 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz: koyu zemin `#170c33`, panel `#23143f`, kenar `#7f6db4`, yazı `#fffaf4`, soluk yazı `#cfc4ea`, altın düğme `#ffe765` → `#ffb01c`, düğme altı `#d9760d`, düğme yazısı `#3a1730`. Yazı tipi Fredoka (lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz: koyu zemin `#170c33`, panel `#23143f`, kenar `#7f6db4`, yazı `#fffaf4`, soluk yazı `#cfc4ea`, altın düğme `#ffe765` → `#ffb01c`, düğme altı `#d9760d`, düğme yazısı `#3a1730`. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ## Görünümü değiştirmek için nereye bakmalı
 

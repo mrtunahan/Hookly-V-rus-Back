@@ -24,6 +24,10 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.
 
+**Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
+
+**Ana ekran tasarımı:** `lobi.html`, `lobi.css`, `lobi.js`. Oyuna bağlı değildir; tıklanabilen bir taslaktır. Ad, puan, fiyat ve görevler örnektir, hiçbir şey kaydedilmez, maç başlamaz.
+
 **Giriş filmi:** 10 saniye. İlk açılışta kendiliğinden oynar, sonra Ayarlar'daki "Giriş filmini izle" ile açılır; "Geç" düğmesi hep vardır. Tarayıcı sesi ilk dokunuşa kadar engellerse film sessiz başlar. Dosya gelmez ya da takılırsa doğrudan menü açılır, sistemde hareket azaltma açıksa kendiliğinden oynamaz. Yalnızca ekrana uyan dosya indirilir (1,8 MB). Dikey dosya aynı filmin karakterleri izleyen kadrajıdır; üst ve alt boşluk sahnenin kendi renkleriyle dolar. Sondaki logo filmin içinde değil, sayfanın üstündedir.
 
 **Menü arkası:** Haritanın `scene` alanında bir tablo varsa menüde o görünür (şimdilik yalnızca Bulut Adaları). Yoksa haritanın kendi dünyası canlı döner.
