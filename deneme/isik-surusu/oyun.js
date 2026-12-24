@@ -75,9 +75,12 @@ function whoosh(id){ const s = { kirlangic:[330, 1320, .45], balina:[220, 70, .9
 const wake = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }, buzz = ms => { try { set.titresim && navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 // settings: the round sound button is on two screens, everything else in the panel behind the gear
 function change(k){ set[k] = !set[k]; store.set('isik-' + k, set[k] ? '1' : '0'); settings(); if (k === 'ses' && set.ses) wake(); if (k === 'titresim') buzz(30); if (k === 'sade') plainer(); }
-function settings(){ for (const b of document.querySelectorAll('.snd')){ b.setAttribute('aria-pressed', set.ses); b.setAttribute('aria-label', set.ses ? 'Sesi kapat' : 'Sesi aç'); } for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-checked', set[b.dataset.set]); }
-for (const b of document.querySelectorAll('.snd')) b.onclick = () => change('ses'); for (const b of document.querySelectorAll('[data-set]')) b.onclick = () => change(b.dataset.set);
+function settings(){ for (const b of document.querySelectorAll('.snd:not(#introS)')){ b.setAttribute('aria-pressed', set.ses); b.setAttribute('aria-label', set.ses ? 'Sesi kapat' : 'Sesi aç'); } for (const b of document.querySelectorAll('[data-set]')) b.setAttribute('aria-checked', set[b.dataset.set]); }
+for (const b of document.querySelectorAll('.snd:not(#introS)')) b.onclick = () => change('ses'); for (const b of document.querySelectorAll('[data-set]')) b.onclick = () => change(b.dataset.set);
 const panel = on => { $('set').hidden = !on; $('menu').inert = on; $(on ? 'setOk' : 'gear').focus({ preventScroll:true }); }; $('gear').onclick = () => panel(true); $('setOk').onclick = () => panel(false); $('set').onclick = e => { if (e.target === $('set')) panel(false); }; addEventListener('keydown', e => { if (e.code === 'Escape' && !$('set').hidden) panel(false); });
+
+// the opening film: the menu under it waits, and both share the sound setting
+Intro.heard = on => { if (set.ses !== on) change('ses'); }; Intro.after = () => { $('menu').inert = false; }; $('menu').inert = Intro.on; $('again0').onclick = () => { panel(false); Intro.play(); $('menu').inert = true; $('skip').focus({ preventScroll:true }); }; if (!Draw) Intro.end();
 
 /* ---------- input: drag anywhere, or arrow keys / WASD, space for the power and E for the split ---------- */
 const input = { x:0, y:0 }, keys = {}; let stick = null; const cv = $('cv');
@@ -98,7 +101,7 @@ const TOP = Math.min(2, devicePixelRatio || 1), LEVELS = [TOP, ...[1.5, 1.1, .9]
 function plainer(){ plain = set.sade; level = plain ? LEVELS.length - 1 : 0; Draw.quality = plain ? Math.min(.9, TOP) : TOP; shown = plain ? 80 : 150; if (W) W.shown = shown; before = sum = cnt = 0; locked = false; } settings(); if (Draw && set.sade) plainer();
 function adapt(raw){ sum += clamp(raw, 0, .1); if (++cnt < 50) return; const avg = sum / cnt; sum = cnt = 0; if (locked || plain || window.__steady) return; if (before && avg > before * .93){ level = 0; Draw.quality = TOP; W.shown = shown = 150; locked = true; return; }
   if (avg < .0235 || shown < 100){ before = 0; return; } before = avg; if (level < LEVELS.length - 1){ level = Math.min(LEVELS.length - 1, level + (avg > .038 ? 2 : 1)); Draw.quality = LEVELS[level]; } else W.shown = shown = 80; }
-function frame(now){ requestAnimationFrame(frame); const raw = (now - last) / 1000, real = Math.max(0, Math.min(.034, raw)); last = now; if (raw > .5 || Draw.lost() || turning) return; // came back from the background
+function frame(now){ requestAnimationFrame(frame); const raw = (now - last) / 1000, real = Math.max(0, Math.min(.034, raw)); last = now; if (raw > .5 || Draw.lost() || turning || Intro.on) return; // came back from the background
   if (mode === 'menu') Hero.draw(real); if (mode === 'menu' && MAPS[mapI].scene) return; adapt(raw); // a painted picture covers the live world, so that rests
   const dt = offer && W.left > 4 ? real * .05 : real, me = W.teams[0]; me.ix = input.x; me.iy = input.y; if (mode !== 'end') W.step(dt); else { W.time += dt; for (const c of W.clusters){ c.vx = c.vy = 0; c.c = Math.min(1, c.c + dt); } } for (const c of W.clusters) Draw.flock(c, dt); for (const c of W.decoys) Draw.flock(c, dt); events();
   if (mode === 'play'){ if (!warned && W.left < 30){ warned = true; say('Son 30 saniye!', 1.6); } tips(); evolve(); if ((hudT -= real) <= 0){ hudT = .12; hud(); } if (W.left <= 0) finish(); } camera(real); Draw.frame(real, { air:mode !== 'end', labels:mode === 'play', stick:mode === 'play' && stick, ix:input.x, iy:input.y }); }

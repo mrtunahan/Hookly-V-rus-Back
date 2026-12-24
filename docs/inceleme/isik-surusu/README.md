@@ -13,7 +13,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `evrim-secimi`, `tur-sonu`, `ayarlar`. Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
+| `arayuz/` | Telefon ekranları (390×844): `menu-*`, `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `tur-sonu`, `ayarlar`. Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
 | `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -52,6 +52,7 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 
 ## Bilinen eksikler
 
+- Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
 - Menü tablosu yalnızca Bulut Adaları için var. Öteki dört haritanın menüsünde haritanın kendi dünyası canlı döner; aynı tarzda tablo gelirse `scene` alanına eklemek yeter.
 - Liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz ve yüzü değişmez.
 - Gerçek telefonda akıcılık ölçülmedi.

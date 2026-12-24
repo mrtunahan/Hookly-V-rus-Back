@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>Germ Gang</title>
-<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. Pick one of five worlds and one of six germ characters, each with its own power, shown big and animated in a purple and gold menu. Drag to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals.">
+<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. Pick one of five worlds and one of six germ characters, each with its own power, shown big and animated in a purple and gold menu. Drag to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
+<section id="intro" hidden aria-label="Giriş filmi">
+  <video id="film" playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
+  <img id="introT" src="resim/logo.webp" width="900" height="195" alt="">
+  <button id="introS" class="round snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+  <button id="skip">Geç<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
+</section>
+<script src="giris.js"></script>
+
 <canvas id="cv" aria-label="Oyun alanı"></canvas>
 <div id="scene" hidden aria-hidden="true"></div>
 
@@ -62,6 +70,7 @@
     <button role="switch" data-set="titresim"><span>Titreşim</span><i></i></button>
     <button role="switch" data-set="sade"><span>Sade görüntü<small>Telefon ısınırsa ya da oyun takılırsa aç.</small></span><i></i></button>
     <button class="go" id="setOk">Tamam</button>
+    <button class="plain" id="again0">Giriş filmini izle</button>
   </div>
 </section>
 
