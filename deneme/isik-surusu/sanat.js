@@ -1,4 +1,4 @@
-// Işık Sürüsü, art: every picture is drawn here once when a world opens. A picture is stored as three numbers per pixel instead of a colour:
+// Germ Gang, art: every picture is drawn here once when a world opens. A picture is stored as three numbers per pixel instead of a colour:
 // red = how light it is, green = takes the swarm's colour, blue = glows. The renderer turns that into the sleeping look, the awake look and all eight swarm colours.
 // Beside it goes a second picture with the direction every pixel faces, so that plants and faces catch the light of a passing swarm on the right side.
 'use strict';

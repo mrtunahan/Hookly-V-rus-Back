@@ -1,4 +1,4 @@
-// Işık Sürüsü, renderer (WebGL 2). Each frame: paint new ground → melt every swarm into one soft body → leave light trails → collect every light into a small light picture
+// Germ Gang, renderer (WebGL 2). Each frame: paint new ground → melt every swarm into one soft body → leave light trails → collect every light into a small light picture
 // → ground, shadows, plants, bodies, creatures, sparks into one bright picture → bloom → colours, rays and shock waves on the way to the screen.
 // Swarms really light the world: ground and plants read which way the light picture gets brighter and shade their bumps from there.
 'use strict';

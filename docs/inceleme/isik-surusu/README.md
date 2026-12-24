@@ -1,4 +1,6 @@
-# Işık Sürüsü: harita, arayüz ve karakter görselleri
+# Germ Gang: harita, arayüz ve karakter görselleri
+
+Oyunun eski adı Işık Sürüsü. Klasör adları aynı kaldı.
 
 Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü görünümünü gösterir. Sürü Avı'nın kendi ekranları değildir.
 

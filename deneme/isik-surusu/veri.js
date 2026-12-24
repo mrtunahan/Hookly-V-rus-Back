@@ -1,4 +1,4 @@
-// Işık Sürüsü, data: every number and text worth tuning. No drawing and no rules here.
+// Germ Gang, data: every number and text worth tuning. No drawing and no rules here.
 'use strict';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v, pick = a => a[Math.random() * a.length | 0];
 const ROUND = 180, R = 1500, CELL = 52, STRAYS = 300;      // seconds, world radius, land cell, free lights on the ground

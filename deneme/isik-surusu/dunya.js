@@ -1,4 +1,4 @@
-// Işık Sürüsü, rules: the world, the swarms, their powers and the rivals. Knows nothing about the screen, so it also runs in Node for balance checks.
+// Germ Gang, rules: the world, the swarms, their powers and the rivals. Knows nothing about the screen, so it also runs in Node for balance checks.
 // It leaves notes for the outside: ev (things that happened) and stamps (ground to paint).
 'use strict';
 const evoOf = (T, id) => T.evo[id] || 0;

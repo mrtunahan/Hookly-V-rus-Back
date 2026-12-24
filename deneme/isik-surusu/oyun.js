@@ -1,4 +1,4 @@
-// Işık Sürüsü: menu, camera, input, sound, messages and the loop. Rules are in dunya.js, pictures in sanat.js and cizim.js, numbers and texts in veri.js.
+// Germ Gang: menu, camera, input, sound, messages and the loop. Rules are in dunya.js, pictures in sanat.js and cizim.js, numbers and texts in veri.js.
 'use strict';
 {
 const $ = id => document.getElementById(id), store = { get:k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set:(k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };

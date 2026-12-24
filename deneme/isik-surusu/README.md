@@ -1,4 +1,6 @@
-# Işık Sürüsü (deneme)
+# Germ Gang (deneme)
+
+Oyunun eski adı Işık Sürüsü. Klasör adı (`isik-surusu`) aynı kaldı. Bir ara aynı adla `deneme/germ-gang` altında duran 3D görsel deneme bu oyun değildi, kaldırıldı.
 
 Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. Derlemeye, mağaza sürümüne ve kayıtlara dokunmaz.
 
