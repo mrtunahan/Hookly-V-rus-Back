@@ -44,14 +44,14 @@ function counting(dt){ const was = Math.ceil(count / BEAT); count -= dt; const n
 
 /* ---------- camera ---------- */
 let shake = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)');
-// 0 straight from above, then two lower ones. The end of a round always goes back up, to show the whole world
-const ANGLE = [0, .74, 1.06]; let angle = clamp(+store.get('isik-aci') | 0, 0, 2);
+// 0 straight from above, 1 and 2 lower and lower, 3 from above again but from much higher (HIGH), which shows more of the world. The end of a round always goes back up, to show the whole world
+const HIGH = 3, ANGLE = [0, .74, 1.06, 0]; let angle = clamp(+store.get('isik-aci') | 0, 0, 3);
 // choosing the camera happens over the same living world, so that every angle is seen before it is taken
-const ANGLES = [...$('acilar').children]; ANGLES.forEach((b, i) => b.onclick = () => { angle = i; store.set('isik-aci', i); told(); }); const told = () => ANGLES.forEach((b, i) => b.setAttribute('aria-checked', i === angle));
+const ANGLES = []; for (const b of $('acilar').children){ const i = +b.dataset.aci; ANGLES[i] = b; b.onclick = () => { angle = i; store.set('isik-aci', i); told(); }; } const told = () => ANGLES.forEach((b, i) => b.setAttribute('aria-checked', i === angle));
 function look(){ living(); mode = 'kamera'; told(); $('bakis').hidden = false; ANGLES[angle].focus({ preventScroll:true }); }
 function looked(){ mode = 'menu'; $('bakis').hidden = true; Home.open(); Home.settings(); } $('bakisK').onclick = looked;
 function camera(dt){ const v = Draw.view, ta = mode === 'end' ? 0 : ANGLE[angle]; v.a = calm.matches ? ta : v.a + (ta - v.a) * (1 - Math.exp(-dt * 3.2)); const w = innerWidth, h = innerHeight, base = Math.min(w, h * .62); let tx = v.x, ty = v.y, tz = v.z, sp = 5, sz = 2; const m = W.teams[0].main;
-  if (mode !== 'end'){ if (m){ tx = m.x; ty = m.y; const low = Math.sin(ta); tz = clamp(base / (radiusOf(m.n) * (2.5 + 2 * low) + 320 - 103 * low), .42, 1.35 + .25 * low); ty += ((mode === 'kamera' ? $('bakis').offsetHeight / 2 : 0) - h * .1 * low) / tz / Math.cos(ta); const s = W.teams[0].sats[0]; if (s){ tx += (s.x - m.x) * .25; ty += (s.y - m.y) * .25; tz *= .9; } if (Math.hypot(tx - v.x, ty - v.y) > 1100){ v.x = tx; v.y = ty; } } }
+  if (mode !== 'end'){ if (m){ tx = m.x; ty = m.y; const low = Math.sin(ta); tz = clamp(base / (radiusOf(m.n) * (2.5 + 1.1 * low) + 320 - 103 * low), .42, 1.35 + .25 * low); if (angle === HIGH) tz = Math.max(.28, tz * .6); ty += ((mode === 'kamera' ? $('bakis').offsetHeight / 2 : 0) - h * .1 * low) / tz / Math.cos(ta); const s = W.teams[0].sats[0]; if (s){ tx += (s.x - m.x) * .25; ty += (s.y - m.y) * .25; tz *= .9; } if (Math.hypot(tx - v.x, ty - v.y) > 1100){ v.x = tx; v.y = ty; } } }
   else { tz = Math.min(w, h) * .96 / (R * 2 + 60); tx = 0; ty = 30; sp = sz = 2.6; }
   const k = 1 - Math.exp(-dt * sp); v.x += (tx - v.x) * k; v.y += (ty - v.y) * k; v.z += (tz - v.z) * (1 - Math.exp(-dt * sz)); if (shake > 0 && !calm.matches){ shake -= dt; v.x += rnd(-1, 1) * shake * 16; v.y += rnd(-1, 1) * shake * 16; } }
 
