@@ -37,18 +37,25 @@ const Draw = (() => {
   const QUAD = HEAD + `uniform vec4 cam; uniform vec2 tilt; out vec3 far; out vec2 u; void main(){ vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.; gl_Position=vec4(c,0.,1.); vec2 s=c/cam.zw; far=vec3(s.x,s.y/tilt.x,1.+s.y*tilt.y/tilt.x); u=c*.5+.5; }`, SPOT = 'vec2 w=cam.xy+far.xy/far.z;'; // SPOT: the place on the ground that a pixel shows;
   const GS = G => HEAD + `uniform sampler2D tShape,tDet,tPaint,tShade,tLight,tNoise,tField; uniform vec4 cam,P; uniform vec2 res,px,drop; uniform float time,shine,wetK; uniform vec3 g0,g1,g2,k0,k1,c0,c1,key; in vec3 far; out vec4 o; const float SPAN=${SPAN}.; const vec3 LUM=vec3(.3,.59,.11);
     float sdf(vec2 p){ return (texture(tShape,p/SPAN+.5).r-.5)*400.+(texture(tNoise,p/640.).r-.5)*34.*P.w; } vec3 backdrop(vec2 w){ ${G.back} }
+    // awake ground is a liquid that creeps over the world. knob: small round drops that swell on its edge (height and slope)
+    vec3 knob(vec2 w){ vec2 c=floor(w/34.); vec3 h=fract(sin(vec3(dot(c,vec2(12.99,78.23)),dot(c,vec2(39.35,11.14)),dot(c,vec2(73.16,52.24))))*43758.5); if(h.z<.35) return vec3(0.); vec2 q=w-(c+.36+.28*h.xy)*34.; float r=5.+6.5*h.z, k=1.-dot(q,q)/(r*r); return k>0.?vec3(k,-2.*q/r):vec3(0.); }
     void main(){ ${SPOT} vec2 sc=gl_FragCoord.xy/res; vec3 L=texture(tLight,sc).rgb*2.*shine; vec4 nz=texture(tNoise,w/640.), sh=texture(tShape,w/SPAN+.5); float sd=(sh.r-.5)*400.+(nz.r-.5)*34.*P.w, wet=wetK; vec3 col;
       if(sd<0.){ col=backdrop(w); float hit=-1., was=sd; for(int i=1;i<=8;i++){ float t=float(i)/8.*P.x, q=sdf(w-vec2(0.,t)); if(q>0.){ hit=t-P.x/8.*q/max(q-was,.01); break; } was=q; }
         if(hit>=0.){ float f=clamp(hit/P.x,0.,1.), s=texture(tNoise,vec2(w.x/150.,hit/800.+w.x/2300.)).r, r=texture(tNoise,vec2(w.x/420.,hit/120.)).g, c=texture(tNoise,vec2(w.x/190.,hit/260.)).b; vec3 k=mix(c1,c0,smoothstep(0.,.85,f))*(.68+.5*smoothstep(.2,.8,s))*(.8+.4*smoothstep(.25,.75,r))*(1.-.38*pow(c,3.)); k+=c1*smoothstep(.09,.0,f)*.7; col=mix(k+L*.16*(1.-f),col,smoothstep(.62,1.,f)); } }
       else { vec4 d=texture(tDet,w/310.), e=texture(tDet,w/811.+vec2(.37,.13)); float mac=texture(tNoise,w/1500.).r;
-        vec4 p=texture(tPaint,(w+(nz.rg-.5)*60.)/SPAN+.5); vec3 team=vec3(0.),shade=vec3(0.); if(p.a>.02){ team=p.rgb/p.a; shade=texture(tShade,(w+(nz.rg-.5)*60.)/SPAN+.5).rgb/p.a; } vec3 lightTeam=mix(team,vec3(1.,.97,.84),.5); float hgt=d.b*.72+e.b*.28, x=p.a+(e.b-.5)*.12+(nz.r-.5)*.2, aw=smoothstep(.44,.56,x);
+        vec4 p=texture(tPaint,(w+(nz.rg-.5)*60.)/SPAN+.5); vec3 team=vec3(0.),shade=vec3(0.); if(p.a>.02){ team=p.rgb/p.a; shade=texture(tShade,(w+(nz.rg-.5)*60.)/SPAN+.5).rgb/p.a; } vec3 lightTeam=mix(team,vec3(1.,.97,.84),.5); float hgt=d.b*.72+e.b*.28, high=0., x=p.a+(nz.r-.5)*.2+(e.b-.5)*.03; vec2 fall=vec2(0.); vec3 kn=vec3(0.);
+        if(p.a>.015){ vec2 q=(w+(nz.rg-.5)*60.)/SPAN+.5, t=vec2(17./SPAN,0.); vec4 k=vec4(textureLod(tPaint,q+t.xy,0.).a,textureLod(tPaint,q-t.xy,0.).a,textureLod(tPaint,q+t.yx,0.).a,textureLod(tPaint,q-t.yx,0.).a); high=dot(k,vec4(.19))+p.a*.24; fall=k.yw-k.xz; if(high<.97){ kn=knob(w)*(1.-smoothstep(.7,.97,high)); x+=kn.x*.5; } }
+        float aw=smoothstep(.45,.55,x);
         vec3 n=normalize(vec3(((d.rg-.5)*1.7+(e.rg-.5)*.7)*P.y*2.,1.)); float kd=dot(n,vec3(-.5,-.62,.605)), hs=smoothstep(.12,.95,hgt*mix(.45,.8,smoothstep(.35,.65,nz.g))+mac*.42+(kd-.6)*.42);
         vec3 sl=mix(g0*.72,g1*.96,smoothstep(.1,.8,hs)); sl=mix(sl,g2*.9,smoothstep(.72,1.,hs)*.4+d.a*.12);
         vec3 deep=shade*shade*.5+vec3(.03,.015,.07), wk=hs<.5?mix(deep,shade*.56,hs*2.):mix(shade*.56,mix(shade,team,.7)*.66,hs*2.-1.); wk=mix(wk,lightTeam,smoothstep(.86,1.,hs)*.16);
         col=mix(sl,wk,aw)*key; ${G.land || ''}
         vec2 gd=vec2(dot(texture(tLight,sc+vec2(px.x,0.)).rgb-texture(tLight,sc-vec2(px.x,0.)).rgb,LUM),-dot(texture(tLight,sc+vec2(0.,px.y)).rgb-texture(tLight,sc-vec2(0.,px.y)).rgb,LUM)); float gs=length(gd); gd/=gs+.02; float dir=1.+1.9*dot(n.xy,gd), sp=pow(max(dot(n,normalize(vec3(gd*.75,.8))),0.),22.); vec3 L1=L*max(dir,.15);
         col+=col*L1*.62/(1.+.35*dot(L1,LUM))+L*.012; col+=mix(L,vec3(dot(L,LUM)),.25)*sp*wet*(.35+.65*d.b);
-        col+=lightTeam*d.a*P.z*aw*(.5+.35*sin(time*1.7+w.x*.01+w.y*.013)); float rim=smoothstep(.34,.52,x)*(1.-smoothstep(.54,.86,x)); col*=1.-.45*smoothstep(.1,.42,x)*(1.-aw); col+=mix(team,lightTeam,rim)*rim*rim*.75;
+        col+=lightTeam*d.a*P.z*aw*(.5+.35*sin(time*1.7+w.x*.01+w.y*.013)); col*=1.-.5*smoothstep(.12,.45,x)*(1.-aw);
+        float fl=min(texture(tNoise,w/760.+time*.012).g,texture(tNoise,w/610.-time*.01+.37).g); col+=mix(team,lightTeam,.4)*smoothstep(.5,.62,fl)*.13*aw;
+        if(aw>0.&&high<.99){ float be=1.-smoothstep(.72,.99,high); vec3 b=normalize(vec3(fall*1.5-kn.yz*.55,.5)); float li=dot(b,vec3(-.5,-.62,.605)); // the thick, wet edge
+          vec3 gl=mix(shade*.75,team,smoothstep(-.25,.62,li)); gl=mix(gl,lightTeam,smoothstep(.66,.98,li)*.55); gl+=lightTeam*(1.-smoothstep(.55,.72,x))*.35; col=mix(col,gl*(.82+.3*dot(L,LUM)),aw*be*.9); col+=vec3(1.)*smoothstep(.93,.985,li)*be*aw*.7; }
         float fs=smoothstep(.2,.7,texture(tField,sc+drop).a); col*=1.-.5*fs; col*=1.-.6*sh.b; col=mix(col,col*1.45+vec3(.05),smoothstep(15.,3.,sd)*.6); }
       o=vec4(col+(nz.a-.5)*.012,1.); }`;
   // the swarm as one animal of light: many soft dots melted together, a bright skin, light moving inside

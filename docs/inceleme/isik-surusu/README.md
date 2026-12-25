@@ -13,7 +13,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sivi-gecisler` ve `sivi-toprak` (sıvı virüs teması), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | 11 ikon, SVG: `guc-*` (6 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -34,18 +34,25 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Her karakterin ekranı bu yüzden başka renktedir ama kalıp aynıdır: üstte tabak, altta dalgalı beyaz sayfa, tek koyu düğme. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Her karakterin ekranı bu yüzden başka renktedir ama kalıp aynıdır: üstte tabak, altta beyaz sayfa, tek koyu düğme. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ![Aynı kalıp, her karakterin kendi rengi](arayuz/ana-ekran-renkler.webp)
+
+![Sıvı: renk karakterden yayılıyor, tura girerken ekranı kaplıyor ve açılıyor](arayuz/sivi-gecisler.webp)
+
+![Turda uyanan toprak sıvı gibi yayılıyor](arayuz/sivi-toprak.webp)
+
+`haritalar/` ve `karakterler/` içindeki resimler sıvı kenardan önce çekildi; oradaki toprağın kenarı daha düzdür.
 
 ## Görünümü değiştirmek için nereye bakmalı
 
 | Ne | Dosya (`deneme/isik-surusu/`) |
 |---|---|
 | Sayfa renkleri | `ana.js` (`Tema`), tonlar `sanat.js` (`TONE`) |
+| Sıvı zemin, topuzlar, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
 | Ana ekran, mod ve harita, profil, ayarlar | `index.html`, `ana.js`, `lobi.css` |
 | Dört sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
-| Tabak, dalgalı sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
+| Tabak, beyaz sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
 | Yarış çubuğu, mini harita, saat | `gosterge.js` |
 | Kamera açıları | `oyun.js` (`ANGLE`, `HIGH`, `camera`), `cizim.js` (`aim`), seçim kartı `index.html` ve `stil.css` (`#bakis`) |
 | Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |

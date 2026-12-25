@@ -13,7 +13,7 @@ function open(W, out){ last = { W, place:out.place }; const me = W.teams[0], row
   $('endO').innerHTML = [out.up ? `<li class="yeni">${ico('kupa')}Yeni rütben ${out.up.name}</li>` : '', out.cups ? `<li>${ico('kupa')}${out.cups > 0 ? '+' : '−'}${Math.abs(out.cups)}</li>` : '', `<li>${ico('gem')}+${out.gems + (out.up ? out.up.gem : 0)}</li>`, out.tasks ? `<li>${ico('onay')}${out.tasks > 1 ? out.tasks + ' görev' : 'Görev'} bitti</li>` : ''].join('');
   $('endK').hidden = !d; if (d) $('endK').innerHTML = `<span>${d.dost ? 'Sonucunu gönder' : 'Kodunu arkadaşına gönder'}<b>${Prog.code(d)}</b></span>`; root.classList.toggle('duello', !!d); $('again').textContent = d ? 'Kodu paylaş' : 'Tekrar oyna'; $('change').textContent = d ? 'Çevrimiçi’ne dön' : 'Ana ekran';
   $('rank').innerHTML = rows.map(([o, share], i) => { const s = W.teams[o].spirit; return `<li${o ? '' : ' class="me"'}><em>${i + 1}</em><i class="face" style="--c:${s};--v:${LOOK[o] === s ? 0 : LOOK[o] - 5}"></i><span>${safe(TEAMS[o][0])}</span><u class="cizgi"><i style="width:${(share / top * 100).toFixed(1)}%;--c:${TEAMS[o][1]}"></i></u><strong>${show(share)}</strong></li>`; }).join('');
-  root.hidden = false; paint(); $('again').focus({ preventScroll:true }); }
+  root.hidden = false; Sivi.wake(); paint(); $('again').focus({ preventScroll:true }); }
 // the Turkish ending of a number: 62'si, 90'ı, 100'ü
 const ending = n => n % 10 ? ['', 'i', 'si', 'ü', 'ü', 'i', 'sı', 'si', 'i', 'u'][n % 10] : n % 100 ? { 10:'u', 20:'si', 30:'u', 40:'ı', 50:'si', 60:'ı', 70:'i', 80:'i', 90:'ı' }[n % 100] : n ? 'ü' : 'ı';
 function close(){ root.hidden = true; last = kit = job = null; }

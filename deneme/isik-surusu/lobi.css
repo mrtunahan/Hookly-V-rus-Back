@@ -1,6 +1,5 @@
 /* Germ Gang: home, mode and map, the four tabs, characters, profile and settings. The pieces (dish, sheet, pill, row) are in stil.css */
 #ana{position:fixed;inset:0;z-index:4;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--zemin);overflow:hidden}
-#boya{position:absolute;inset:0;display:none;background:var(--zemin)}.boyan #boya{display:block;animation:boya .55s cubic-bezier(.3,.1,.3,1)}@keyframes boya{from{clip-path:circle(0 at 50% 36%)}to{clip-path:circle(85vmax at 50% 36%)}} /* the new colour spreads from the germ */
 #menu,#sayfa{grid-area:1/1;position:relative}#kur,#sayfa.tam{grid-area:1/1/3/2;position:relative;z-index:2}#sayfa,#kur{background:var(--zemin)}
 #menu>.kagit,#sayfa:not(.tam)>.kagit{padding-bottom:1.1rem}
 .tepe{grid-area:t;display:flex;align-items:center;gap:.6rem;padding:calc(var(--t) + .85rem) calc(var(--r) + 1rem) .3rem calc(var(--l) + 1rem)}.tepe h2{flex:1;font-size:1.7rem;padding-left:.15rem}
@@ -10,7 +9,7 @@
 #menu .sahne{padding-bottom:1.2rem}
 #buyuk{--s:min(60cqw,76cqh,24rem);--k:1.16}#buyuk .kar,#sayfa .ana>.kar{pointer-events:none}
 .zip>.kar{animation:zip .4s cubic-bezier(.3,1.6,.5,1)}@keyframes zip{from{transform:translate(-50%,-53%) scale(.78)}}
-#etiket{font-size:1.85rem;letter-spacing:.02em}
+#etiket{font-size:1.85rem;letter-spacing:.07em;margin-right:-.07em;font-kerning:none} /* wide enough that KIVIL keeps its I and V apart */
 .raf{display:flex;justify-content:center;gap:.65rem;margin:1rem 0 1.1rem}
 .raf>button{border-radius:50%;padding:0}.raf .kap{--s:clamp(2.7rem,12.4vw,3.15rem)}.raf .kap{background:radial-gradient(circle at 50% 35%,var(--a1),var(--a2) 78%)}.raf .kap.har{background:url(resim/haritalar.webp) calc(8% + var(--c)*21%)/750% auto}
 .raf [aria-checked=true] .kap{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--d0)}
@@ -72,4 +71,5 @@
   .box .ic{grid-template-columns:1fr 1fr}.box .ic>:is(label,.yazgi,.yuzler,.go,.duz){grid-column:1/-1}.box>*{max-width:44rem}.box .ic{max-width:calc(44rem + 6px)}
 }
 @media(max-width:350px){.raf{gap:.48rem}}
-@media(prefers-reduced-motion:reduce){.zip>.kar,.box{animation:none}.boyan #boya{display:none}}
+@media(max-height:620px) and (max-aspect-ratio:1/1){#sayfa[data-sayfa=siralama]{grid-template-rows:auto auto minmax(10.4rem,1fr) fit-content(60%)}.kursu{padding-bottom:2.3rem}.kursu li>div{margin-bottom:.95rem}.kursu .kap{--s:min(17cqw,28cqh)}.kursu .bir .kap{--s:min(23cqw,38cqh)}}
+@media(prefers-reduced-motion:reduce){.zip>.kar,.box{animation:none}}

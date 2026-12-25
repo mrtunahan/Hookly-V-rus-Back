@@ -20,10 +20,11 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `sanat.js` | Kodla çizilen her şey: bitkiler, evler, anıtlar, zemin, yavru mikroplar, sürü paletleri |
 | `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `giris.js`, `video/` | Giriş filmi: `giris-dikey.mp4` (telefon), `giris-yatay.mp4` (yan tutulan telefon, bilgisayar) |
+| `sivi.js` | Sayfaların canlı sıvı zemini: topuzlu kenar, sayfalar arası çalkalanma, yayılan renk, tura giriş ve çıkışta ekranı kaplayan sıvı |
 | `ana.js`, `lobi.css` | Sayfa renkleri (`Tema`), ana ekran, mod ve harita adımı, profil, ayarlar |
 | `sekmeler.js` | Sıralama, Çevrimiçi, Atölye, Etkinlikler ve Karakterler sayfalarının içi |
 | `ilerleme.js` | Elmas, kupa, rütbe, haftalık tablo, atölye, günlük görevler, etkinlikler, düello kodu ve bunların kaydı (ekrandan habersiz) |
-| `stil.css` | Ortak parçalar (tabak, dalgalı sayfa, düğme, satır) ve tur, duraklatma, tur sonu |
+| `stil.css` | Ortak parçalar (tabak, topuzlu beyaz sayfa, düğme, satır) ve tur, duraklatma, tur sonu |
 | `gosterge.js` | Turda okunanlar: yarış çubuğu, mini harita, mikrop saat, sıra, evrim |
 | `tuslar.js` | Yön kolu ve "Tuşları yerleştir" ekranı |
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
@@ -35,7 +36,10 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
 
-**Görünüm, "Kendi Rengin":** Bütün sayfalar tek kalıptır. Zemin, seçtiğin karakterin rengidir. Üstte beyaz kenarlı yuvarlak tabak sayfanın konusunu tutar (karakter, harita, etkinlik, boyanan dünya). Alttaki dalgalı beyaz sayfada yazılar, en altta tek koyu düğme vardır. Renkler `sanat.js` içindeki `TONE`'dan gelir; `ana.js` (`Tema.tones`) zemini, üstündeki yazı okunana kadar açar. Yeni bir sayfa eklerken `.sf`, `.sahne`, `.kap.ana`, `.kagit`, `.satir`, `.go` parçaları yeter.
+**Görünüm, "Kendi Rengin":** Bütün sayfalar tek kalıptır. Zemin, seçtiğin karakterin rengidir. Üstte beyaz kenarlı yuvarlak tabak sayfanın konusunu tutar (karakter, harita, etkinlik, boyanan dünya). Alttaki beyaz sayfada yazılar, en altta tek koyu düğme vardır. Renkler `sanat.js` içindeki `TONE`'dan gelir; `ana.js` (`Tema.tones`) zemini, üstündeki yazı okunana kadar açar. Yeni bir sayfa eklerken `.sf`, `.sahne`, `.kap.ana`, `.kagit`, `.satir`, `.go` parçaları yeter.
+
+**Sıvı virüs teması:** Renkli zemin tek bir canlı sıvıdır (`sivi.js`, küçük bir WebGL 2 katmanı). İçinde soluk mikroplar süzülür, kenarı kısa ve tombul topuzlarla beyaz sayfanın üstüne sarkar; topuzlar bilerek kısadır, uzun ince damla kırmızı renkte kana benziyor. Sayfa değişince sıvı çalkalanarak yeni yerine oturur, karakter değişince yeni renk tabaktan topuzlu bir virüs gibi yayılır. Tura girerken, turdan çıkarken ve tur bitince sıvı ekranı kaplar, ortadan açılır (`Sivi.pour`); 3-2-1 sıvı çekilince başlar. Turda uyanan toprak da kabarık, ıslak kenarlı bir sıvı gibi yayılır (`cizim.js`, `knob` ve "wet edge"). Koyu ton yalnızca topuzlarda durur ki yazılar her renkte okunsun (en düşük karşıtlık 4,6).
+Sıvı dururken saniyede en çok 30 kare çizilir, bir dakika dokunulmazsa ve turda hiç çizilmez. "Sade görüntü" açıkken ya da telefonda hareket azaltma seçiliyse kımıldamaz. Yavaş telefonda önce çözünürlüğü düşer, yetmezse durur. WebGL koparsa `stil.css` içindeki düz zemin ve topuzlu beyaz sayfa geri gelir (`<html>` üstünde `islak` sınıfı yokken).
 
 **Ana ekran:** Önce karakter seçilir, renk karakterden bütün sayfaya yayılır. "Salgını Başlat" mod ve harita adımını açar, turu oradaki "Başla" başlatır. "Mod" satırı aynı adımı açar ama tur başlatmaz. Büyük karaktere dokununca Karakterler sayfası açılır (güç ve özellik). Alınacak ödül varsa sekmenin üstünde nokta çıkar. Henüz olmayanlar "Yakında" der: 3v3 ve müzik.
 

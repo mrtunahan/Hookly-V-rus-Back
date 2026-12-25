@@ -1,8 +1,7 @@
 /* Germ Gang, look: "Kendi Rengin". Every page is flooded with the colour of the player's own germ. A round white-rimmed dish holds what the page is about, a white sheet with a wavy edge holds the words, and one dark pill is the button to press.
    ana.js (Tema) writes the colours: --d0 deep, --d1 shade, --d2 main, --zemin the flooded ground, and the mixes with white below them. A thing with colours of its own carries --a1 and --a2 (inside of its dish) */
 :root{color-scheme:light;--d0:#4a0d28;--d1:#b3222c;--d2:#f5483a;--zemin:#f5483a;--vurgu:#b3222c;--soluk:#7d5164;--sat:#ffe6e3;--yol:#fccbc6;--bos:#f87b70;--golge:#d13733;--dgolge:#a82e32;--a1:#fff;--a2:#fbc1bc;--gem:#0f8f86;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);
-  --dalga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V14C26 -2 52 4 74 13s40 10 60 0 44-14 72 0 46 12 70 1 38-9 58 1 36 10 56-3V30z'/%3E%3C/svg%3E");
-  --yandalga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 390' preserveAspectRatio='none'%3E%3Cpath d='M30 0H14C-2 26 4 52 13 74s10 40 0 60-14 44 0 72 12 46 1 70-9 38 1 58 10 36-3 56H30z'/%3E%3C/svg%3E")}
+  --dalga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 40'%3E%3Cpath d='M0 40V33.9Q7.9 35.3 15.8 35Q24.8 35.2 24.8 21.5A10 10 0 1 1 35.2 21.5Q35.2 35.2 44.2 34.8Q54.8 35 65.4 33.6Q74.4 33 74.4 25A7 7 0 1 1 81.6 25Q81.6 33 90.6 32.5Q101.8 33.2 113 32.3Q122 32.4 122 23.8A11.5 11.5 0 1 1 134 23.8Q134 32.4 143 32.3Q157.9 32.9 172.8 31.9Q181.8 31.9 181.8 23.8A8 8 0 1 1 190.2 23.8Q190.2 31.9 199.2 32.2Q212.3 33.7 225.5 33.8Q234.5 34.8 234.5 22A10.5 10.5 0 1 1 245.5 22Q245.5 34.8 254.5 35.4Q268.8 36.1 283.1 34.5Q292.1 33.2 292.1 26.4A7.5 7.5 0 1 1 299.9 26.4Q299.9 33.2 308.9 31.9Q322.1 31.5 335.3 30.1Q344.3 30.4 344.3 23.4A11 11 0 1 1 355.7 23.4Q355.7 30.4 364.7 31.4Q377.4 33.5 390 33.9V40z'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{font-size:16px}
@@ -16,6 +15,11 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block}
 #fade{position:fixed;inset:0;z-index:8;background:var(--zemin);opacity:0;pointer-events:none;transition:opacity .22s}#fade.on{opacity:1}
 #nogl{position:fixed;inset:0;display:grid;place-content:center;padding:32px;text-align:center;font-size:1.1rem;background:#fff;z-index:9}
+
+/* the liquid (sivi.js): under the pages, and over everything while it floods. While it lives, pages and their sheets have no ground of their own, so a page hides what is under it */
+#sivi,#sel{position:fixed;inset:0;z-index:3;width:100%;height:100%;display:block;pointer-events:none}#sel{z-index:8}
+.islak :is(#ana,#menu,#sayfa,#kur,#end){background:none}.islak .sf>.kagit{background:none}.islak .sf>.kagit::before{content:none}
+.islak #ana:has(>#sayfa:not([hidden]))>#menu,.islak #ana:has(>#sayfa.tam:not([hidden]))>#sekme,.islak #ana:has(>#kur:not([hidden]))>:is(#menu,#sayfa,#sekme){visibility:hidden}
 
 /* ---------- the pieces ---------- */
 .kap{position:relative;display:block;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--a1),var(--a2) 78%);box-shadow:0 0 0 var(--rim,0px) #fff,0 calc(var(--rim,0px)*.85) 0 var(--rim,0px) var(--golge)}
@@ -33,7 +37,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 .kucuk{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.75rem;flex:none;padding:0 1rem;border-radius:1.3rem;background:var(--d0);color:#fff;font-weight:700}.kucuk svg{width:1.05rem;height:1.05rem}.kucuk:active{transform:scale(.96)}.kucuk:disabled{background:none;color:var(--soluk);transform:none;cursor:default}
 .duz{min-height:2.75rem;padding:0 1rem;font-weight:600;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .kagit{position:relative;background:#fff;color:var(--d0)}
-.kagit::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:1.9rem;background:inherit;-webkit-mask:var(--dalga) 0 0/100% 100% no-repeat;mask:var(--dalga) 0 0/100% 100% no-repeat;pointer-events:none}
+.kagit::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:2.4rem;background:inherit;clip-path:inset(1px 0 0);-webkit-mask:var(--dalga) 50% 0/auto 100% repeat-x;mask:var(--dalga) 50% 0/auto 100% repeat-x;pointer-events:none}
 .satir{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.25rem;padding:.4rem 1rem;border-radius:1.15rem;background:var(--sat);font-size:1.12rem;line-height:1.2;font-weight:700;text-align:start}.satir>span,.satir>div{flex:1}.satir>.kap{flex:none}.satir small{display:block;font-weight:500;font-size:.94rem;color:var(--soluk);text-wrap:pretty}.satir>svg{width:1.35rem;height:1.35rem}
 .anahtar{position:relative;flex:none;width:3.4rem;height:1.95rem;border-radius:1rem;background:var(--soluk);transition:background .15s}.anahtar::after{content:"";position:absolute;left:.2rem;top:.2rem;width:1.55rem;height:1.55rem;border-radius:50%;background:#fff;transition:transform .15s}[aria-checked=true]>.anahtar{background:var(--d0)}[aria-checked=true]>.anahtar::after{transform:translateX(1.45rem)}
 .cizgi{display:block;height:.6rem;border-radius:.3rem;background:var(--yol);overflow:hidden}.cizgi>i{display:block;height:100%;min-width:.6rem;border-radius:.3rem;background:var(--c,var(--d0))}
@@ -134,7 +138,7 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
 .kapali,[aria-checked=false]>svg .acik{display:none}[aria-checked=false]>svg .kapali{display:block}
 
 /* ---------- the end of a round: the painted world in the dish, the ranking on the sheet ---------- */
-#end{position:fixed;inset:0;z-index:5;background:var(--zemin);animation:belir .35s ease-out}@keyframes belir{from{opacity:0}}
+#end{position:fixed;inset:0;z-index:5;background:var(--zemin)}
 .sf{height:100%;display:grid;grid-template:"t" auto "e" auto "s" minmax(0,1fr) "k" fit-content(76%)/minmax(0,1fr)}
 .sahne{grid-area:s;position:relative;container-type:size;display:grid;place-items:center;min-height:0}
 .sf>.kagit{grid-area:k;display:flex;flex-direction:column;min-height:0;padding:.5rem calc(var(--r) + 1.15rem) calc(var(--b) + 1rem) calc(var(--l) + 1.15rem);text-align:center}
@@ -153,11 +157,11 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
 #end .duz{margin:.45rem auto 0}
 
 @media(min-height:900px) and (max-width:699px){#rank li{--h:2.5rem}}
-@media(prefers-reduced-motion:reduce){#end,#evo,#saat.son,#rank .cizgi i,#say.on,.levha{animation:none}body:has(#ara:not([hidden])) #cv{transition:none}}
+@media(prefers-reduced-motion:reduce){#evo,#saat.son,#rank .cizgi i,#say.on,.levha{animation:none}body:has(#ara:not([hidden])) #cv{transition:none}}
 /* room beside the map: the clock goes to the middle */
 @media(min-width:560px){#mid{left:50%}#msg{top:calc(var(--t) + 13.4rem)}}
 /* the narrowest phones */
-@media(max-width:350px){#mini{font-size:calc(.85rem*var(--k,1))}#mid{left:calc(50% + 3.6rem)}#split{right:.9rem;bottom:7.9rem}#evo{bottom:calc(var(--b) + 12.9rem)}#rank li{grid-template-columns:1.4rem 2rem minmax(0,5rem) minmax(1.5rem,1fr) 3rem;gap:.4rem}}
+@media(max-width:350px){#endO{gap:.3rem}#endO li{gap:.25rem;padding:0 .6rem;font-size:1rem}#mini{font-size:calc(.85rem*var(--k,1))}#mid{left:calc(50% + 3.6rem)}#split{right:.9rem;bottom:7.9rem}#evo{bottom:calc(var(--b) + 12.9rem)}#rank li{grid-template-columns:1.4rem 2rem minmax(0,5rem) minmax(1.5rem,1fr) 3rem;gap:.4rem}}
 /* tablets and computers: everything a step bigger */
 @media(min-width:700px) and (min-height:760px){html{font-size:21px}#rank li{--h:2rem}}
 /* small phones */
@@ -166,7 +170,7 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
 @media(min-aspect-ratio:1/1){
   .sf{grid-template:"t k" auto "e k" auto "s k" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.08fr)}#end .sf{grid-template:"s k" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.08fr)}.sahne,#end .sahne{padding:0 1.4rem 0 0}
   .sf>.kagit{justify-content:center;padding:calc(var(--t) + 1rem) calc(var(--r) + 1.5rem) calc(var(--b) + 1rem) 1.2rem}.sf>.kagit>*{width:100%;max-width:28rem;margin-inline:auto}
-  .sf>.kagit::before{left:auto;right:calc(100% - 1px);top:0;bottom:0;width:1.9rem;height:auto;-webkit-mask-image:var(--yandalga);mask-image:var(--yandalga)}
+  .sf>.kagit::before{content:none}
 }
 @media(min-width:900px) and (max-width:1250px) and (min-height:760px){html{font-size:18px}}
 /* a phone held sideways */
