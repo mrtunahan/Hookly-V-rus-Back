@@ -5,7 +5,7 @@ Oyunun eski adı Işık Sürüsü. Klasör adı (`isik-surusu`) aynı kaldı. Bi
 Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. Derlemeye, mağaza sürümüne ve kayıtlara dokunmaz.
 
 - **Amaç:** 3 dakikada uyuyan dünyanın en büyük kısmını kendi rengine boyamak.
-- **Kontrol:** sürükle = uza ve hızlan, bırak = toplan ve 1,5 kat güçlen. Böl = sürünün yarısını fırlat. Büyük düğme = karakterinin gücü. Klavyede ok tuşları/WASD, boşluk (güç), E (böl), 1-2-3 (evrim).
+- **Kontrol:** ekranda sürükle ya da yön tuşlarına bas = uza ve hızlan, bırak = toplan ve 1,5 kat güçlen. Böl = sürünün yarısını fırlat. Büyük düğme = karakterinin gücü. Klavyede ok tuşları/WASD, boşluk (güç), E (böl), 1-2-3 (evrim).
 - **5 harita:** Uyanan Çayır (ışık yağmuru), Mercan Derinliği (akıntılar), Kristal Mağara (duvarlar, geçitler), Bulut Adaları (rüzgâr, boşluk), Uyuyan Şehir (hızlı caddeler, kuleler).
 - **6 karakter:** Fişek (Kuyruklu yıldız), Şıpır (Işık dalgası), Puf (Görünmezlik), Lümen (Fener), Çekçek (Çekim), Kıvıl (Çember). Lider önde gider, yavruları gücünü anlatan bir biçimde çevresini sarar.
 - **12 evrim:** ışık topladıkça üç karttan biri seçilir. **Anıtlar:** yanında toplanınca uyanır, çevresini boyar ve ışık verir.
@@ -19,6 +19,8 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `giris.js`, `video/` | Giriş filmi: `giris-dikey.mp4` (telefon), `giris-yatay.mp4` (yan tutulan telefon, bilgisayar) |
 | `ana.js`, `lobi.css` | Ana ekran: vitrin, profil, mod ve harita, ayarlar, dört sekme |
+| `gosterge.js` | Turda okunanlar: yarış çubuğu, mini harita, mikrop saat, sıra, evrim |
+| `tuslar.js` | Yön tuşları ve "Tuşları yerleştir" ekranı |
 | `oyun.js` | Tur ekranları, ayarların kaydı, kamera, dokunma, ses, döngü |
 | `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş harita yan yana) |
 | `yazi.css` | Yazı tipi, tek dosya |
@@ -29,6 +31,10 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 **Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
 
 **Ana ekran:** Çalışanlar: karakter, harita, ad, avatar, ayarlar ve OYNA. Oyunda henüz olmayanların yeri hazır, içleri "Yakında" der: Sıralama, Çevrimiçi, Atölye, Etkinlikler, Işık Koşusu 3v3, müzik. Seviye (1), canlar (5) ve VirusGem (0) herkeste aynıdır, `ana.js` başında durur ve hiçbir şeyi etkilemez. Kayıt anahtarları: `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz`.
+
+**Tur göstergeleri:** Üstte sürüler birinciden sona dizilir; taç birincide, beyaz halkalı yüz sensin. Saatin 12 topuzundan her 15 saniyede biri söner. Yeşil sayı evrim sayın, yanındaki çubuk sonrakine kalan. `Hud.draw` saniyede en çok sekiz kez çağrılır ve işi böler: noktalar ile saat her seferinde, boyalı zemin ve yarış çubuğu sırayla çizilir. Kıyı, duvar, yol ve akıntılar tur başında bir kez çizilir.
+
+**Tuşların yeri:** Ayarlar'daki "Tuşları yerleştir" ile yön tuşları, güç, Böl, ses, mini harita ve sayaç taşınır, büyütülüp küçültülür. Yerler dik ve yan ekran için ayrı, boş alanın oranı olarak saklanır (`isik-tus`); hiç taşınmayan parça `stil.css`'teki yerinde kalır. İki tuş üst üste konamaz. Yön tuşları Ayarlar'dan kapatılabilir (`isik-yon`).
 
 **Taslak:** `lobi.html` dört sekmenin dolu hâlini ve eşleşme ekranını gösterir. Ad, puan, fiyat ve görevler örnektir, hiçbir şey kaydedilmez, maç başlamaz.
 

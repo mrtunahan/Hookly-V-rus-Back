@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Germ Gang</title>
-<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. The home screen shows the player with name and avatar, one big germ with five others around it, and a gold play button; pick one of six germs, each with its own power, and one of five worlds. Tabs for leaderboard, online, workshop and events are marked as coming soon. Drag to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals.">
+<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. The home screen shows the player with name and avatar, one big germ with five others around it, and a gold play button; pick one of six germs, each with its own power, and one of five worlds. Tabs for leaderboard, online, workshop and events are marked as coming soon. Drag or use the direction keys to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="yazi.css">
 <link rel="stylesheet" href="stil.css">
@@ -35,15 +35,25 @@
 </svg>
 
 <div id="hud" hidden>
-  <div id="share" role="img" aria-label="Dünyanın paylaşımı"></div>
-  <div class="top">
-    <canvas id="mini" width="184" height="184" aria-label="Dünya haritası"></canvas>
-    <div class="mid"><b id="clock">3:00</b><span id="mine">%0</span><i id="xp" role="img" aria-label="Sonraki evrime kalan"><u></u></i></div>
-    <button class="round snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
-  </div>
-  <p id="msg" role="status"></p>
+  <canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas>
+  <div id="alan">
+    <canvas id="mini" role="img" aria-label="Dünya haritası"></canvas>
+    <div id="mid">
+      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="43"/><path class="parla" d="M29 47a34 34 0 0 1 25-20"/></svg><b id="clock">3:00</b></div>
+      <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
+      <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><b id="kac">0</b><i><u id="xp"></u></i></p>
+    </div>
+    <button id="ses" class="round snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+    <div id="pad" role="group" aria-label="Yön tuşları"><button tabindex="-1" aria-label="Yukarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Sağ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Aşağı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Sol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button></div>
   <button id="split" aria-label="Sürüyü böl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="16.500" r="4"/><circle cx="17.500" cy="7.500" r="4"/><path d="M13.500 16.500h6M17 14l2.500 2.500L17 19M10.500 7.500h-6M7 5L4.500 7.500 7 10"/></svg><span>Böl</span></button>
   <button id="power"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
+  </div>
+  <p id="msg" role="status"></p>
+  <section id="duzen" hidden aria-labelledby="duzenT">
+    <h2 id="duzenT">Tuşlarını yerleştir</h2><p id="duzenS" role="status"></p>
+    <div id="duzenB"><button id="kucult" class="round" aria-label="Küçült"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="duzenA"></b><button id="buyut" class="round" aria-label="Büyüt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <div class="bitis"><button id="sifirla" class="plain">Sıfırla</button><button id="tamam" class="go">Tamam</button></div>
+  </section>
 </div>
 
 <section id="evo" hidden aria-labelledby="evoT"><h2 id="evoT">Sürün evrimleşiyor</h2><div id="cards"></div></section>
@@ -99,7 +109,9 @@
 <script src="dunya.js"></script>
 <script src="sanat.js"></script>
 <script src="cizim.js"></script>
+<script src="gosterge.js"></script>
 <script src="ana.js"></script>
+<script src="tuslar.js"></script>
 <script src="oyun.js"></script>
 </body>
 </html>
