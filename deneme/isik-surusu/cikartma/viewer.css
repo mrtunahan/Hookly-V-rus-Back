@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: #002c35;
+  color: #fff5df;
+  font:
+    500 16px 'Germ Sticker',
+    sans-serif;
+}
+main {
+  width: min(100%, 1080px);
+  margin: auto;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+header,
+nav,
+.row,
+label,
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header {
+  height: 64px;
+}
+header img {
+  width: 44px;
+}
+h1,
+h2 {
+  margin: 0;
+  font-weight: 700;
+}
+h1 {
+  font-size: 26px;
+}
+h2 {
+  font-size: 18px;
+}
+nav {
+  margin-left: auto;
+  gap: 2px;
+}
+button,
+a,
+select,
+input {
+  color: inherit;
+  font: inherit;
+  border: none;
+  accent-color: #ffc934;
+}
+button,
+select,
+input:not([type='checkbox']) {
+  background: #105059;
+  border-radius: 12px;
+  padding: 8px 13px;
+  min-height: 42px;
+}
+button,
+select,
+a,
+label {
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  background: #ffd43d;
+  color: #003c43;
+}
+button:hover,
+select:hover,
+input:not([type='checkbox']):hover {
+  box-shadow: 0 0 0 1px #6dd9d1 inset;
+}
+a {
+  color: #8cf3e7;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+a:hover {
+  text-decoration: underline;
+}
+#explorer {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+}
+#stage,
+#catalog a div {
+  display: grid;
+  place-items: center;
+  background-color: #174750;
+  background-image: conic-gradient(#103e45 25%, transparent 0 50%, #103e45 0 75%, transparent 0);
+  background-size: 22px 22px;
+}
+#stage,
+aside {
+  height: max(520px, calc(100dvh - 100px));
+  border-radius: 18px;
+  overflow: hidden;
+}
+#frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 6/13;
+  max-width: 100%;
+  max-height: 100%;
+  container-type: size;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+#bounds {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100cqw, 46.15385cqh);
+  aspect-ratio: 6/13;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#bounds div {
+  position: absolute;
+  background: #ffcc2255;
+  outline: 1px solid #fff8b2;
+  box-shadow: 0 0 0 2px #002c35;
+  border-radius: 8px;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  background: #003c43;
+  padding: 12px;
+}
+.row {
+  justify-content: space-between;
+  min-height: 46px;
+  flex-wrap: wrap;
+  font-size: 15px;
+}
+.row select {
+  flex: auto;
+  min-width: 0;
+}
+#scene {
+  font-size: 18px;
+}
+#prev,
+#next {
+  width: 44px;
+  font-size: 24px;
+  padding: 1px;
+}
+label {
+  min-height: 40px;
+  gap: 4px;
+}
+input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#layers {
+  overflow: auto;
+  scrollbar-color: #177077 #05383d;
+}
+.layer {
+  padding: 4px 5px 4px 0;
+  border-top: 1px solid #22535a;
+  font-size: 14px;
+  min-height: 60px;
+}
+.layer > label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.layer img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  margin: 0 6px;
+}
+.layer input[type='text'] {
+  min-width: 0;
+  width: 52%;
+  padding: 6px;
+  color: #fff8db;
+}
+small {
+  display: block;
+  font-size: 12px;
+  color: #97c4c6;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+#search {
+  flex: 3;
+  min-width: 135px;
+}
+#search::placeholder {
+  color: #9fcece;
+}
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 18px 12px;
+  margin-top: 20px;
+}
+#results a {
+  display: block;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#results a div {
+  height: 140px;
+  border-radius: 15px;
+  margin-bottom: 6px;
+}
+#results img {
+  width: 100%;
+  height: 140px;
+  padding: 10px;
+  object-fit: contain;
+}
+#error:empty {
+  display: none;
+}
+@media (max-width: 740px) {
+  #explorer {
+    display: block;
+  }
+  #stage {
+    height: 64dvh;
+    min-height: 340px;
+  }
+  aside {
+    height: auto;
+    padding: 10px 4px;
+    background: transparent;
+  }
+  #layers {
+    overflow: visible;
+  }
+  header {
+    height: 55px;
+  }
+  header img {
+    width: 34px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  button,
+  select {
+    padding: 6px 9px;
+  }
+  nav {
+    font-size: 14px;
+  }
+  .row {
+    font-size: 14px;
+    gap: 5px;
+  }
+  #scene {
+    font-size: 16px;
+    max-width: calc(100% - 100px);
+  }
+}
+@media (max-width: 370px) {
+  header img {
+    display: none;
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "resolution": [
+    1080,
+    2340
+  ],
+  "browser": "Chromium 156.0.8078.79",
+  "screens": [
+    {
+      "id": "ana-menu",
+      "source": {
+        "meanRGB": 0.10195183074812704,
+        "max": 12,
+        "over8": 2
+      },
+      "layers": {
+        "meanRGB": 0.3174414371636594,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-fisek",
+      "source": {
+        "meanRGB": 0.056026432415321306,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2796156484119447,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-sipir",
+      "source": {
+        "meanRGB": 0.048160810383032604,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.26891526854489817,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-puf",
+      "source": {
+        "meanRGB": 0.04960786641342197,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2689776564313601,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-lumen",
+      "source": {
+        "meanRGB": 0.052096655059618024,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2701824153213042,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-cekcek",
+      "source": {
+        "meanRGB": 0.05791574337870634,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2744469505117653,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "karakter-kivil",
+      "source": {
+        "meanRGB": 0.05222011184974148,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.27319945657908623,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "harita-cayir",
+      "source": {
+        "meanRGB": 0.008834414899229714,
+        "max": 14,
+        "over8": 172
+      },
+      "layers": {
+        "meanRGB": 0.2264784478210404,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "harita-deniz",
+      "source": {
+        "meanRGB": 0.008834414899229714,
+        "max": 14,
+        "over8": 172
+      },
+      "layers": {
+        "meanRGB": 0.22653701065738102,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "harita-magara",
+      "source": {
+        "meanRGB": 0.008834414899229714,
+        "max": 14,
+        "over8": 172
+      },
+      "layers": {
+        "meanRGB": 0.22656695156695156,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "harita-bulut",
+      "source": {
+        "meanRGB": 0.008615859449192782,
+        "max": 14,
+        "over8": 171
+      },
+      "layers": {
+        "meanRGB": 0.22657763532763533,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "harita-sehir",
+      "source": {
+        "meanRGB": 0.008834414899229714,
+        "max": 14,
+        "over8": 172
+      },
+      "layers": {
+        "meanRGB": 0.22655639970454786,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "oyun-deniz",
+      "source": {
+        "meanRGB": 0.00928695789806901,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.7589076184446555,
+        "max": 6,
+        "over8": 0
+      }
+    },
+    {
+      "id": "oyun-cayir",
+      "source": {
+        "meanRGB": 0.007884879181175478,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.7736464598501636,
+        "max": 6,
+        "over8": 0
+      }
+    },
+    {
+      "id": "evrim-1",
+      "source": {
+        "meanRGB": 0.03431004009707713,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.45258190883190885,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "evrim-2",
+      "source": {
+        "meanRGB": 0.04042167880130843,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.4622883032605255,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "evrim-3",
+      "source": {
+        "meanRGB": 0.03612707080299673,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.45442320882135695,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "evrim-4",
+      "source": {
+        "meanRGB": 0.03966286799620133,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.46126068376068374,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "rehber-1",
+      "source": {
+        "meanRGB": 0.008699087263902078,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.22315896380711195,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "rehber-2",
+      "source": {
+        "meanRGB": 0.006011791706236151,
+        "max": 1,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.22235372480742852,
+        "max": 3,
+        "over8": 0
+      }
+    },
+    {
+      "id": "zafer",
+      "source": {
+        "meanRGB": 0.033018624037142556,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2665385934367416,
+        "max": 4,
+        "over8": 0
+      }
+    },
+    {
+      "id": "yenilgi",
+      "source": {
+        "meanRGB": 0.03857312440645774,
+        "max": 2,
+        "over8": 0
+      },
+      "layers": {
+        "meanRGB": 0.2718795504906616,
+        "max": 4,
+        "over8": 0
+      }
+    }
+  ]
+}
