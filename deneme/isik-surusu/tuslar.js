@@ -1,22 +1,22 @@
-// Germ Gang: the direction keys, and the screen where the player puts every button where the thumb wants it.
+// Germ Gang: the thumb stick, and the screen where the player puts every button where the thumb wants it.
 'use strict';
 const Keys = (() => {
 const $ = id => document.getElementById(id), area = $('alan'), pad = $('pad'), hud = $('hud'), bar = $('duzen');
-const ITEMS = { pad:['Yön tuşları', .85], power:['Güç', .7], split:['Böl', .7], ses:['Ses', .9], mini:['Harita', .5], mid:['Sayaç', .7] }, TOP = 1.5; // name and smallest size; nothing gets smaller than a thumb can hit
-const me = { edit, held:false, steer(){}, release:() => { hold = null; me.held = false; aim(0, 0); }, place };
+const ITEMS = { pad:['Yön kolu', .8], power:['Güç', .7], split:['Böl', .7], dur:['Duraklat', .9], mini:['Harita', .5], mid:['Sayaç', .7] }, TOP = 1.5; // name and smallest size; nothing gets smaller than a thumb can hit
+const me = { edit, held:false, pull:1, steer(){}, release:() => { hold = null; me.held = false; me.pull = 1; me.steer(0, 0); }, place, spot };
 
-/* ---------- direction keys: one round pad, eight ways, the thumb may slide on it ---------- */
-let hold = null, dir = ''; const KEY = [...pad.children];
-function aim(x, y){ const d = x + ',' + y; if (d === dir) return; dir = d; [y < 0, x > 0, y > 0, x < 0].forEach((on, i) => KEY[i].classList.toggle('on', on)); const l = Math.hypot(x, y) || 1; me.steer(x / l, y / l); }
-function feel(e){ const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; if (Math.hypot(x, y) < r.width * .1) return aim(0, 0); const a = Math.round(Math.atan2(y, x) / (TAU / 8)) * TAU / 8; aim(Math.round(Math.cos(a)), Math.round(Math.sin(a))); }
+/* ---------- thumb stick: any direction. The page only knows where it is; cizim.js draws it into the game picture ---------- */
+let hold = null, where0 = null;
+function spot(){ if (!where0 && !pad.hidden && !hud.hidden){ const r = pad.getBoundingClientRect(); where0 = { x:r.left + r.width / 2, y:r.top + r.height / 2, r:r.width / 2 }; } return where0; }
+function feel(e){ const s = spot(), x = e.clientX - s.x, y = e.clientY - s.y, l = Math.hypot(x, y); if (l < s.r * .14){ me.pull = 0; return me.steer(0, 0); } me.pull = Math.min(1, l / (s.r * .6)); me.steer(x / l, y / l); }
 pad.addEventListener('pointerdown', e => { if (editing || hold !== null) return; e.preventDefault(); hold = e.pointerId; me.held = true; try { pad.setPointerCapture(hold); } catch (x) {} feel(e); });
 pad.addEventListener('pointermove', e => { if (e.pointerId === hold) feel(e); });
 for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(k, e => { if (e.pointerId === hold) me.release(); });
 
 /* ---------- places: kept as a share of the free room, apart for an upright and a sideways phone. What was never moved stays where the style puts it ---------- */
-let all = {}; try { all = JSON.parse(store.get('isik-tus')) || {}; } catch (e) {} const side = () => innerWidth > innerHeight ? 'yan' : 'dik', fine = v => typeof v === 'number' && v >= 0 && v <= 2;
+let all = {}; try { all = JSON.parse(store.get('isik-tus')) || {}; for (const s of Object.values(all)) if (s.ses){ s.dur = s.ses; delete s.ses; } } catch (e) {} const side = () => innerWidth > innerHeight ? 'yan' : 'dik', fine = v => typeof v === 'number' && v >= 0 && v <= 2;
 const spots = () => { const s = side(); return all[s] && typeof all[s] === 'object' ? all[s] : all[s] = {}; };
-function place(){ const s = spots(); for (const id in ITEMS){ const p = s[id], ok = Array.isArray(p) && p.length === 3 && p.every(fine), e = $(id); e.classList.toggle('tasindi', ok); if (ok){ e.style.setProperty('--x', Math.min(1, p[0])); e.style.setProperty('--y', Math.min(1, p[1])); e.style.setProperty('--k', clamp(p[2], ITEMS[id][1], TOP)); } else for (const v of ['--x', '--y', '--k']) e.style.removeProperty(v); } Hud.refit(); }
+function place(){ const s = spots(); for (const id in ITEMS){ const p = s[id], ok = Array.isArray(p) && p.length === 3 && p.every(fine), e = $(id); e.classList.toggle('tasindi', ok); if (ok){ e.style.setProperty('--x', Math.min(1, p[0])); e.style.setProperty('--y', Math.min(1, p[1])); e.style.setProperty('--k', clamp(p[2], ITEMS[id][1], TOP)); } else for (const v of ['--x', '--y', '--k']) e.style.removeProperty(v); } where0 = null; Hud.refit(); }
 addEventListener('resize', () => { place(); if (editing) dodge(); }); place();
 
 /* ---------- arranging ---------- */

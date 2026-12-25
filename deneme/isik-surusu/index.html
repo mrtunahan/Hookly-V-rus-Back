@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Germ Gang</title>
-<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. The home screen shows the player with name and avatar, one big germ with five others around it, and a gold play button; pick one of six germs, each with its own power, and one of five worlds. Tabs for leaderboard, online, workshop and events are marked as coming soon. Drag or use the direction keys to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals.">
+<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. The home screen shows the player with name and avatar, one big germ with five others around it, and a gold play button; pick one of six germs, each with its own power, and one of five worlds. Tabs for leaderboard, online, workshop and events are marked as coming soon. Drag or use the see-through thumb stick to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals, who all start with the same strength. The round can be paused, and it ends on a ranking page with a picture of the painted world.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="yazi.css">
 <link rel="stylesheet" href="stil.css">
@@ -31,6 +31,8 @@
   <symbol id="i-etkin" viewBox="0 0 24 24"><path fill="currentColor" d="M4 12.500h16V21H4z"/><path d="M3 8.500h18v4H3zM12 8.500V21M12 8.500C9.500 8.500 7 7.500 7 5.500S10.500 3 12 8.500c1.500-5.500 5-5 5-3s-2.500 3-5 3z"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-ev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.500L2 11.500h3V21h5.200v-6h3.600v6H19v-9.500h3z"/></symbol>
+  <symbol id="i-cak" viewBox="0 0 24 40"><path fill="currentColor" stroke="none" d="M22 13L4 4l2 6zM21 21L1 18v5zM22 28L5 35l3.500 3z"/></symbol>
   <symbol id="i-arti" viewBox="0 0 24 24"><path stroke-width="3.400" d="M12 5.500v13M5.500 12h13"/></symbol>
 </svg>
 
@@ -43,11 +45,12 @@
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
       <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><b id="kac">0</b><i><u id="xp"></u></i></p>
     </div>
-    <button id="ses" class="round snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
-    <div id="pad" role="group" aria-label="Yön tuşları"><button tabindex="-1" aria-label="Yukarı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Sağ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Aşağı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button><button tabindex="-1" aria-label="Sol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.500l7.500 11h-15z"/></svg></button></div>
+    <button id="dur" class="round" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.200" d="M8.200 5.500v13M15.800 5.500v13"/></svg></button>
+    <div id="pad" role="img" aria-label="Yön kolu"></div>
   <button id="split" aria-label="Sürüyü böl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="16.500" r="4"/><circle cx="17.500" cy="7.500" r="4"/><path d="M13.500 16.500h6M17 14l2.500 2.500L17 19M10.500 7.500h-6M7 5L4.500 7.500 7 10"/></svg><span>Böl</span></button>
   <button id="power"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
   </div>
+  <b id="say" aria-hidden="true"></b>
   <p id="msg" role="status"></p>
   <section id="duzen" hidden aria-labelledby="duzenT">
     <h2 id="duzenT">Tuşlarını yerleştir</h2><p id="duzenS" role="status"></p>
@@ -94,12 +97,28 @@
 
 </div>
 
-<section id="end" hidden aria-labelledby="endT">
-  <div class="won"><i class="face" id="endFace" aria-hidden="true"></i><div><h2 id="endT"></h2><p id="endS"></p></div></div>
-  <ol id="rank"></ol>
-  <button class="go" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5l12 7-12 7z"/></svg>Tekrar oyna</button>
-  <button class="plain" id="change">Ana ekran</button>
-</section>
+<section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT"><div class="box">
+  <h2 id="araT">Duraklatıldı</h2>
+  <button id="devam" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5l12 7-12 7z"/></svg>Devam et</button>
+  <button role="switch" data-set="ses"><span>Ses</span><i></i></button>
+  <button id="cik" class="satir"><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg aria-hidden="true"><use href="#i-ev"/></svg></button>
+</div></section>
+
+<section id="end" hidden aria-labelledby="endT"><div class="kagit">
+  <svg class="yaprak" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.9 1.0C3.9 -1.2 10.2 0.9 15.8 0.9C21.5 0.9 23.7 1.0 29.0 1.0C34.3 1.0 36.7 0.9 42.4 0.9C48.0 1.0 51.7 1.3 57.3 1.2C62.8 1.2 64.8 0.7 70.2 0.7C75.6 0.7 78.4 1.2 84.2 1.2C90.0 1.3 96.3 -1.1 99.2 1.0C102.1 3.1 98.4 7.5 98.5 11.9C98.6 16.2 99.3 18.4 99.5 22.8C99.7 27.1 99.6 29.3 99.5 33.7C99.4 38.0 99.2 40.2 99.2 44.6C99.1 48.9 99.2 51.1 99.1 55.4C99.0 59.8 98.8 62.0 98.6 66.3C98.5 70.7 98.4 72.9 98.5 77.2C98.5 81.6 99.1 83.8 99.0 88.1C99.0 92.4 101.0 96.7 98.1 98.8C95.2 100.9 89.9 98.6 84.5 98.6C79.0 98.7 76.3 98.9 70.9 99.0C65.6 99.1 63.2 99.1 57.7 99.1C52.2 99.1 49.0 99.1 43.3 99.1C37.6 99.1 35.1 99.0 29.3 99.1C23.6 99.2 20.1 99.6 14.6 99.6C9.0 99.6 4.2 101.3 1.5 99.0C-1.1 96.7 1.4 92.5 1.4 88.1C1.3 83.8 1.3 81.6 1.2 77.2C1.1 72.9 0.9 70.7 0.8 66.3C0.7 62.0 0.7 59.8 0.7 55.4C0.7 51.1 0.8 48.9 0.8 44.6C0.7 40.2 0.4 38.0 0.5 33.7C0.6 29.3 1.2 27.1 1.3 22.8C1.4 18.4 1.0 16.3 0.9 11.9C0.8 7.5 -2.1 3.2 0.9 1.0z"/></svg>
+  <div class="nokta" aria-hidden="true"></div>
+  <img class="marka" src="resim/logo.webp" width="900" height="195" alt="Germ Gang">
+  <div id="sahne"><canvas id="endC" role="img" aria-label="Turun sonunda dünya"></canvas></div>
+  <div class="baslik"><svg aria-hidden="true"><use href="#i-cak"/></svg><h2 id="endT"></h2><svg aria-hidden="true"><use href="#i-cak"/></svg></div>
+  <p id="endM"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></p>
+  <ul id="endS">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#f08a1c" d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M19.400 4.600l-2.100 2.100M6.700 17.300l-2.100 2.100"/><circle cx="12" cy="12" r="5.200" fill="#ffc22e" stroke="#c9630c" stroke-width="1.600"/></svg><span id="endU"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#0c3f4a" stroke-width="1.600"><path fill="#3fc1aa" d="M8.700 19l1.300-13L12 2.500 14 6l1.300 13z"/><path fill="#ffd23f" d="M5.500 22.500V19h13v3.500z"/></svg><span id="endA"></span></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#168fc4" stroke-width="2.600" d="M20.500 9.500A9 9 0 0 0 4.200 7.600M3.500 14.500a9 9 0 0 0 16.300 1.900M4 3v5h5M20 21v-5h-5"/><path fill="#ffc22e" stroke="#c9630c" stroke-width="1.200" d="M13.300 6.500L8.700 13h2.800l-.8 4.500 4.600-6.500h-2.800z"/></svg><span id="endE"></span></li>
+  </ul>
+  <div class="liste"><h3><svg aria-hidden="true"><use href="#i-kupa"/></svg>Sıralama<small>Boyanan alan</small></h3><ol id="rank"></ol></div>
+  <div class="son"><button class="go kirmizi" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.200" d="M19.500 12.500a7.500 7.500 0 1 1-2.300-5.800M18.500 2.500v5h-5"/></svg>Tekrar oyna</button><button class="plain" id="change"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekran</span></button></div>
+</div></section>
 
 <div id="fade" aria-hidden="true"></div>
 
@@ -112,6 +131,7 @@
 <script src="gosterge.js"></script>
 <script src="ana.js"></script>
 <script src="tuslar.js"></script>
+<script src="sonuc.js"></script>
 <script src="oyun.js"></script>
 </body>
 </html>

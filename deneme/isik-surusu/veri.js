@@ -3,7 +3,8 @@
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v, pick = a => a[Math.random() * a.length | 0];
 const ROUND = 180, R = 1500, CELL = 52, STRAYS = 300;      // seconds, world radius, land cell, free lights on the ground
 const START_N = 14, CLUMP = .5, EDGE = 1.08;               // first swarm size, strength gained by gathering, lead needed to win lights over
-const BIRTHS = 9, SOFT_N = 80, SHED = .045, RIVAL_SPEED = .95; // new lights a second, size where a swarm starts shedding and how fast, rivals are a touch slower
+const BIRTHS = 9, SOFT_N = 80, SHED = .045;               // new lights a second, size where a swarm starts shedding and how fast
+const NEAR = [95, 120, 145, 170, 195, 220, 245, 270, 295, 320]; // a fair start: how far the first lights lie from every swarm
 const speedOf = n => 178 * Math.pow(START_N / Math.max(START_N, n), .16), radiusOf = n => 7.8 * Math.sqrt(n) + 9;
 
 // Colours belong to characters: the first six rows are the six characters, the last two are for twins (eight swarms, six characters).

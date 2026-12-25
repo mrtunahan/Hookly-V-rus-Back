@@ -13,7 +13,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-*` (oyundaki ana ekran), `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `tur-sonu`, `tuslari-yerlestir`. `taslak-*`: sekmelerin dolu hâli (örnek veri, henüz oyunda değil). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-*` (oyundaki ana ekran), `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`. `taslak-*`: sekmelerin dolu hâli (örnek veri, henüz oyunda değil). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -43,7 +43,8 @@ Arayüz: koyu zemin `#170c33`, panel `#23143f`, kenar `#7f6db4`, yazı `#fffaf4`
 | Ana ekran, pencereler, sekmeler | `index.html`, `ana.js`, `lobi.css` |
 | Düğmeler, tur ekranı, kartlar, sonuç | `index.html`, `stil.css` |
 | Yarış çubuğu, mini harita, saat | `gosterge.js` |
-| Yön tuşları, tuşların yeri | `tuslar.js` |
+| Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |
+| Tur sonu sayfası ve resmi | `sonuc.js`, `stil.css` |
 | Güç ve evrim ikonları | `oyun.js`, `ICON` |
 | Karakter resimleri, logo, ana ekranın arkası | `resim/` |
 | Yavrular, dizilişler, bitkiler, evler, zemin, paletler | `sanat.js` (`baby`, `HERD`, `TONE`) |

@@ -1,6 +1,6 @@
 // Germ Gang: what you read during a round. The race bar on top, the small map, the clock with its twelve knobs, place, share and evolution. draw() is called about eight times a second, never every frame, and shares the work out: the dots and the clock every time, the painted ground and the race bar in turns.
 'use strict';
-const show = v => '%' + (v < 10 ? v.toFixed(1).replace('.', ',') : Math.round(v));
+const show = v => '%' + (v < 9.95 ? v.toFixed(1).replace('.', ',') : Math.round(v));
 const Hud = (() => {
 const $ = id => document.getElementById(id), bar = $('share'), bg = bar.getContext('2d'), mini = $('mini'), mg = mini.getContext('2d');
 let turn = 0, ground, own, W = null, M = null, S = 0, U = 1, F = 1, B = 1, picture = null, faces = [], small, pen, im, out, solid, mask, base, over, ink, shore = [], stale = true, second = -1, was = '';
