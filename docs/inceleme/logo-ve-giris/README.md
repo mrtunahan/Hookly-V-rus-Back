@@ -1,6 +1,6 @@
 # Germ Gang: logo ve giriş ekranı önerileri
 
-Bunlar tasarım önerisidir, oyuna henüz bağlanmadı. `deneme/isik-surusu` şimdilik eski logoyla çalışır.
+Proje sahibi 2 numarayı, **Ortak G**'yi seçti. Seçilen logo ve yeni giriş ekranı `deneme/isik-surusu` içinde çalışıyor; bu klasör önerilerin kaydıdır.
 
 ![Üç logo ve uygulama simgesi](1-logo-onerileri.webp)
 
@@ -21,8 +21,6 @@ Uygulama simgesi (`simge-g.svg`) üçüyle de kullanılabilir.
 ![Yatay](2-giris-ekrani-yatay.webp)
 
 Tabak ve altı küçük seçim yuvarlağı kalkar; seçim, çetenin kendisidir. Seçilen önde ve büyük durur, öteki beşi arkasındadır. Birine dokununca o öne geçer ve ekran onun rengine döner. Öndekine dokununca gücü açılır. Mod satırı, "Salgını Başlat" ve alt menü aynı kalır.
-
-Oyuna bağlarken: `#vitrin` `.kagit` içinden `.sahne.cete` içine taşınır, düğmelere `data-n="(i - seçilen + 6) % 6"` yazılır, stiller `giris-ekrani.css` dosyasındadır.
 
 ![Üç logo aynı ekranda](3-logolar-ekranda.webp)
 

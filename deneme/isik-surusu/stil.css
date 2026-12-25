@@ -51,15 +51,15 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 /* ---------- opening film ---------- */
 #intro{position:fixed;inset:0;z-index:9;overflow:hidden}
 #film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;background:#170c33;transition:opacity .5s}
-#introT{position:absolute;left:0;right:0;top:15%;margin:auto;width:min(86vw,34rem);height:auto;opacity:0;pointer-events:none}
+#introT{position:absolute;left:0;right:0;top:11%;margin:auto;width:min(74vw,19rem);height:auto;opacity:0;pointer-events:none}
 .titled #introT{opacity:1;animation:land .7s cubic-bezier(.3,1.5,.5,1)}
 @keyframes land{from{opacity:0;transform:scale(.35)}40%{opacity:1}}
 #intro button{box-shadow:none}
 #introS{position:absolute;right:calc(var(--r) + 16px);top:calc(var(--t) + 14px)}.snd .mute,.snd[aria-pressed=false] .wave{display:none}.snd[aria-pressed=false] .mute{display:block}
 #skip{position:absolute;right:calc(var(--r) + 16px);bottom:calc(var(--b) + 24px);display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:0 1rem 0 1.3rem;border-radius:1.5rem;background:#fff;color:var(--d0);font-size:1.15rem;font-weight:700}#skip svg{width:1.4rem;height:1.4rem}
 #introS,#skip{transition:opacity .2s}.out{pointer-events:none}.out #film,.out #introS,.out #skip{opacity:0}
-@media(min-aspect-ratio:5/8){#introT{top:6%;width:min(68vw,34rem)}}
-@media(min-aspect-ratio:21/20){#introT{top:50%;width:min(52vw,40rem)}}
+@media(min-aspect-ratio:5/8){#introT{top:7%;width:min(46vw,24rem)}}
+@media(min-aspect-ratio:21/20){#introT{top:49%;width:min(32vw,34rem,72vh)}}
 
 /* ---------- in the round: white pieces on the world ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;--dis:#1b0a2e59}

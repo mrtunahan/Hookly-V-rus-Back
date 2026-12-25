@@ -30,7 +30,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `tuslar.js` | Yön kolu ve "Tuşları yerleştir" ekranı |
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
 | `oyun.js` | Tur ekranları, geri sayım, duraklatma, ayarların kaydı, kamera, dokunma, ses, döngü |
-| `resim/` | Hazır görseller: 6 karakter ve her birinin `-gece`, `-cimen` renkleri (seçilince yüklenir), `liderler.webp`, `evrimler.webp` (12 evrim, `veri.js` içindeki `EVOS` sırasıyla yan yana), logo, `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
+| `resim/` | Hazır görseller: 6 karakter ve her birinin `-gece`, `-cimen` renkleri (seçilince yüklenir), `liderler.webp`, `evrimler.webp` (12 evrim, `veri.js` içindeki `EVOS` sırasıyla yan yana), `simge.svg` (uygulama simgesi), `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
 | `yazi.css` | Yazı tipi, tek dosya |
 
 **Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.
@@ -46,7 +46,9 @@ Sıvı dururken saniyede en çok 30 kare çizilir, bir dakika dokunulmazsa ve tu
 Ana düğmenin kabuğu canlıdır: dokunulan yer içeri göçer, dalga kenar boyunca yayılır, alttaki topuzlar uzayıp toplanır. Seçim halkası, iki parçalı anahtar ve alt menüdeki işaret tek bir damladır; eski yerinden kopar, uzar ve yenisinde birleşir. Turda güç düğmesi alttan sıvıyla dolar, sayaçtaki sıvı süreyle birlikte iner, yarış çubuğunun renkleri dalgalı sınırlarla ayrılır, Rütben ve Atölye tabağı on topuzlu bir mikroptur.
 `jole.js` yalnızca sayfalarda çalışır; turda hiçbir parça kare kare değişmez. Sade görüntüde, hareket azaltmada ve bir dakika dokunulmayınca durur. Çalışamazsa `stil.css` içindeki düz düğme ve halkalar kalır.
 
-**Ana ekran:** Önce karakter seçilir, renk karakterden bütün sayfaya yayılır. "Salgını Başlat" mod ve harita adımını açar, turu oradaki "Başla" başlatır. "Mod" satırı aynı adımı açar ama tur başlatmaz. Büyük karaktere dokununca Karakterler sayfası açılır (güç ve özellik). Alınacak ödül varsa sekmenin üstünde nokta çıkar. Henüz olmayanlar "Yakında" der: 3v3 ve müzik.
+**Logo:** "erm" ve "ang" aynı G'yi paylaşır; G, ağzı açık bir mikroptur. `index.html` içinde tek bir vektördür (`#i-logo`), rengi `--ad` (sıvısı), `--adI` (alt kenarındaki ışık) ve `--adG` (gölgesi) ile değişir. Renkli zeminde beyazdır, beyaz kâğıtta karakterin rengini alır.
+
+**Ana ekran:** Karakter seçimi çetenin kendisidir: seçilen önde ve büyük, öteki beşi arkasında durur. Birine dokununca altısı da yeni yerine yüzer ve renk karakterden bütün sayfaya yayılır; sade görüntüde ve hareket azaltmada yer değiştirme anında olur. Yerler `lobi.css` içindeki `.cete` satırlarındadır. "Salgını Başlat" mod ve harita adımını açar, turu oradaki "Başla" başlatır. "Mod" satırı aynı adımı açar ama tur başlatmaz. Öndeki karaktere dokununca Karakterler sayfası açılır (güç ve özellik). Alınacak ödül varsa sekmenin üstünde nokta çıkar. Henüz olmayanlar "Yakında" der: 3v3 ve müzik.
 
 **Sıralama:** "Bu hafta" oynadığın turlardaki sürülerin tablosudur; herkes bitirdiği sıraya göre kupa alır (`CUPS`), pazartesi yeni hafta başlar, haftayı bitirdiğin sıranın ödülü (`WEEKLY`) bir sonraki açılışta alınır. Rakipler bilgisayardır, gerçek oyuncuların tablosu değildir. "Rütben" beş basamaktır: Zerre, Küme, Koloni, Salgın, Efsane. Çıkılan rütbeden aşağı düşülmez.
 

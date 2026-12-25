@@ -5,11 +5,15 @@
 .tepe{grid-area:t;display:flex;align-items:center;gap:.6rem;padding:calc(var(--t) + .85rem) calc(var(--r) + 1rem) .3rem calc(var(--l) + 1rem)}.tepe h2{flex:1;font-size:1.7rem;padding-left:.15rem}
 #prof{flex:1;display:flex;align-items:center;gap:.6rem;min-height:2.9rem;text-align:start;font-weight:700;font-size:1.15rem}#prof b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#prof .kap{--s:2.75rem;--rim:2.5px;--golge:#0000}
 .elmas{display:flex;align-items:center;gap:.35rem;min-height:2.75rem;flex:none;padding:0 .9rem 0 .6rem;border-radius:1.5rem 1.3rem 1.45rem 1.25rem/1.3rem 1.5rem 1.25rem 1.45rem;background:var(--inci);box-shadow:0 .2rem 0 var(--golge);font-weight:700;font-size:1.08rem;font-variant-numeric:tabular-nums}.elmas svg{width:1.4rem;height:1.4rem}
-#logo{grid-area:e;justify-self:center;width:min(54vw,13.5rem);margin-top:.5rem}#logo img{display:block;width:100%;height:auto}
-#menu .sahne{padding-bottom:1.2rem}
-#buyuk{--s:min(60cqw,76cqh,24rem);--k:1.16}#buyuk .kar,#sayfa .ana>.kar{pointer-events:none}
+#logo{grid-area:e;justify-self:center;width:min(62vw,15.5rem)}#logo svg{display:block;width:100%;height:auto} /* the logo is i-logo in index.html: --ad its liquid, --adI the light through its lower rim, --adG its shadow */
+#buyuk .kar,#sayfa .ana>.kar{pointer-events:none}
+/* the gang itself is the choice: yours in front (--g), the other five close behind it, in their order from the right round to the left */
+.cete{--g:min(58cqw,72cqh,26rem)}.cete #buyuk{--s:var(--g);--k:1.14;z-index:1;align-self:end;margin-bottom:.5rem;background:none;box-shadow:none}
+#vitrin{position:absolute;left:calc(50% - var(--kay,0rem));bottom:calc(.5rem + var(--g)*.5);width:0;height:0}
+#vitrin button{position:absolute;left:calc(var(--g)*var(--x,0));top:calc(var(--g)*var(--y,0));width:calc(var(--g)*var(--z,.9));aspect-ratio:1;border-radius:50%;translate:-50% -50%;rotate:var(--w,0deg)}
+#vitrin [aria-checked=true]{opacity:0;pointer-events:none}#vitrin [data-n="1"]{--x:.585;--y:.25;--z:.5;--w:5deg}#vitrin [data-n="2"]{--x:.56;--y:-.27;--z:.42;--w:9deg}#vitrin [data-n="3"]{--x:-.17;--y:-.59;--z:.36;--w:-5deg}#vitrin [data-n="4"]{--x:-.57;--y:-.24;--z:.42;--w:-9deg}#vitrin [data-n="5"]{--x:-.585;--y:.27;--z:.5;--w:-5deg}
 .zip>.kar{animation:zip .4s cubic-bezier(.3,1.6,.5,1)}@keyframes zip{from{transform:translate(-50%,-53%) scale(.78)}}
-#etiket{font-size:1.85rem;letter-spacing:.07em;padding-left:.07em;font-kerning:none} /* wide enough that KIVIL keeps its I and V apart */
+#etiket{margin-bottom:.9rem;font-size:1.85rem;letter-spacing:.07em;padding-left:.07em;font-kerning:none} /* wide enough that KIVIL keeps its I and V apart */
 .raf{display:flex;justify-content:center;gap:.65rem;margin:1rem 0 1.1rem}
 .raf>button{border-radius:50%;padding:0}.raf .kap{--s:clamp(2.7rem,12.4vw,3.15rem)}.raf .kap{background:radial-gradient(circle at 50% 35%,var(--a1),var(--a2) 78%)}.raf .kap.har{background:url(resim/haritalar.webp) calc(8% + var(--c)*21%)/750% auto}
 .raf [aria-checked=true] .kap{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--d0)}.akar [aria-checked=true] .kap{box-shadow:0 0 0 3px #fff!important}
@@ -61,12 +65,14 @@
 .box label{font-weight:700;margin-top:.2rem}.yazgi{text-transform:none}.yuzler{display:grid;grid-template-columns:repeat(4,1fr);justify-items:center;gap:.7rem;padding:.5rem 0}.yuzler button{border-radius:50%}.yuzler .kap{--s:clamp(3rem,16vw,4.4rem)}.yuzler [aria-checked=true] .kap{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--d0)}
 .box .satir:disabled{cursor:default;color:var(--soluk)}.box .satir em{font-weight:500;font-size:1rem}.box .duz{justify-self:center}
 
-@media(max-height:700px){.liste .satir{min-height:2.75rem;padding-block:.2rem}.raf{margin:.75rem 0 .8rem}#mod{margin-bottom:.8rem}#logo{width:11.5rem;margin-top:.15rem}#sekme button{min-height:3.3rem}.go{min-height:3.6rem;font-size:1.45rem}.tepe{padding-top:calc(var(--t) + .6rem)}#kur>.kagit,#sayfa.tam .kagit{padding-bottom:calc(var(--b) + 1.2rem)}#etiket{font-size:1.65rem}.gorev{min-height:3.7rem!important}}
-@media(min-width:700px) and (min-height:760px){.raf .kap{--s:3.15rem}.haritalar .kap{--s:3.6rem}#logo{width:16rem}.yuzler .kap{--s:4rem}}
+@media(max-height:700px){.liste .satir{min-height:2.75rem;padding-block:.2rem}.raf{margin:.75rem 0 .8rem}#mod{margin-bottom:.8rem}#logo{width:min(52vw,11.5rem)}#sekme button{min-height:3.3rem}.go{min-height:3.6rem;font-size:1.45rem}.tepe{padding-top:calc(var(--t) + .6rem)}#kur>.kagit,#sayfa.tam .kagit{padding-bottom:calc(var(--b) + 1.2rem)}#etiket{font-size:1.65rem}.gorev{min-height:3.7rem!important}}
+@media(min-width:700px) and (min-height:760px){.raf .kap{--s:3.15rem}.haritalar .kap{--s:3.6rem}#logo{width:20rem}.yuzler .kap{--s:4rem}}
 @media(min-width:700px) and (max-aspect-ratio:1/1){.sf>.kagit>*{width:100%;max-width:30rem;margin-inline:auto}#sayfa .kagit>.ic{max-width:30.8rem}}
-@media(min-aspect-ratio:1/1){.tepe{padding-right:2.7rem}.iki{width:min(100% - 4.4rem,24rem);margin-right:1.3rem}#menu .sahne,#kur .sahne,#sayfa .sahne{padding:0 1.4rem .6rem 0}#logo{margin-right:1.4rem;width:min(26vw,15rem)}#menu>.kagit,#sayfa:not(.tam)>.kagit,#kur>.kagit{padding-bottom:1rem}.box{max-height:calc(100dvh - 2.5rem)}.yuzler{grid-template-columns:repeat(8,1fr)}.yuzler .kap{--s:2.9rem}#kural{min-height:0}#sayfa .kagit>.ic{max-width:28.8rem}}
+@media(min-aspect-ratio:1/1){.tepe{padding-right:2.7rem}.iki{width:min(100% - 4.4rem,24rem);margin-right:1.3rem}#menu .sahne,#kur .sahne,#sayfa .sahne{padding:0 1.4rem .6rem 0}#logo{margin-right:1.4rem;width:min(26vw,18rem)}#menu .sahne.cete{--kay:.7rem;padding-bottom:0}#menu>.kagit,#sayfa:not(.tam)>.kagit,#kur>.kagit{padding-bottom:1rem}.box{max-height:calc(100dvh - 2.5rem)}.yuzler{grid-template-columns:repeat(8,1fr)}.yuzler .kap{--s:2.9rem}#kural{min-height:0}#sayfa .kagit>.ic{max-width:28.8rem}}
 @media(orientation:landscape) and (max-height:559px){
-  #logo{display:none}#sekme button{display:flex;justify-content:center;align-items:center;gap:.45rem;max-width:11rem;min-height:2.75rem;font-size:.95rem}#sekme svg{width:1.4rem;height:1.4rem}#sekme{padding-bottom:calc(var(--b)*.7)}
+  /* a low screen: the logo stands on the white sheet and takes the colour itself */
+  #logo{grid-area:auto;position:absolute;left:74%;top:calc(var(--t) + 1rem);width:min(24vw,12rem);margin:0;translate:-50% 0;--ad:var(--zemin);--adI:var(--golge);--adG:var(--yol)}#menu>.kagit{justify-content:flex-end;padding-bottom:1.6rem}#etiket{margin-bottom:.6rem}
+  #sekme button{display:flex;justify-content:center;align-items:center;gap:.45rem;max-width:11rem;min-height:2.75rem;font-size:.95rem}#sekme svg{width:1.4rem;height:1.4rem}#sekme{padding-bottom:calc(var(--b)*.7)}
   .raf{margin:.55rem 0 .7rem}.raf .kap{--s:2.85rem}.haritalar .kap{--s:3.2rem}#mod{margin-bottom:.7rem;min-height:2.9rem}.go{min-height:3.2rem;font-size:1.4rem}.tepe{padding-top:calc(var(--t) + .5rem)}.baslik,#kurA{font-size:1.4rem}.yazi,#kural{font-size:.98rem;margin-top:.2rem}#sayfa .kagit>.go{margin-top:.5rem}.renkler{margin-top:.5rem}
   .box .ic{grid-template-columns:1fr 1fr}.box .ic>:is(label,.yazgi,.yuzler,.go,.duz){grid-column:1/-1}.box>*{max-width:44rem}.box .ic{max-width:calc(44rem + 6px)}
 }
