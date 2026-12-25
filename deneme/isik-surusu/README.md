@@ -25,7 +25,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
 | `ara.js` | Duraklatma sayfası: beş haritanın kenarı, ortası ve renkleri |
 | `oyun.js` | Tur ekranları, geri sayım, duraklatma, ayarların kaydı, kamera, dokunma, ses, döngü |
-| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş harita yan yana) |
+| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
 | `yazi.css` | Yazı tipi, tek dosya |
 | `lobi.html`, `lobi.js` | Dört sekmenin dolu hâlini gösteren tıklanabilir taslak, oyuna bağlı değil |
 
@@ -33,7 +33,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
 
-**Ana ekran:** Çalışanlar: karakter, harita, ad, avatar, ayarlar ve OYNA. Oyunda henüz olmayanların yeri hazır, içleri "Yakında" der: Sıralama, Çevrimiçi, Atölye, Etkinlikler, Işık Koşusu 3v3, müzik. Seviye (1), canlar (5) ve VirusGem (0) herkeste aynıdır, `ana.js` başında durur ve hiçbir şeyi etkilemez. Kayıt anahtarları: `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz`.
+**Ana ekran:** Önce karakter seçilir, "Salgını Başlat" mod ve harita sayfasını açar, turu oradaki "Başla" başlatır. "Mod" düğmesi aynı sayfayı açar ama tur başlatmaz, "Tamam" ana ekrana döner. Çalışanlar: karakter, harita, ad, avatar ve ayarlar. Oyunda henüz olmayanların yeri hazır, içleri "Yakında" der: Sıralama, Çevrimiçi, Atölye, Etkinlikler, Işık Koşusu 3v3, müzik. Seviye (1), canlar (5) ve VirusGem (0) herkeste aynıdır, `ana.js` başında durur ve hiçbir şeyi etkilemez. Kayıt anahtarları: `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz`.
 
 **Tur göstergeleri:** Üstte sürüler birinciden sona dizilir; taç birincide, beyaz halkalı yüz sensin. Saatin 12 topuzundan her 15 saniyede biri söner. Yeşil sayı evrim sayın, yanındaki çubuk sonrakine kalan. `Hud.draw` saniyede en çok sekiz kez çağrılır ve işi böler: noktalar ile saat her seferinde, boyalı zemin ve yarış çubuğu sırayla çizilir. Kıyı, duvar, yol ve akıntılar tur başında bir kez çizilir.
 

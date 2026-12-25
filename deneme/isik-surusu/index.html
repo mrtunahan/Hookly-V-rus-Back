@@ -30,6 +30,8 @@
   <symbol id="i-atolye" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.300 18a2 2 0 0 0 1.700 3h12a2 2 0 0 0 1.700-3L14 9V3"/><path fill="currentColor" stroke="none" d="M8.300 13.500h7.400l3 4.900a1 1 0 0 1-.9 1.500H6.200a1 1 0 0 1-.9-1.500z"/></symbol>
   <symbol id="i-etkin" viewBox="0 0 24 24"><path fill="currentColor" d="M4 12.500h16V21H4z"/><path d="M3 8.500h18v4H3zM12 8.500V21M12 8.500C9.500 8.500 7 7.500 7 5.500S10.500 3 12 8.500c1.500-5.500 5-5 5-3s-2.500 3-5 3z"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
+  <symbol id="i-geri" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
+  <symbol id="i-yer" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 1 7.500 7.500C19.500 15 12 22 12 22S4.500 15 4.500 9.500A7.500 7.500 0 0 1 12 2zm0 4.700a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
   <symbol id="i-ev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.500L2 11.500h3V21h5.200v-6h3.600v6H19v-9.500h3z"/></symbol>
   <symbol id="i-cak" viewBox="0 0 24 40"><path fill="currentColor" stroke="none" d="M22 13L4 4l2 6zM21 21L1 18v5zM22 28L5 35l3.500 3z"/></symbol>
@@ -90,8 +92,8 @@
   <div id="vitrin" role="radiogroup" aria-label="Vitrin karakteri"><div id="isik" aria-hidden="true"></div><button id="etiket"></button></div>
 
   <div id="alt">
-    <button id="mod"><b>Uyanış Turu</b><small></small><svg class="ok" aria-hidden="true"><use href="#i-ileri"/></svg></button>
-    <button id="go" class="go">OYNA</button>
+    <button id="mod"><b>Mod</b><svg class="yer" aria-hidden="true"><use href="#i-yer"/></svg><small></small><svg class="ok" aria-hidden="true"><use href="#i-ileri"/></svg></button>
+    <button id="go" class="go">Salgını Başlat</button>
   </div>
 </main>
 
@@ -101,6 +103,14 @@
   <button data-s="atolye"><svg aria-hidden="true"><use href="#i-atolye"/></svg>Atölye</button>
   <button data-s="etkinlikler"><svg aria-hidden="true"><use href="#i-etkin"/></svg>Etkinlikler</button>
 </nav>
+
+<section id="kur" hidden role="dialog" aria-modal="true" aria-labelledby="kurT">
+  <div class="ust"><button class="round" id="kurX" aria-label="Geri dön"><svg aria-hidden="true"><use href="#i-geri"/></svg></button><h2 id="kurT">Mod ve harita</h2><img id="kurK" width="512" height="512" alt=""></div>
+  <div class="modlar" role="radiogroup" aria-label="Mod"></div>
+  <div class="mekan"><img id="kurP" width="800" height="640" alt=""><h3 id="kurA"></h3><p id="kural"></p></div>
+  <div class="haritalar" role="radiogroup" aria-label="Harita"></div>
+  <button class="go" id="basla"></button>
+</section>
 
 <section id="sayfa" hidden role="dialog" aria-labelledby="sayfaT"><div class="bas"><h2 id="sayfaT"></h2><button class="round" id="sayfaX" aria-label="Kapat"><svg aria-hidden="true"><use href="#i-kapat"/></svg></button></div><div class="ic" tabindex="-1"></div></section>
 

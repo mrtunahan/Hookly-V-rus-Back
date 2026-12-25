@@ -12,7 +12,7 @@
 .cer{flex:none;width:3.3rem;height:3.3rem;border-radius:50%;background:#54389c;display:grid;place-items:center}.cer .face{width:88%}
 #prof u{position:absolute;left:2.25rem;bottom:-.15rem;width:1.3rem;height:1.3rem;padding:.28rem;border-radius:50%;background:var(--sun);color:var(--bean)}
 .kim{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:start;gap:.1rem .5rem}.kim b{grid-column:1/-1;font-size:1.2rem;line-height:1.15;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kim em,#etiket em,.sv{font-style:normal;font-weight:600;font-size:.95rem;line-height:1.15;white-space:nowrap;color:var(--sun)}
+.kim em,.sv{font-style:normal;font-weight:600;font-size:.95rem;line-height:1.15;white-space:nowrap;color:var(--sun)}
 #can{display:flex;gap:.18rem}#can svg{width:.95rem;height:.95rem;fill:#ff5470}#can svg.bos{fill:#8d7cba}
 #gem{display:flex;align-items:center;gap:.4rem;height:2.75rem;padding:0 .4rem 0 .6rem;border-radius:1.4rem;background:#170c33b3;font-size:1.1rem;font-variant-numeric:tabular-nums}#gem b{font-weight:700}#gem>svg{width:1.45rem;height:1.45rem}
 #gem i{width:1.6rem;height:1.6rem;padding:.34rem;border-radius:50%;background:#2fc45a;color:#fff}
@@ -30,12 +30,12 @@
 .kar img{position:relative;display:block;width:100%;height:100%;animation:salin 3.4s ease-in-out calc(var(--n)*-.7s) infinite alternate}
 @keyframes salin{from{transform:translateY(1.5%) rotate(-1.2deg)}to{transform:translateY(-2.5%) rotate(1.2deg)}}
 #isik{position:absolute;left:50%;bottom:4.1rem;width:calc(var(--h)*.62);height:calc(var(--h)*.09);margin-left:calc(var(--h)*-.31);border-radius:50%;background:#14261b80}
-#etiket{position:absolute;z-index:4;left:0;right:0;bottom:0;display:grid;justify-items:center;font-size:1.75rem;line-height:1.1;font-weight:700;text-shadow:0 2px 10px var(--ink),0 0 4px var(--ink)}#etiket em{font-size:1.05rem}
+#etiket{position:absolute;z-index:4;left:0;right:0;bottom:0;display:grid;place-items:center;min-height:2.75rem;font-size:1.75rem;line-height:1.3;font-weight:700;letter-spacing:.05em;text-shadow:0 2px 10px var(--ink),0 0 4px var(--ink)}
 
 /* below: what to play, and play */
 #alt{display:grid;gap:.9rem;width:min(100%,24rem);padding-top:1.4rem}
-#mod{display:flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 .8rem 0 1.3rem;border-radius:1.5rem;background:#33215f;text-align:start}#mod b{flex:1;font-size:1.15rem;line-height:1.2;font-weight:600}#mod small{font-size:1rem;color:var(--soft)}#menu #mod .ok{width:1.3rem;height:1.3rem;flex:none;color:var(--soft)}
-#go{min-height:4.4rem;border-radius:2.2rem;font-size:2.1rem;letter-spacing:.03em}
+#mod{display:flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 .8rem 0 1.3rem;border-radius:1.5rem;background:#33215f;text-align:start}#mod b{flex:1;font-size:1.15rem;line-height:1.2;font-weight:600}#mod small{font-size:1rem;color:var(--soft)}#menu #mod .yer{width:1.15rem;height:1.15rem;flex:none;color:#a48be6;margin-right:-.15rem}#menu #mod .ok{width:1.3rem;height:1.3rem;flex:none;color:var(--soft)}
+#go{min-height:4.4rem;border-radius:2.2rem;font-size:1.95rem}
 .amb{flex:none;width:2.9rem;height:2.9rem;padding:.6rem;border-radius:50%;background:#54389c;color:var(--sun)}
 .yazi{flex:1;display:grid;gap:.1rem}.yazi b{font-size:1.25rem;line-height:1.15;font-weight:700}.yazi small{font-size:.95rem;line-height:1.25;color:var(--soft)}
 
@@ -75,14 +75,22 @@
 /* not in the game yet */
 .yakin{display:grid;justify-items:center;gap:.5rem;padding:9vh 1.5rem 1rem;text-align:center;font-size:1.1rem}.yakin img{width:11rem;max-width:40vh;height:auto}.yakin b{font-size:1.6rem;line-height:1.1;color:var(--sun)}.yakin p{max-width:19rem;text-wrap:balance}
 
-/* profile, settings, mode */
+/* the step after the character: mode and map */
+#kur{position:fixed;inset:0;z-index:5;display:grid;grid-template:auto auto minmax(0,1fr) auto auto/minmax(0,1fr);gap:.9rem;max-width:34rem;margin:auto;padding:calc(var(--t) + 12px) calc(var(--r) + 14px) calc(var(--b) + 22px) calc(var(--l) + 14px);animation:gel .28s cubic-bezier(.2,.9,.3,1)}#kur::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#3b2766,var(--ink) 60%)}
+@keyframes gel{from{transform:translateX(12%);opacity:0}}
+#kur svg{width:100%;height:100%}#kur .ust{display:flex;align-items:center;gap:.9rem}#kur .ust h2{flex:1;font-size:1.6rem;line-height:1.1;font-weight:700}#kurK{width:3.4rem;height:3.4rem;flex:none}
+.modlar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.modlar button{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;gap:.1rem .6rem;padding:.7rem;border-radius:1.3rem;background:#1b0f38;text-align:start}.modlar .amb{grid-row:1/3;width:2.4rem;height:2.4rem;padding:.45rem}.modlar b{align-self:end;font-size:1.1rem;line-height:1.15;font-weight:700}.modlar small{align-self:start;font-size:.9rem;line-height:1.2;color:var(--soft)}
+.modlar [aria-checked=true]{box-shadow:inset 0 0 0 3px var(--sun)}.modlar :disabled{color:var(--soft);cursor:default}.modlar :disabled .amb{color:var(--soft)}.modlar :disabled small{color:var(--sun)}
+.mekan{position:relative;display:grid;grid-template-rows:1fr auto auto;gap:.2rem;padding:1rem 1.1rem;border-radius:1.6rem;overflow:hidden;text-shadow:0 1px 6px var(--ink);background:url(resim/haritalar.webp) calc(var(--c)*25%) center/auto 100%}#kurP{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.mekan::after{content:"";position:absolute;inset:auto 0 0;height:min(60%,11rem);background:linear-gradient(#170c3300,#170c33d9 62%,#170c33f2)}.mekan h3,.mekan p{position:relative;z-index:1}.mekan h3{grid-row:2;margin:0;font-size:1.5rem;line-height:1.15;font-weight:700}#kural{grid-row:3;line-height:1.3;text-wrap:balance}
+.haritalar{display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}.haritalar button{position:relative;height:3.6rem;border-radius:1rem;overflow:hidden;container-type:size}.haritalar button::before{content:"";position:absolute;left:50%;top:50%;width:max(100cqw,150cqh);aspect-ratio:3/2;transform:translate(-50%,-50%);background:url(resim/haritalar.webp) calc(var(--c)*25%) center/500% 100%}.haritalar [aria-checked=true]{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sun)}
+
+/* profile, settings */
 #perde{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:16px;background:#120927c7}
 #perde .box{max-height:100%;overflow-y:auto;touch-action:pan-y}.box .bas{padding:0 0 .2rem}.box .bas h2{margin:0;text-align:start}.box label{font-weight:600;font-size:1.05rem}
 .yuzler{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}.yuzler button{padding:8%;border-radius:1.1rem;background:#1b0f38;box-shadow:inset 0 0 0 2px #5d4c8a}.yuzler [aria-checked=true]{background:linear-gradient(#fff6bd,#ffcf52);box-shadow:inset 0 0 0 3px #ffe04a}
 .box .mod{display:flex;align-items:center;gap:.8rem;padding:.7rem;border-radius:1.3rem;background:#1b0f38;box-shadow:inset 0 0 0 2px #5d4c8a;text-align:start}.box .mod[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--sun)}.box .yazi small{display:block;color:var(--soft)}
 
-.box div.mod[aria-current]{box-shadow:inset 0 0 0 3px var(--sun)}.box div.mod:not([aria-current]){box-shadow:none;color:var(--soft)}.box div.mod:not([aria-current]) .amb{color:var(--soft)}.box em{font-style:normal;font-weight:600;font-size:.95rem;color:var(--sun)}.box [role=switch]:disabled{color:var(--soft);cursor:default}
-.haritalar{display:grid;grid-template-columns:repeat(6,1fr);gap:.55rem}.haritalar button{grid-column:span 2;display:grid;gap:.25rem;font-size:.9rem;line-height:1.15;font-weight:600;align-content:start}.haritalar button:nth-child(n+4){grid-column:span 3}.haritalar i{display:block;height:4.2rem;border-radius:.9rem;background:url(resim/haritalar.webp) calc(var(--c)*25%) center/500% auto}.haritalar button:nth-child(n+4) i{background-size:500% auto}.haritalar [aria-checked=true]{color:var(--sun)}.haritalar [aria-checked=true] i{box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--sun)}#kural{min-height:2.6rem;text-align:center;line-height:1.3;text-wrap:balance}
+.box em{font-style:normal;font-weight:600;font-size:.95rem;color:var(--sun)}.box [role=switch]:disabled{color:var(--soft);cursor:default}
 .tanit{display:grid;justify-items:center;gap:.5rem;text-align:center;line-height:1.35}.tanit img{width:11rem;height:auto}.tanit b{display:flex;align-items:center;gap:.4rem;font-size:1.3rem;color:var(--sun)}.box .tanit svg{width:1.7rem;height:1.7rem}
 
 /* looking for a match */
@@ -100,11 +108,14 @@
   #manzara{bottom:calc(var(--b) + 4rem);background-position:center 92%;-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}#manzara::after{background:linear-gradient(#170c33b3,#170c3300 30%),linear-gradient(90deg,#170c3300 45%,#170c33b3)}
   #esles{background:linear-gradient(174deg,#a02350,#5a1a55 42%,#170c33 42.300%,#170c33 57.700%,#1d3f9c 58%,#176b9e)}
 }
+@media(min-aspect-ratio:5/4){#kur{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1.25fr) minmax(0,1fr);gap:.9rem 1.3rem;max-width:62rem;max-height:40rem;padding-bottom:calc(var(--b) + 18px)}#kur .ust{grid-column:1/-1}.mekan{grid-area:2/1/5/1}.modlar{grid-template-columns:1fr}.haritalar{grid-template:1fr 1fr/repeat(6,1fr)}#kur .haritalar button{grid-column:span 2;height:auto}#kur .haritalar button:nth-child(n+4){grid-column:span 3}}
 @media(orientation:landscape) and (max-height:559px){
+  #kur{gap:.6rem 1.1rem;padding-top:calc(var(--t) + 8px)}#kurK{width:2.8rem;height:2.8rem}.modlar button{padding:.45rem .6rem}#basla{min-height:3.4rem;font-size:1.5rem}
   #menu{padding-bottom:calc(var(--b) + 4rem)}#manzara{bottom:calc(var(--b) + 3rem)}#logo{width:13rem}#go{min-height:3.7rem;font-size:1.8rem}
   #sekme button{display:flex;justify-content:center;align-items:center;gap:.45rem;max-width:11rem;min-height:2.75rem;padding:0 .4rem}#sekme svg{width:1.5rem;height:1.5rem}#rozet{position:static;margin-left:-.2rem}
   #sayfa{top:calc(var(--t) + 5rem);bottom:calc(var(--b) + 3.6rem);width:min(100%,46rem)}.bas{padding:.4rem 1rem .2rem 1.3rem}.takim span{max-width:4.600rem}#haber{bottom:calc(var(--b) + 4.300rem)}
-  #perde .box{width:min(100%,38rem);grid-template-columns:1fr 1fr;padding:.8rem 1.1rem 1rem}#perde .box>*{grid-column:1/-1}#perde .box>[role=switch],#perde .box>.mod,#perde .box>.satir,#perde .box>#again0{grid-column:auto}#perde .box>#again0{margin:0;align-self:center}.yuzler{grid-template-columns:repeat(8,1fr)}.haritalar{grid-template-columns:repeat(5,1fr)}.haritalar button:nth-child(n){grid-column:auto}#kural{min-height:1.300rem}.yakin{grid-template-columns:auto 1fr;justify-items:start;align-content:center;text-align:start;column-gap:1.5rem;padding:.6rem 2rem;row-gap:.2rem}.yakin img{grid-row:1/3;width:8.500rem}.yakin b{align-self:end}.tanit{grid-template-columns:auto 1fr;justify-items:start;text-align:start;column-gap:1.4rem}.tanit img{grid-row:1/3;width:8.500rem}.tanit b{align-self:end}
+  #perde .box{width:min(100%,38rem);grid-template-columns:1fr 1fr;padding:.8rem 1.1rem 1rem}#perde .box>*{grid-column:1/-1}#perde .box>[role=switch],#perde .box>.satir,#perde .box>#again0{grid-column:auto}#perde .box>#again0{margin:0;align-self:center}.yuzler{grid-template-columns:repeat(8,1fr)}.yakin{grid-template-columns:auto 1fr;justify-items:start;align-content:center;text-align:start;column-gap:1.5rem;padding:.6rem 2rem;row-gap:.2rem}.yakin img{grid-row:1/3;width:8.500rem}.yakin b{align-self:end}.tanit{grid-template-columns:auto 1fr;justify-items:start;text-align:start;column-gap:1.4rem}.tanit img{grid-row:1/3;width:8.500rem}.tanit b{align-self:end}
 }
-@media(max-height:700px) and (orientation:portrait){#logo{width:13.500rem;margin-top:.4rem}#menu{padding-top:calc(var(--t) + 8px)}#alt{gap:.6rem;padding-top:.7rem}#mod{min-height:3.500rem}#go{min-height:4rem}}
-@media(prefers-reduced-motion:reduce){.kar img,#sayfa,.zip,.takim .face{animation:none}.kar{transition:none}}
+@media(max-width:340px){.modlar .amb{display:none}.modlar button{grid-template-columns:1fr;padding:.6rem .8rem}}
+@media(max-height:700px) and (orientation:portrait){#kur{gap:.7rem}.haritalar button{height:3.2rem}#logo{width:13.500rem;margin-top:.4rem}#menu{padding-top:calc(var(--t) + 8px)}#alt{gap:.6rem;padding-top:.7rem}#mod{min-height:3.500rem}#go{min-height:4rem}}
+@media(prefers-reduced-motion:reduce){.kar img,#sayfa,#kur,.zip,.takim .face{animation:none}.kar{transition:none}}
