@@ -97,11 +97,17 @@
 
 </div>
 
-<section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT"><div class="box">
-  <h2 id="araT">Duraklatıldı</h2>
-  <button id="devam" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5l12 7-12 7z"/></svg>Devam et</button>
-  <button role="switch" data-set="ses"><span>Ses</span><i></i></button>
-  <button id="cik" class="satir"><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg aria-hidden="true"><use href="#i-ev"/></svg></button>
+<section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT" aria-describedby="araM"><div class="levha">
+  <div class="golge" aria-hidden="true"></div>
+  <div class="tepe" aria-hidden="true"></div>
+  <div class="icerik">
+    <div class="unvan"><h2 id="araT">Duraklatıldı</h2><p id="araM"></p></div>
+    <div class="secim">
+      <button role="switch" data-set="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.500h4l5.500-4.700v14.400L7 14.500H3z"/><path class="acik" d="M15.800 9.200a4 4 0 0 1 0 5.600M18.400 6.600a7.700 7.700 0 0 1 0 10.800"/><path class="kapali" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ses</span><i></i></button>
+      <button id="cik"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg class="ok" aria-hidden="true"><use href="#i-ileri"/></svg></button>
+    </div>
+    <button id="devam"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="3" d="M6 4.500L19 12 6 19.500z"/></svg>Devam et</button>
+  </div>
 </div></section>
 
 <section id="end" hidden aria-labelledby="endT"><div class="kagit">
@@ -132,6 +138,7 @@
 <script src="ana.js"></script>
 <script src="tuslar.js"></script>
 <script src="sonuc.js"></script>
+<script src="ara.js"></script>
 <script src="oyun.js"></script>
 </body>
 </html>

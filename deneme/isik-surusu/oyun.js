@@ -34,9 +34,11 @@ $('again').onclick = begin; $('change').onclick = $('cik').onclick = () => { if 
 /* ---------- pause: the world stands still and nothing is drawn. Starting and going on count down from three, so nobody gets a head start ---------- */
 let paused = false, still = false, count = 0, since = 0; const BEAT = .6;
 function countdown(){ count = BEAT * 3; }
-function pause(){ if (mode !== 'play' || paused || leaving) return; paused = still = true; since = performance.now(); for (const k in keys) keys[k] = false; stick = null; input.x = input.y = 0; Keys.release(); $('hud').inert = $('evo').inert = true; $('ara').hidden = false; $('devam').focus({ preventScroll:true }); }
+function pause(){ if (mode !== 'play' || paused || leaving) return; paused = still = true; since = performance.now(); for (const k in keys) keys[k] = false; stick = null; input.x = input.y = 0; Keys.release(); $('hud').inert = $('evo').inert = true; Pause.dress(W.map); $('ara').hidden = false; $('devam').focus({ preventScroll:true }); }
 function resume(){ if (!paused) return; paused = still = false; const d = performance.now() - since; msgUntil += d; newsUntil += d; choosing += d; $('ara').hidden = true; $('hud').inert = $('evo').inert = false; if (offer) $('cards').firstChild.focus({ preventScroll:true }); else countdown(); }
 $('dur').onclick = pause; $('devam').onclick = resume; document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+// the phone was turned while the round stands still: one new picture in the new size
+addEventListener('resize', () => { if (paused) requestAnimationFrame(() => { if (!paused) return; if (!Draw.lost()) Draw.frame(0, { air:true, labels:true, stick:false }); for (let i = 0; i < 4; i++) Hud.draw(Draw.view, input); }); });
 function counting(dt){ const was = Math.ceil(count / BEAT); count -= dt; const n = Math.ceil(count / BEAT), s = $('say'); if (n <= 0){ count = 0; s.className = ''; tone(784, .08, .35, 'triangle'); if (tip === 9 && !W.time) say(MAPS[mapI].rule, 5); } else if (n !== was || !s.className){ s.textContent = n; s.className = ''; void s.offsetWidth; s.className = 'on'; tone(392, .06, .16, 'triangle'); } }
 
 /* ---------- camera ---------- */

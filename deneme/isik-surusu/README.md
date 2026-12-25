@@ -23,6 +23,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `gosterge.js` | Turda okunanlar: yarış çubuğu, mini harita, mikrop saat, sıra, evrim |
 | `tuslar.js` | Yön kolu ve "Tuşları yerleştir" ekranı |
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
+| `ara.js` | Duraklatma sayfası: beş haritanın kenarı, ortası ve renkleri |
 | `oyun.js` | Tur ekranları, geri sayım, duraklatma, ayarların kaydı, kamera, dokunma, ses, döngü |
 | `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş harita yan yana) |
 | `yazi.css` | Yazı tipi, tek dosya |
@@ -38,7 +39,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Tuşların yeri:** Ayarlar'daki "Tuşları yerleştir" ile yön kolu, güç, Böl, duraklatma, mini harita ve sayaç taşınır, büyütülüp küçültülür. Yerler dik ve yan ekran için ayrı, boş alanın oranı olarak saklanır (`isik-tus`); hiç taşınmayan parça `stil.css`'teki yerinde kalır. İki tuş üst üste konamaz. Yön kolu saydamdır ve sayfada değil oyun resminin içinde çizilir (`cizim.js`); kapatılabilir (`isik-yon`), o zaman kol parmağın değdiği yerde belirir.
 
-**Duraklatma:** Sağ üstteki düğme, Esc ya da P. Uygulama arkaya geçince kendiliğinden durur. Pencerede devam, ses ve "Ana ekrana dön" vardır; devam edince 3-2-1 sayılır. Yarıda bırakılan tur kaydedilmez.
+**Duraklatma:** Sağ üstteki düğme, Esc ya da P. Uygulama arkaya geçince kendiliğinden durur. Alttan gelen sayfada devam, ses ve "Ana ekrana dön" vardır; devam edince 3-2-1 sayılır. Sayfa turun haritasını giyer (`ara.js`, `LOOK_OF`): denizde dalga ve istiridye, çayırda tepe ve papatya, mağarada kristal, bulutta güneş, şehirde saat kulesi. Altın inci ile "Devam et" düğmesi hepsinde aynıdır. Oyun resmi biraz yukarı kayar ki sürün görünür kalsın. Yarıda bırakılan tur kaydedilmez.
 
 **Tur sonu:** Dikey ekranda tek sütun, geniş ekranda iki sütun. Üstteki resim o turun gerçek boyanmış dünyasıdır: hücre sahipleri yumuşatılıp kalın boya gibi çizilir, kıyıya o haritanın bitkileri dizilir. Parçalar kamera yükselirken kare kare hazırlanır (`prepare`), sayfa açılırken beklenmez.
 
