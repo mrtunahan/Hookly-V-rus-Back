@@ -118,8 +118,8 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;width:min(100%,30rem)}
 #cards button{display:grid;justify-items:center;align-content:start;gap:.4rem;padding:.9rem .4rem .85rem;border-radius:1.5rem;background:#fff;box-shadow:0 .3rem 0 #1b0a2e59;text-align:center}
 #cards button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b0a2e59}
-#cards svg{width:3.7rem;height:3.7rem;padding:.8rem;border-radius:50%;background:var(--zemin);stroke-width:2.3}
-#cards b{font-size:1.1rem;line-height:1.1}#cards span{font-size:.94rem;line-height:1.2;color:var(--soluk)}#cards small{font-size:.875rem;color:var(--d0);font-weight:700;padding:.1rem .6rem;border-radius:1rem;background:var(--sat)}
+#cards i{width:4rem;height:4rem;margin:-.15rem 0;background:url(resim/evrimler.webp) calc(var(--c)*100%/11) 50%/1200% 100% no-repeat} /* twelve pictures side by side, in the order of EVOS (veri.js) */
+#cards b{font-size:1.1rem;line-height:1.1}#cards span{font-size:.94rem;line-height:1.2;color:var(--soluk);text-wrap:balance}#cards small{font-size:.875rem;color:var(--d0);font-weight:700;padding:.1rem .6rem;border-radius:1rem;background:var(--sat)}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}
 
 /* ---------- pause: the sheet rises from below, the dish with this world on its edge ---------- */

@@ -28,7 +28,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `tuslar.js` | Yön kolu ve "Tuşları yerleştir" ekranı |
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
 | `oyun.js` | Tur ekranları, geri sayım, duraklatma, ayarların kaydı, kamera, dokunma, ses, döngü |
-| `resim/` | Hazır görseller: 6 karakter ve her birinin `-gece`, `-cimen` renkleri (seçilince yüklenir), `liderler.webp`, logo, `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
+| `resim/` | Hazır görseller: 6 karakter ve her birinin `-gece`, `-cimen` renkleri (seçilince yüklenir), `liderler.webp`, `evrimler.webp` (12 evrim, `veri.js` içindeki `EVOS` sırasıyla yan yana), logo, `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
 | `yazi.css` | Yazı tipi, tek dosya |
 
 **Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.

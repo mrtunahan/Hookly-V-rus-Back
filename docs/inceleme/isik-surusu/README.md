@@ -14,7 +14,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
 | `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
-| `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
+| `arayuz/ikonlar/` | 11 ikon, SVG: `guc-*` (6 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
 Kuşbakışı uyanık ve uyuyan resimler aynı açıdandır, ama ağaç ve ev gibi süsler her turda yeniden dağıldığı için birebir örtüşmez.
@@ -51,7 +51,8 @@ Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazıla
 | Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |
 | Tur sonu sayfası ve resmi | `sonuc.js`, `stil.css` |
 | Duraklatma sayfası | `index.html`, `stil.css` (`#ara`) |
-| Güç ve evrim ikonları | `oyun.js`, `ICON` |
+| Güç ikonları | `oyun.js`, `ICON` |
+| Evrim resimleri | `resim/evrimler.webp` (12 kare, `EVOS` sırasıyla), `stil.css` (`#cards i`) |
 | Karakter resimleri ve renkleri, logo | `resim/` |
 | Yavrular, dizilişler, bitkiler, evler, zemin, paletler | `sanat.js` (`baby`, `HERD`, `TONE`) |
 | Lider, ışık, gölge, parlama, sürü gövdesi | `cizim.js` |
