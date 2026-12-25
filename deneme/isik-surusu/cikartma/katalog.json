@@ -1,0 +1,1883 @@
+{
+  "screens": [
+    "ana-menu",
+    "karakter-fisek",
+    "karakter-sipir",
+    "karakter-puf",
+    "karakter-lumen",
+    "karakter-cekcek",
+    "karakter-kivil",
+    "harita-cayir",
+    "harita-deniz",
+    "harita-magara",
+    "harita-bulut",
+    "harita-sehir",
+    "oyun-deniz",
+    "oyun-cayir",
+    "evrim-1",
+    "evrim-2",
+    "evrim-3",
+    "evrim-4",
+    "rehber-1",
+    "rehber-2",
+    "zafer",
+    "yenilgi"
+  ],
+  "assets": {
+    "arena/cayir": {
+      "file": "parca/arena/cayir.webp",
+      "width": 852,
+      "height": 1847
+    },
+    "arena/deniz": {
+      "file": "parca/arena/deniz.webp",
+      "width": 852,
+      "height": 1847
+    },
+    "dugme/alt-yazi-split": {
+      "file": "parca/dugme/alt-yazi-split.webp",
+      "width": 150,
+      "height": 64
+    },
+    "dugme/avatar-onay-v2": {
+      "file": "parca/dugme/avatar-onay-v2.webp",
+      "width": 58,
+      "height": 58
+    },
+    "dugme/avatar-onay-v3": {
+      "file": "parca/dugme/avatar-onay-v3.webp",
+      "width": 57,
+      "height": 58
+    },
+    "dugme/avatar-onay-v4": {
+      "file": "parca/dugme/avatar-onay-v4.webp",
+      "width": 57,
+      "height": 58
+    },
+    "dugme/avatar-onay-v5": {
+      "file": "parca/dugme/avatar-onay-v5.webp",
+      "width": 58,
+      "height": 58
+    },
+    "dugme/avatar-onay": {
+      "file": "parca/dugme/avatar-onay.webp",
+      "width": 57,
+      "height": 58
+    },
+    "dugme/bol": {
+      "file": "parca/dugme/bol.webp",
+      "width": 210,
+      "height": 208
+    },
+    "dugme/close-39": {
+      "file": "parca/dugme/close-39.webp",
+      "width": 126,
+      "height": 131
+    },
+    "dugme/devam": {
+      "file": "parca/dugme/devam.webp",
+      "width": 732,
+      "height": 213
+    },
+    "dugme/gear-38": {
+      "file": "parca/dugme/gear-38.webp",
+      "width": 122,
+      "height": 128
+    },
+    "dugme/guc": {
+      "file": "parca/dugme/guc.webp",
+      "width": 276,
+      "height": 274
+    },
+    "dugme/harita-onay": {
+      "file": "parca/dugme/harita-onay.webp",
+      "width": 102,
+      "height": 102
+    },
+    "dugme/isaret-bolt": {
+      "file": "parca/dugme/isaret-bolt.webp",
+      "width": 111,
+      "height": 140
+    },
+    "dugme/isaret-split": {
+      "file": "parca/dugme/isaret-split.webp",
+      "width": 90,
+      "height": 93
+    },
+    "dugme/left-39": {
+      "file": "parca/dugme/left-39.webp",
+      "width": 126,
+      "height": 131
+    },
+    "dugme/link-home": {
+      "file": "parca/dugme/link-home.webp",
+      "width": 296,
+      "height": 58
+    },
+    "dugme/link-info": {
+      "file": "parca/dugme/link-info.webp",
+      "width": 384,
+      "height": 59
+    },
+    "dugme/oyna-v2": {
+      "file": "parca/dugme/oyna-v2.webp",
+      "width": 744,
+      "height": 216
+    },
+    "dugme/oyna": {
+      "file": "parca/dugme/oyna.webp",
+      "width": 714,
+      "height": 207
+    },
+    "dugme/right-34": {
+      "file": "parca/dugme/right-34.webp",
+      "width": 110,
+      "height": 116
+    },
+    "dugme/right-39": {
+      "file": "parca/dugme/right-39.webp",
+      "width": 126,
+      "height": 131
+    },
+    "dugme/sec": {
+      "file": "parca/dugme/sec.webp",
+      "width": 720,
+      "height": 213
+    },
+    "dugme/sessiz": {
+      "file": "parca/dugme/sessiz.webp",
+      "width": 162,
+      "height": 162
+    },
+    "dugme/simge-check": {
+      "file": "parca/dugme/simge-check.webp",
+      "width": 66,
+      "height": 49
+    },
+    "dugme/simge-play": {
+      "file": "parca/dugme/simge-play.webp",
+      "width": 61,
+      "height": 72
+    },
+    "dugme/simge-redo": {
+      "file": "parca/dugme/simge-redo.webp",
+      "width": 59,
+      "height": 61
+    },
+    "dugme/simge-right": {
+      "file": "parca/dugme/simge-right.webp",
+      "width": 40,
+      "height": 66
+    },
+    "dugme/sound-38": {
+      "file": "parca/dugme/sound-38.webp",
+      "width": 122,
+      "height": 128
+    },
+    "dugme/tekrar": {
+      "file": "parca/dugme/tekrar.webp",
+      "width": 766,
+      "height": 195
+    },
+    "dugme/yuvarlak": {
+      "file": "parca/dugme/yuvarlak.webp",
+      "width": 162,
+      "height": 162
+    },
+    "efekt/akinti": {
+      "file": "parca/efekt/akinti.webp",
+      "width": 983,
+      "height": 1231
+    },
+    "efekt/cizgi": {
+      "file": "parca/efekt/cizgi.webp",
+      "width": 60,
+      "height": 96
+    },
+    "efekt/dna": {
+      "file": "parca/efekt/dna.webp",
+      "width": 108,
+      "height": 108
+    },
+    "efekt/evrim-patlama": {
+      "file": "parca/efekt/evrim-patlama.webp",
+      "width": 531,
+      "height": 530
+    },
+    "efekt/evrim-yildiz": {
+      "file": "parca/efekt/evrim-yildiz.webp",
+      "width": 654,
+      "height": 237
+    },
+    "efekt/golge": {
+      "file": "parca/efekt/golge.webp",
+      "width": 438,
+      "height": 60
+    },
+    "efekt/isik-cayir": {
+      "file": "parca/efekt/isik-cayir.webp",
+      "width": 992,
+      "height": 1356
+    },
+    "efekt/isik-deniz": {
+      "file": "parca/efekt/isik-deniz.webp",
+      "width": 931,
+      "height": 1292
+    },
+    "efekt/isik": {
+      "file": "parca/efekt/isik.webp",
+      "width": 120,
+      "height": 120
+    },
+    "efekt/kabarcik": {
+      "file": "parca/efekt/kabarcik.webp",
+      "width": 949,
+      "height": 840
+    },
+    "efekt/karakter-yildiz": {
+      "file": "parca/efekt/karakter-yildiz.webp",
+      "width": 775,
+      "height": 466
+    },
+    "efekt/konfeti": {
+      "file": "parca/efekt/konfeti.webp",
+      "width": 904,
+      "height": 547
+    },
+    "efekt/menu-yildiz": {
+      "file": "parca/efekt/menu-yildiz.webp",
+      "width": 787,
+      "height": 787
+    },
+    "efekt/mikrop": {
+      "file": "parca/efekt/mikrop.webp",
+      "width": 108,
+      "height": 108
+    },
+    "efekt/nokta": {
+      "file": "parca/efekt/nokta.webp",
+      "width": 240,
+      "height": 240
+    },
+    "efekt/parilti": {
+      "file": "parca/efekt/parilti.webp",
+      "width": 216,
+      "height": 216
+    },
+    "efekt/sonuc-kabarcik": {
+      "file": "parca/efekt/sonuc-kabarcik.webp",
+      "width": 885,
+      "height": 483
+    },
+    "efekt/sonuc-yildiz-0": {
+      "file": "parca/efekt/sonuc-yildiz-0.webp",
+      "width": 742,
+      "height": 289
+    },
+    "efekt/sonuc-yildiz-1": {
+      "file": "parca/efekt/sonuc-yildiz-1.webp",
+      "width": 742,
+      "height": 289
+    },
+    "efekt/vurgu-234": {
+      "file": "parca/efekt/vurgu-234.webp",
+      "width": 812,
+      "height": 70
+    },
+    "efekt/vurgu-236": {
+      "file": "parca/efekt/vurgu-236.webp",
+      "width": 818,
+      "height": 70
+    },
+    "efekt/vurgu-240": {
+      "file": "parca/efekt/vurgu-240.webp",
+      "width": 830,
+      "height": 70
+    },
+    "efekt/vurgu-244": {
+      "file": "parca/efekt/vurgu-244.webp",
+      "width": 842,
+      "height": 70
+    },
+    "efekt/vurgu-251": {
+      "file": "parca/efekt/vurgu-251.webp",
+      "width": 864,
+      "height": 70
+    },
+    "efekt/yildiz": {
+      "file": "parca/efekt/yildiz.webp",
+      "width": 96,
+      "height": 96
+    },
+    "efekt/zafer-patlama": {
+      "file": "parca/efekt/zafer-patlama.webp",
+      "width": 666,
+      "height": 667
+    },
+    "etiket/tur": {
+      "file": "parca/etiket/tur.webp",
+      "width": 736,
+      "height": 44
+    },
+    "evrim/batak": {
+      "file": "parca/evrim/batak.webp",
+      "width": 352,
+      "height": 308
+    },
+    "evrim/bereket": {
+      "file": "parca/evrim/bereket.webp",
+      "width": 322,
+      "height": 344
+    },
+    "evrim/cagri": {
+      "file": "parca/evrim/cagri.webp",
+      "width": 338,
+      "height": 331
+    },
+    "evrim/iz": {
+      "file": "parca/evrim/iz.webp",
+      "width": 326,
+      "height": 351
+    },
+    "evrim/kanat": {
+      "file": "parca/evrim/kanat.webp",
+      "width": 314,
+      "height": 322
+    },
+    "evrim/kapma": {
+      "file": "parca/evrim/kapma.webp",
+      "width": 347,
+      "height": 321
+    },
+    "evrim/saf": {
+      "file": "parca/evrim/saf.webp",
+      "width": 309,
+      "height": 336
+    },
+    "evrim/son": {
+      "file": "parca/evrim/son.webp",
+      "width": 383,
+      "height": 320
+    },
+    "evrim/taze": {
+      "file": "parca/evrim/taze.webp",
+      "width": 320,
+      "height": 326
+    },
+    "evrim/uclu": {
+      "file": "parca/evrim/uclu.webp",
+      "width": 346,
+      "height": 315
+    },
+    "evrim/uyandiran": {
+      "file": "parca/evrim/uyandiran.webp",
+      "width": 326,
+      "height": 352
+    },
+    "evrim/yurt": {
+      "file": "parca/evrim/yurt.webp",
+      "width": 352,
+      "height": 350
+    },
+    "guc/cekcek": {
+      "file": "parca/guc/cekcek.webp",
+      "width": 120,
+      "height": 120
+    },
+    "guc/fisek": {
+      "file": "parca/guc/fisek.webp",
+      "width": 120,
+      "height": 120
+    },
+    "guc/kivil": {
+      "file": "parca/guc/kivil.webp",
+      "width": 120,
+      "height": 120
+    },
+    "guc/lumen": {
+      "file": "parca/guc/lumen.webp",
+      "width": 120,
+      "height": 120
+    },
+    "guc/pasif-cekcek": {
+      "file": "parca/guc/pasif-cekcek.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/pasif-fisek": {
+      "file": "parca/guc/pasif-fisek.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/pasif-kivil": {
+      "file": "parca/guc/pasif-kivil.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/pasif-lumen": {
+      "file": "parca/guc/pasif-lumen.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/pasif-puf": {
+      "file": "parca/guc/pasif-puf.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/pasif-sipir": {
+      "file": "parca/guc/pasif-sipir.webp",
+      "width": 68,
+      "height": 40
+    },
+    "guc/puf": {
+      "file": "parca/guc/puf.webp",
+      "width": 120,
+      "height": 120
+    },
+    "guc/sipir": {
+      "file": "parca/guc/sipir.webp",
+      "width": 120,
+      "height": 120
+    },
+    "harita/bulut-menu": {
+      "file": "parca/harita/bulut-menu.webp",
+      "width": 948,
+      "height": 231
+    },
+    "harita/bulut": {
+      "file": "parca/harita/bulut.webp",
+      "width": 948,
+      "height": 222
+    },
+    "harita/cayir-menu": {
+      "file": "parca/harita/cayir-menu.webp",
+      "width": 948,
+      "height": 231
+    },
+    "harita/cayir": {
+      "file": "parca/harita/cayir.webp",
+      "width": 948,
+      "height": 222
+    },
+    "harita/deniz-menu": {
+      "file": "parca/harita/deniz-menu.webp",
+      "width": 948,
+      "height": 231
+    },
+    "harita/deniz": {
+      "file": "parca/harita/deniz.webp",
+      "width": 948,
+      "height": 222
+    },
+    "harita/magara-menu": {
+      "file": "parca/harita/magara-menu.webp",
+      "width": 948,
+      "height": 231
+    },
+    "harita/magara": {
+      "file": "parca/harita/magara.webp",
+      "width": 948,
+      "height": 222
+    },
+    "harita/secim-halkasi-v2": {
+      "file": "parca/harita/secim-halkasi-v2.webp",
+      "width": 970,
+      "height": 244
+    },
+    "harita/secim-halkasi": {
+      "file": "parca/harita/secim-halkasi.webp",
+      "width": 970,
+      "height": 253
+    },
+    "harita/sehir-menu": {
+      "file": "parca/harita/sehir-menu.webp",
+      "width": 948,
+      "height": 231
+    },
+    "harita/sehir": {
+      "file": "parca/harita/sehir.webp",
+      "width": 948,
+      "height": 222
+    },
+    "harita/simge-bulut": {
+      "file": "parca/harita/simge-bulut.webp",
+      "width": 84,
+      "height": 84
+    },
+    "harita/simge-cayir": {
+      "file": "parca/harita/simge-cayir.webp",
+      "width": 82,
+      "height": 82
+    },
+    "harita/simge-deniz": {
+      "file": "parca/harita/simge-deniz.webp",
+      "width": 80,
+      "height": 68
+    },
+    "harita/simge-magara": {
+      "file": "parca/harita/simge-magara.webp",
+      "width": 72,
+      "height": 75
+    },
+    "harita/simge-sehir": {
+      "file": "parca/harita/simge-sehir.webp",
+      "width": 64,
+      "height": 81
+    },
+    "hud/alan": {
+      "file": "parca/hud/alan.webp",
+      "width": 320,
+      "height": 149
+    },
+    "hud/evrim": {
+      "file": "parca/hud/evrim.webp",
+      "width": 648,
+      "height": 81
+    },
+    "hud/guc-carpani": {
+      "file": "parca/hud/guc-carpani.webp",
+      "width": 321,
+      "height": 99
+    },
+    "hud/isik-cayir": {
+      "file": "parca/hud/isik-cayir.webp",
+      "width": 289,
+      "height": 27
+    },
+    "hud/isik-deniz": {
+      "file": "parca/hud/isik-deniz.webp",
+      "width": 244,
+      "height": 27
+    },
+    "hud/isik-tam": {
+      "file": "parca/hud/isik-tam.webp",
+      "width": 349,
+      "height": 27
+    },
+    "hud/isik-yildiz": {
+      "file": "parca/hud/isik-yildiz.webp",
+      "width": 58,
+      "height": 58
+    },
+    "hud/isik-yuva": {
+      "file": "parca/hud/isik-yuva.webp",
+      "width": 349,
+      "height": 27
+    },
+    "hud/joystick": {
+      "file": "parca/hud/joystick.webp",
+      "width": 276,
+      "height": 276
+    },
+    "hud/mini-cerceve": {
+      "file": "parca/hud/mini-cerceve.webp",
+      "width": 254,
+      "height": 254
+    },
+    "hud/portre": {
+      "file": "parca/hud/portre.webp",
+      "width": 136,
+      "height": 133
+    },
+    "hud/saat": {
+      "file": "parca/hud/saat.webp",
+      "width": 50,
+      "height": 59
+    },
+    "hud/sure": {
+      "file": "parca/hud/sure.webp",
+      "width": 326,
+      "height": 149
+    },
+    "hud/toplanma": {
+      "file": "parca/hud/toplanma.webp",
+      "width": 210,
+      "height": 92
+    },
+    "hud/tutamac": {
+      "file": "parca/hud/tutamac.webp",
+      "width": 132,
+      "height": 132
+    },
+    "ikon/back": {
+      "file": "parca/ikon/back.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/bolt": {
+      "file": "parca/ikon/bolt.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/bulb": {
+      "file": "parca/ikon/bulb.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/check": {
+      "file": "parca/ikon/check.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/close": {
+      "file": "parca/ikon/close.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/crystal": {
+      "file": "parca/ikon/crystal.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/cup": {
+      "file": "parca/ikon/cup.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/drop": {
+      "file": "parca/ikon/drop.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/gear": {
+      "file": "parca/ikon/gear.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/ghost": {
+      "file": "parca/ikon/ghost.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/home": {
+      "file": "parca/ikon/home.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/infinite": {
+      "file": "parca/ikon/infinite.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/info": {
+      "file": "parca/ikon/info.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/left": {
+      "file": "parca/ikon/left.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/magnet": {
+      "file": "parca/ikon/magnet.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/monument": {
+      "file": "parca/ikon/monument.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/orbit": {
+      "file": "parca/ikon/orbit.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/pin": {
+      "file": "parca/ikon/pin.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/play": {
+      "file": "parca/ikon/play.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/plus": {
+      "file": "parca/ikon/plus.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/redo": {
+      "file": "parca/ikon/redo.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/right": {
+      "file": "parca/ikon/right.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/sound": {
+      "file": "parca/ikon/sound.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/split": {
+      "file": "parca/ikon/split.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/sun": {
+      "file": "parca/ikon/sun.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/tap": {
+      "file": "parca/ikon/tap.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/time": {
+      "file": "parca/ikon/time.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/wave": {
+      "file": "parca/ikon/wave.webp",
+      "width": 144,
+      "height": 144
+    },
+    "ikon/wind": {
+      "file": "parca/ikon/wind.webp",
+      "width": 144,
+      "height": 144
+    },
+    "iz/cayir-fisek": {
+      "file": "parca/iz/cayir-fisek.webp",
+      "width": 679,
+      "height": 907
+    },
+    "iz/cayir-kivil": {
+      "file": "parca/iz/cayir-kivil.webp",
+      "width": 989,
+      "height": 584
+    },
+    "iz/cayir-sipir": {
+      "file": "parca/iz/cayir-sipir.webp",
+      "width": 503,
+      "height": 619
+    },
+    "iz/deniz-cekcek": {
+      "file": "parca/iz/deniz-cekcek.webp",
+      "width": 567,
+      "height": 412
+    },
+    "iz/deniz-fisek": {
+      "file": "parca/iz/deniz-fisek.webp",
+      "width": 630,
+      "height": 835
+    },
+    "iz/deniz-lumen": {
+      "file": "parca/iz/deniz-lumen.webp",
+      "width": 347,
+      "height": 796
+    },
+    "iz/deniz-puf": {
+      "file": "parca/iz/deniz-puf.webp",
+      "width": 393,
+      "height": 737
+    },
+    "karakter/ad-cekcek": {
+      "file": "parca/karakter/ad-cekcek.webp",
+      "width": 478,
+      "height": 80
+    },
+    "karakter/ad-fisek": {
+      "file": "parca/karakter/ad-fisek.webp",
+      "width": 374,
+      "height": 76
+    },
+    "karakter/ad-kivil": {
+      "file": "parca/karakter/ad-kivil.webp",
+      "width": 334,
+      "height": 74
+    },
+    "karakter/ad-lumen": {
+      "file": "parca/karakter/ad-lumen.webp",
+      "width": 456,
+      "height": 79
+    },
+    "karakter/ad-puf": {
+      "file": "parca/karakter/ad-puf.webp",
+      "width": 294,
+      "height": 72
+    },
+    "karakter/ad-sipir": {
+      "file": "parca/karakter/ad-sipir.webp",
+      "width": 342,
+      "height": 74
+    },
+    "karakter/avatar-cekcek": {
+      "file": "parca/karakter/avatar-cekcek.webp",
+      "width": 120,
+      "height": 137
+    },
+    "karakter/avatar-fisek-secili": {
+      "file": "parca/karakter/avatar-fisek-secili.webp",
+      "width": 141,
+      "height": 137
+    },
+    "karakter/avatar-fisek": {
+      "file": "parca/karakter/avatar-fisek.webp",
+      "width": 121,
+      "height": 119
+    },
+    "karakter/avatar-kivil-secili": {
+      "file": "parca/karakter/avatar-kivil-secili.webp",
+      "width": 142,
+      "height": 127
+    },
+    "karakter/avatar-kivil": {
+      "file": "parca/karakter/avatar-kivil.webp",
+      "width": 121,
+      "height": 109
+    },
+    "karakter/avatar-lumen-secili": {
+      "file": "parca/karakter/avatar-lumen-secili.webp",
+      "width": 124,
+      "height": 137
+    },
+    "karakter/avatar-lumen": {
+      "file": "parca/karakter/avatar-lumen.webp",
+      "width": 121,
+      "height": 133
+    },
+    "karakter/avatar-puf-secili": {
+      "file": "parca/karakter/avatar-puf-secili.webp",
+      "width": 132,
+      "height": 137
+    },
+    "karakter/avatar-puf": {
+      "file": "parca/karakter/avatar-puf.webp",
+      "width": 121,
+      "height": 125
+    },
+    "karakter/avatar-sipir-secili": {
+      "file": "parca/karakter/avatar-sipir-secili.webp",
+      "width": 130,
+      "height": 137
+    },
+    "karakter/avatar-sipir": {
+      "file": "parca/karakter/avatar-sipir.webp",
+      "width": 121,
+      "height": 127
+    },
+    "karakter/cerceve-secili-v2": {
+      "file": "parca/karakter/cerceve-secili-v2.webp",
+      "width": 140,
+      "height": 140
+    },
+    "karakter/cerceve-secili-v3": {
+      "file": "parca/karakter/cerceve-secili-v3.webp",
+      "width": 139,
+      "height": 140
+    },
+    "karakter/cerceve-secili-v4": {
+      "file": "parca/karakter/cerceve-secili-v4.webp",
+      "width": 139,
+      "height": 140
+    },
+    "karakter/cerceve-secili-v5": {
+      "file": "parca/karakter/cerceve-secili-v5.webp",
+      "width": 140,
+      "height": 140
+    },
+    "karakter/cerceve-secili": {
+      "file": "parca/karakter/cerceve-secili.webp",
+      "width": 139,
+      "height": 140
+    },
+    "karakter/cerceve-v2": {
+      "file": "parca/karakter/cerceve-v2.webp",
+      "width": 136,
+      "height": 136
+    },
+    "karakter/cerceve-v3": {
+      "file": "parca/karakter/cerceve-v3.webp",
+      "width": 136,
+      "height": 136
+    },
+    "karakter/cerceve-v4": {
+      "file": "parca/karakter/cerceve-v4.webp",
+      "width": 136,
+      "height": 136
+    },
+    "karakter/cerceve-v5": {
+      "file": "parca/karakter/cerceve-v5.webp",
+      "width": 135,
+      "height": 136
+    },
+    "karakter/cerceve": {
+      "file": "parca/karakter/cerceve.webp",
+      "width": 136,
+      "height": 136
+    },
+    "karakter/fon-cekcek": {
+      "file": "parca/karakter/fon-cekcek.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/fon-fisek": {
+      "file": "parca/karakter/fon-fisek.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/fon-kivil": {
+      "file": "parca/karakter/fon-kivil.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/fon-lumen": {
+      "file": "parca/karakter/fon-lumen.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/fon-puf": {
+      "file": "parca/karakter/fon-puf.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/fon-sipir": {
+      "file": "parca/karakter/fon-sipir.webp",
+      "width": 956,
+      "height": 692
+    },
+    "karakter/vitrin-cekcek": {
+      "file": "parca/karakter/vitrin-cekcek.webp",
+      "width": 565,
+      "height": 656
+    },
+    "karakter/vitrin-fisek": {
+      "file": "parca/karakter/vitrin-fisek.webp",
+      "width": 645,
+      "height": 635
+    },
+    "karakter/vitrin-kivil": {
+      "file": "parca/karakter/vitrin-kivil.webp",
+      "width": 640,
+      "height": 582
+    },
+    "karakter/vitrin-lumen": {
+      "file": "parca/karakter/vitrin-lumen.webp",
+      "width": 586,
+      "height": 647
+    },
+    "karakter/vitrin-puf": {
+      "file": "parca/karakter/vitrin-puf.webp",
+      "width": 621,
+      "height": 642
+    },
+    "karakter/vitrin-sipir": {
+      "file": "parca/karakter/vitrin-sipir.webp",
+      "width": 614,
+      "height": 648
+    },
+    "kart/kademe-batak": {
+      "file": "parca/kart/kademe-batak.webp",
+      "width": 90,
+      "height": 13
+    },
+    "kart/kademe-bereket": {
+      "file": "parca/kart/kademe-bereket.webp",
+      "width": 141,
+      "height": 13
+    },
+    "kart/kademe-iz": {
+      "file": "parca/kart/kademe-iz.webp",
+      "width": 141,
+      "height": 13
+    },
+    "kart/kademe-kanat": {
+      "file": "parca/kart/kademe-kanat.webp",
+      "width": 141,
+      "height": 13
+    },
+    "kart/kademe-saf": {
+      "file": "parca/kart/kademe-saf.webp",
+      "width": 141,
+      "height": 13
+    },
+    "kart/kademe-uclu": {
+      "file": "parca/kart/kademe-uclu.webp",
+      "width": 39,
+      "height": 13
+    },
+    "kart/kademe-uyandiran": {
+      "file": "parca/kart/kademe-uyandiran.webp",
+      "width": 39,
+      "height": 13
+    },
+    "kart/kademe-yurt": {
+      "file": "parca/kart/kademe-yurt.webp",
+      "width": 90,
+      "height": 13
+    },
+    "kart/resim-batak": {
+      "file": "parca/kart/resim-batak.webp",
+      "width": 276,
+      "height": 246
+    },
+    "kart/resim-bereket": {
+      "file": "parca/kart/resim-bereket.webp",
+      "width": 266,
+      "height": 283
+    },
+    "kart/resim-cagri": {
+      "file": "parca/kart/resim-cagri.webp",
+      "width": 274,
+      "height": 275
+    },
+    "kart/resim-iz": {
+      "file": "parca/kart/resim-iz.webp",
+      "width": 261,
+      "height": 292
+    },
+    "kart/resim-kanat": {
+      "file": "parca/kart/resim-kanat.webp",
+      "width": 266,
+      "height": 289
+    },
+    "kart/resim-kapma": {
+      "file": "parca/kart/resim-kapma.webp",
+      "width": 275,
+      "height": 249
+    },
+    "kart/resim-saf": {
+      "file": "parca/kart/resim-saf.webp",
+      "width": 256,
+      "height": 287
+    },
+    "kart/resim-son": {
+      "file": "parca/kart/resim-son.webp",
+      "width": 274,
+      "height": 233
+    },
+    "kart/resim-taze": {
+      "file": "parca/kart/resim-taze.webp",
+      "width": 276,
+      "height": 283
+    },
+    "kart/resim-uclu": {
+      "file": "parca/kart/resim-uclu.webp",
+      "width": 276,
+      "height": 254
+    },
+    "kart/resim-uyandiran": {
+      "file": "parca/kart/resim-uyandiran.webp",
+      "width": 269,
+      "height": 294
+    },
+    "kart/resim-yurt": {
+      "file": "parca/kart/resim-yurt.webp",
+      "width": 274,
+      "height": 276
+    },
+    "kart/zemin-cekcek-v2": {
+      "file": "parca/kart/zemin-cekcek-v2.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-cekcek": {
+      "file": "parca/kart/zemin-cekcek.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-fisek-v2": {
+      "file": "parca/kart/zemin-fisek-v2.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-fisek": {
+      "file": "parca/kart/zemin-fisek.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-kivil": {
+      "file": "parca/kart/zemin-kivil.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-lumen-v2": {
+      "file": "parca/kart/zemin-lumen-v2.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-lumen": {
+      "file": "parca/kart/zemin-lumen.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-puf": {
+      "file": "parca/kart/zemin-puf.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-sipir-v2": {
+      "file": "parca/kart/zemin-sipir-v2.webp",
+      "width": 912,
+      "height": 393
+    },
+    "kart/zemin-sipir": {
+      "file": "parca/kart/zemin-sipir.webp",
+      "width": 912,
+      "height": 393
+    },
+    "lider/cekcek": {
+      "file": "parca/lider/cekcek.webp",
+      "width": 452,
+      "height": 513
+    },
+    "lider/fisek": {
+      "file": "parca/lider/fisek.webp",
+      "width": 497,
+      "height": 481
+    },
+    "lider/kivil": {
+      "file": "parca/lider/kivil.webp",
+      "width": 541,
+      "height": 479
+    },
+    "lider/lumen": {
+      "file": "parca/lider/lumen.webp",
+      "width": 458,
+      "height": 503
+    },
+    "lider/puf": {
+      "file": "parca/lider/puf.webp",
+      "width": 473,
+      "height": 489
+    },
+    "lider/sipir": {
+      "file": "parca/lider/sipir.webp",
+      "width": 472,
+      "height": 492
+    },
+    "marka/logo": {
+      "file": "parca/marka/logo.webp",
+      "width": 1103,
+      "height": 584
+    },
+    "marka/yenilgi": {
+      "file": "parca/marka/yenilgi.webp",
+      "width": 649,
+      "height": 547
+    },
+    "marka/zafer": {
+      "file": "parca/marka/zafer.webp",
+      "width": 687,
+      "height": 598
+    },
+    "menu/cerceve": {
+      "file": "parca/menu/cerceve.webp",
+      "width": 1002,
+      "height": 1020
+    },
+    "menu/fisek": {
+      "file": "parca/menu/fisek.webp",
+      "width": 630,
+      "height": 618
+    },
+    "menu/guc": {
+      "file": "parca/menu/guc.webp",
+      "width": 52,
+      "height": 68
+    },
+    "menu/isimlik": {
+      "file": "parca/menu/isimlik.webp",
+      "width": 385,
+      "height": 148
+    },
+    "menu/logo": {
+      "file": "parca/menu/logo.webp",
+      "width": 767,
+      "height": 415
+    },
+    "menu/lumen": {
+      "file": "parca/menu/lumen.webp",
+      "width": 352,
+      "height": 368
+    },
+    "menu/puf": {
+      "file": "parca/menu/puf.webp",
+      "width": 317,
+      "height": 315
+    },
+    "menu/yavrular": {
+      "file": "parca/menu/yavrular.webp",
+      "width": 235,
+      "height": 113
+    },
+    "panel/evrim-lider": {
+      "file": "parca/panel/evrim-lider.webp",
+      "width": 365,
+      "height": 357
+    },
+    "panel/evrim": {
+      "file": "parca/panel/evrim.webp",
+      "width": 1010,
+      "height": 1662
+    },
+    "panel/karakter-ayrac": {
+      "file": "parca/panel/karakter-ayrac.webp",
+      "width": 846,
+      "height": 4
+    },
+    "panel/karakter-bilgi": {
+      "file": "parca/panel/karakter-bilgi.webp",
+      "width": 942,
+      "height": 600
+    },
+    "panel/rehber-ayrac": {
+      "file": "parca/panel/rehber-ayrac.webp",
+      "width": 900,
+      "height": 6
+    },
+    "panel/rehber": {
+      "file": "parca/panel/rehber.webp",
+      "width": 564,
+      "height": 96
+    },
+    "panel/siralama": {
+      "file": "parca/panel/siralama.webp",
+      "width": 948,
+      "height": 906
+    },
+    "panorama/bulut": {
+      "file": "parca/panorama/bulut.webp",
+      "width": 1022,
+      "height": 270
+    },
+    "panorama/cayir": {
+      "file": "parca/panorama/cayir.webp",
+      "width": 1022,
+      "height": 301
+    },
+    "panorama/deniz": {
+      "file": "parca/panorama/deniz.webp",
+      "width": 1022,
+      "height": 301
+    },
+    "panorama/magara": {
+      "file": "parca/panorama/magara.webp",
+      "width": 1022,
+      "height": 301
+    },
+    "panorama/sehir": {
+      "file": "parca/panorama/sehir.webp",
+      "width": 1022,
+      "height": 332
+    },
+    "rehber/alan": {
+      "file": "parca/rehber/alan.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/anit": {
+      "file": "parca/rehber/anit.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/birak": {
+      "file": "parca/rehber/birak.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/bol": {
+      "file": "parca/rehber/bol.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/evrim": {
+      "file": "parca/rehber/evrim.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/guc": {
+      "file": "parca/rehber/guc.webp",
+      "width": 330,
+      "height": 282
+    },
+    "rehber/nokta-1": {
+      "file": "parca/rehber/nokta-1.webp",
+      "width": 112,
+      "height": 27
+    },
+    "rehber/nokta-2": {
+      "file": "parca/rehber/nokta-2.webp",
+      "width": 111,
+      "height": 27
+    },
+    "rehber/surukle": {
+      "file": "parca/rehber/surukle.webp",
+      "width": 330,
+      "height": 282
+    },
+    "renk/cekcek": {
+      "file": "parca/renk/cekcek.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/cimen": {
+      "file": "parca/renk/cimen.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/fisek": {
+      "file": "parca/renk/fisek.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/gece": {
+      "file": "parca/renk/gece.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/kivil": {
+      "file": "parca/renk/kivil.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/lumen": {
+      "file": "parca/renk/lumen.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/puf": {
+      "file": "parca/renk/puf.webp",
+      "width": 375,
+      "height": 36
+    },
+    "renk/sipir": {
+      "file": "parca/renk/sipir.webp",
+      "width": 375,
+      "height": 36
+    },
+    "sahne/cayir": {
+      "file": "parca/sahne/cayir.webp",
+      "width": 1080,
+      "height": 2340
+    },
+    "sahne/deniz": {
+      "file": "parca/sahne/deniz.webp",
+      "width": 1080,
+      "height": 2340
+    },
+    "sahne/lider-cekcek": {
+      "file": "parca/sahne/lider-cekcek.webp",
+      "width": 104,
+      "height": 120
+    },
+    "sahne/lider-fisek-v2": {
+      "file": "parca/sahne/lider-fisek-v2.webp",
+      "width": 167,
+      "height": 168
+    },
+    "sahne/lider-fisek": {
+      "file": "parca/sahne/lider-fisek.webp",
+      "width": 175,
+      "height": 176
+    },
+    "sahne/lider-golge-0-v2": {
+      "file": "parca/sahne/lider-golge-0-v2.webp",
+      "width": 120,
+      "height": 43
+    },
+    "sahne/lider-golge-0": {
+      "file": "parca/sahne/lider-golge-0.webp",
+      "width": 128,
+      "height": 45
+    },
+    "sahne/lider-golge-2": {
+      "file": "parca/sahne/lider-golge-2.webp",
+      "width": 90,
+      "height": 32
+    },
+    "sahne/lider-golge-3": {
+      "file": "parca/sahne/lider-golge-3.webp",
+      "width": 98,
+      "height": 35
+    },
+    "sahne/lider-golge-4": {
+      "file": "parca/sahne/lider-golge-4.webp",
+      "width": 84,
+      "height": 29
+    },
+    "sahne/lider-golge-5": {
+      "file": "parca/sahne/lider-golge-5.webp",
+      "width": 104,
+      "height": 36
+    },
+    "sahne/lider-kivil": {
+      "file": "parca/sahne/lider-kivil.webp",
+      "width": 142,
+      "height": 133
+    },
+    "sahne/lider-lumen": {
+      "file": "parca/sahne/lider-lumen.webp",
+      "width": 126,
+      "height": 144
+    },
+    "sahne/lider-puf": {
+      "file": "parca/sahne/lider-puf.webp",
+      "width": 121,
+      "height": 129
+    },
+    "sahne/lider-sipir": {
+      "file": "parca/sahne/lider-sipir.webp",
+      "width": 120,
+      "height": 131
+    },
+    "sahne/mini-cayir": {
+      "file": "parca/sahne/mini-cayir.webp",
+      "width": 234,
+      "height": 236
+    },
+    "sahne/mini-deniz": {
+      "file": "parca/sahne/mini-deniz.webp",
+      "width": 234,
+      "height": 236
+    },
+    "sahne/oyuncu-etiket-v2": {
+      "file": "parca/sahne/oyuncu-etiket-v2.webp",
+      "width": 136,
+      "height": 72
+    },
+    "sahne/oyuncu-etiket": {
+      "file": "parca/sahne/oyuncu-etiket.webp",
+      "width": 136,
+      "height": 71
+    },
+    "sahne/sayi-v2": {
+      "file": "parca/sahne/sayi-v2.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sahne/sayi-v3": {
+      "file": "parca/sahne/sayi-v3.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sahne/sayi-v4": {
+      "file": "parca/sahne/sayi-v4.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sahne/sayi-v5": {
+      "file": "parca/sahne/sayi-v5.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sahne/sayi-v6": {
+      "file": "parca/sahne/sayi-v6.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sahne/sayi": {
+      "file": "parca/sahne/sayi.webp",
+      "width": 88,
+      "height": 53
+    },
+    "sonuc/anit": {
+      "file": "parca/sonuc/anit.webp",
+      "width": 42,
+      "height": 48
+    },
+    "sonuc/ayrac": {
+      "file": "parca/sonuc/ayrac.webp",
+      "width": 16,
+      "height": 16
+    },
+    "sonuc/bos-cubuk-v2": {
+      "file": "parca/sonuc/bos-cubuk-v2.webp",
+      "width": 383,
+      "height": 45
+    },
+    "sonuc/bos-cubuk-v3": {
+      "file": "parca/sonuc/bos-cubuk-v3.webp",
+      "width": 383,
+      "height": 45
+    },
+    "sonuc/bos-cubuk-v4": {
+      "file": "parca/sonuc/bos-cubuk-v4.webp",
+      "width": 384,
+      "height": 45
+    },
+    "sonuc/bos-cubuk-v5": {
+      "file": "parca/sonuc/bos-cubuk-v5.webp",
+      "width": 383,
+      "height": 45
+    },
+    "sonuc/bos-cubuk": {
+      "file": "parca/sonuc/bos-cubuk.webp",
+      "width": 384,
+      "height": 44
+    },
+    "sonuc/cerceve": {
+      "file": "parca/sonuc/cerceve.webp",
+      "width": 984,
+      "height": 606
+    },
+    "sonuc/cizgi-v2": {
+      "file": "parca/sonuc/cizgi-v2.webp",
+      "width": 862,
+      "height": 3
+    },
+    "sonuc/cizgi-v3": {
+      "file": "parca/sonuc/cizgi-v3.webp",
+      "width": 862,
+      "height": 4
+    },
+    "sonuc/cizgi-v4": {
+      "file": "parca/sonuc/cizgi-v4.webp",
+      "width": 862,
+      "height": 4
+    },
+    "sonuc/cizgi-v5": {
+      "file": "parca/sonuc/cizgi-v5.webp",
+      "width": 862,
+      "height": 4
+    },
+    "sonuc/cizgi": {
+      "file": "parca/sonuc/cizgi.webp",
+      "width": 862,
+      "height": 3
+    },
+    "sonuc/dolu-cekcek-v2": {
+      "file": "parca/sonuc/dolu-cekcek-v2.webp",
+      "width": 158,
+      "height": 37
+    },
+    "sonuc/dolu-cekcek": {
+      "file": "parca/sonuc/dolu-cekcek.webp",
+      "width": 125,
+      "height": 36
+    },
+    "sonuc/dolu-cimen-v2": {
+      "file": "parca/sonuc/dolu-cimen-v2.webp",
+      "width": 375,
+      "height": 36
+    },
+    "sonuc/dolu-cimen": {
+      "file": "parca/sonuc/dolu-cimen.webp",
+      "width": 298,
+      "height": 37
+    },
+    "sonuc/dolu-fisek-v2": {
+      "file": "parca/sonuc/dolu-fisek-v2.webp",
+      "width": 80,
+      "height": 37
+    },
+    "sonuc/dolu-fisek": {
+      "file": "parca/sonuc/dolu-fisek.webp",
+      "width": 375,
+      "height": 36
+    },
+    "sonuc/dolu-gece-v2": {
+      "file": "parca/sonuc/dolu-gece-v2.webp",
+      "width": 205,
+      "height": 37
+    },
+    "sonuc/dolu-gece": {
+      "file": "parca/sonuc/dolu-gece.webp",
+      "width": 158,
+      "height": 37
+    },
+    "sonuc/dolu-kivil-v2": {
+      "file": "parca/sonuc/dolu-kivil-v2.webp",
+      "width": 95,
+      "height": 37
+    },
+    "sonuc/dolu-kivil": {
+      "file": "parca/sonuc/dolu-kivil.webp",
+      "width": 80,
+      "height": 37
+    },
+    "sonuc/dolu-lumen-v2": {
+      "file": "parca/sonuc/dolu-lumen-v2.webp",
+      "width": 236,
+      "height": 37
+    },
+    "sonuc/dolu-lumen": {
+      "file": "parca/sonuc/dolu-lumen.webp",
+      "width": 205,
+      "height": 37
+    },
+    "sonuc/dolu-puf-v2": {
+      "file": "parca/sonuc/dolu-puf-v2.webp",
+      "width": 125,
+      "height": 36
+    },
+    "sonuc/dolu-puf": {
+      "file": "parca/sonuc/dolu-puf.webp",
+      "width": 95,
+      "height": 37
+    },
+    "sonuc/dolu-sipir-v2": {
+      "file": "parca/sonuc/dolu-sipir-v2.webp",
+      "width": 298,
+      "height": 37
+    },
+    "sonuc/dolu-sipir": {
+      "file": "parca/sonuc/dolu-sipir.webp",
+      "width": 236,
+      "height": 37
+    },
+    "sonuc/evrim": {
+      "file": "parca/sonuc/evrim.webp",
+      "width": 42,
+      "height": 52
+    },
+    "sonuc/vurgu-v2": {
+      "file": "parca/sonuc/vurgu-v2.webp",
+      "width": 922,
+      "height": 99
+    },
+    "sonuc/vurgu": {
+      "file": "parca/sonuc/vurgu.webp",
+      "width": 922,
+      "height": 100
+    },
+    "sonuc/yenilgi": {
+      "file": "parca/sonuc/yenilgi.webp",
+      "width": 586,
+      "height": 500
+    },
+    "sonuc/yuz-cekcek-v2": {
+      "file": "parca/sonuc/yuz-cekcek-v2.webp",
+      "width": 84,
+      "height": 96
+    },
+    "sonuc/yuz-cekcek": {
+      "file": "parca/sonuc/yuz-cekcek.webp",
+      "width": 84,
+      "height": 96
+    },
+    "sonuc/yuz-cimen-v2": {
+      "file": "parca/sonuc/yuz-cimen-v2.webp",
+      "width": 90,
+      "height": 87
+    },
+    "sonuc/yuz-cimen": {
+      "file": "parca/sonuc/yuz-cimen.webp",
+      "width": 90,
+      "height": 88
+    },
+    "sonuc/yuz-fisek-v2": {
+      "file": "parca/sonuc/yuz-fisek-v2.webp",
+      "width": 96,
+      "height": 93
+    },
+    "sonuc/yuz-fisek": {
+      "file": "parca/sonuc/yuz-fisek.webp",
+      "width": 96,
+      "height": 92
+    },
+    "sonuc/yuz-gece-v2": {
+      "file": "parca/sonuc/yuz-gece-v2.webp",
+      "width": 90,
+      "height": 87
+    },
+    "sonuc/yuz-gece": {
+      "file": "parca/sonuc/yuz-gece.webp",
+      "width": 90,
+      "height": 87
+    },
+    "sonuc/yuz-kivil-v2": {
+      "file": "parca/sonuc/yuz-kivil-v2.webp",
+      "width": 96,
+      "height": 85
+    },
+    "sonuc/yuz-kivil": {
+      "file": "parca/sonuc/yuz-kivil.webp",
+      "width": 96,
+      "height": 85
+    },
+    "sonuc/yuz-lumen-v2": {
+      "file": "parca/sonuc/yuz-lumen-v2.webp",
+      "width": 88,
+      "height": 96
+    },
+    "sonuc/yuz-lumen": {
+      "file": "parca/sonuc/yuz-lumen.webp",
+      "width": 88,
+      "height": 96
+    },
+    "sonuc/yuz-puf-v2": {
+      "file": "parca/sonuc/yuz-puf-v2.webp",
+      "width": 92,
+      "height": 96
+    },
+    "sonuc/yuz-puf": {
+      "file": "parca/sonuc/yuz-puf.webp",
+      "width": 92,
+      "height": 96
+    },
+    "sonuc/yuz-sipir-v2": {
+      "file": "parca/sonuc/yuz-sipir-v2.webp",
+      "width": 92,
+      "height": 96
+    },
+    "sonuc/yuz-sipir": {
+      "file": "parca/sonuc/yuz-sipir.webp",
+      "width": 92,
+      "height": 96
+    },
+    "sonuc/zafer": {
+      "file": "parca/sonuc/zafer.webp",
+      "width": 569,
+      "height": 500
+    },
+    "suru/cayir-fisek": {
+      "file": "parca/suru/cayir-fisek.webp",
+      "width": 256,
+      "height": 265
+    },
+    "suru/cayir-kivil": {
+      "file": "parca/suru/cayir-kivil.webp",
+      "width": 918,
+      "height": 427
+    },
+    "suru/cayir-sipir": {
+      "file": "parca/suru/cayir-sipir.webp",
+      "width": 358,
+      "height": 392
+    },
+    "suru/deniz-cekcek": {
+      "file": "parca/suru/deniz-cekcek.webp",
+      "width": 480,
+      "height": 306
+    },
+    "suru/deniz-fisek": {
+      "file": "parca/suru/deniz-fisek.webp",
+      "width": 426,
+      "height": 683
+    },
+    "suru/deniz-lumen": {
+      "file": "parca/suru/deniz-lumen.webp",
+      "width": 150,
+      "height": 624
+    },
+    "suru/deniz-puf": {
+      "file": "parca/suru/deniz-puf.webp",
+      "width": 255,
+      "height": 649
+    },
+    "yavru/cekcek": {
+      "file": "parca/yavru/cekcek.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/cimen": {
+      "file": "parca/yavru/cimen.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/fisek": {
+      "file": "parca/yavru/fisek.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/gece": {
+      "file": "parca/yavru/gece.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/kivil": {
+      "file": "parca/yavru/kivil.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/lumen": {
+      "file": "parca/yavru/lumen.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/puf": {
+      "file": "parca/yavru/puf.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yavru/sipir": {
+      "file": "parca/yavru/sipir.webp",
+      "width": 216,
+      "height": 216
+    },
+    "yuz/cekcek": {
+      "file": "parca/yuz/cekcek.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/cimen": {
+      "file": "parca/yuz/cimen.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/fisek": {
+      "file": "parca/yuz/fisek.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/gece": {
+      "file": "parca/yuz/gece.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/kivil": {
+      "file": "parca/yuz/kivil.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/lumen": {
+      "file": "parca/yuz/lumen.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/puf": {
+      "file": "parca/yuz/puf.webp",
+      "width": 240,
+      "height": 240
+    },
+    "yuz/sipir": {
+      "file": "parca/yuz/sipir.webp",
+      "width": 240,
+      "height": 240
+    },
+    "zemin/arena-ton": {
+      "file": "parca/zemin/arena-ton.webp",
+      "width": 1080,
+      "height": 2340
+    },
+    "zemin/doku": {
+      "file": "parca/zemin/doku.webp",
+      "width": 260,
+      "height": 260
+    },
+    "zemin/kagit": {
+      "file": "parca/zemin/kagit.webp",
+      "width": 1046,
+      "height": 2185
+    },
+    "zemin/menu-deniz": {
+      "file": "parca/zemin/menu-deniz.webp",
+      "width": 996,
+      "height": 1014
+    },
+    "zemin/perde": {
+      "file": "parca/zemin/perde.webp",
+      "width": 1080,
+      "height": 2340
+    },
+    "zemin/petrol": {
+      "file": "parca/zemin/petrol.webp",
+      "width": 1080,
+      "height": 2340
+    },
+    "zemin/sonuc-deniz": {
+      "file": "parca/zemin/sonuc-deniz.webp",
+      "width": 978,
+      "height": 600
+    }
+  }
+}

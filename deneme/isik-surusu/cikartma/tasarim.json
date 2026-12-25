@@ -1,0 +1,224 @@
+{
+  "space": [
+    360,
+    780
+  ],
+  "scale": 3,
+  "palette": {
+    "ink": "#003c43",
+    "deep": "#002c35",
+    "red": "#f43633",
+    "gold": "#ffd43d",
+    "milk": "#fff5df",
+    "white": "#fffdf1",
+    "cyan": "#00beba",
+    "teal": "#036066"
+  },
+  "heroes": [
+    {
+      "id": "kirlangic",
+      "pic": "fisek",
+      "name": "Fişek",
+      "power": "Kuyruklu yıldız",
+      "effect": "İleri atılırken rakiplerden ışık kapar.",
+      "trait": "Hızlandıkça daha geniş iz bırakır.",
+      "base": "#fd4334",
+      "highlight": "#ffb248",
+      "shade": "#aa1328",
+      "symbol": "bolt"
+    },
+    {
+      "id": "balina",
+      "pic": "sipir",
+      "name": "Şıpır",
+      "power": "Işık dalgası",
+      "effect": "Bir ışık dalgasıyla rakipleri geriye savurur.",
+      "trait": "Geçtiği yeri daha geniş boyar.",
+      "base": "#05b0ff",
+      "highlight": "#4ee9fc",
+      "shade": "#0754b6",
+      "symbol": "wave"
+    },
+    {
+      "id": "baykus",
+      "pic": "puf",
+      "name": "Puf",
+      "power": "Görünmezlik",
+      "effect": "Kaybolur ve geride sahte bir sürü bırakır.",
+      "trait": "Işıkları daha hızlı toplar.",
+      "base": "#ab51f1",
+      "highlight": "#e8a3ff",
+      "shade": "#64229c",
+      "symbol": "ghost"
+    },
+    {
+      "id": "kaplumbaga",
+      "pic": "lumen",
+      "name": "Lümen",
+      "power": "Fener",
+      "effect": "8 ışıkla bir fener kurar ve rakipleri yavaşlatır.",
+      "trait": "Feneri zemini boyar ve rakiplerden ışık çalar.",
+      "base": "#ffae02",
+      "highlight": "#fff254",
+      "shade": "#b85a08",
+      "symbol": "bulb"
+    },
+    {
+      "id": "deniz",
+      "pic": "cekcek",
+      "name": "Çekçek",
+      "power": "Çekim",
+      "effect": "Yakındaki ışıkları ve zayıf sürüleri kendine çeker.",
+      "trait": "Işıkları daha uzaktan toplar.",
+      "base": "#00ce8e",
+      "highlight": "#81f9a2",
+      "shade": "#007766",
+      "symbol": "magnet"
+    },
+    {
+      "id": "ejder",
+      "pic": "kivil",
+      "name": "Kıvıl",
+      "power": "Çember",
+      "effect": "Çember kapanınca içindekiler sürüsüne katılır.",
+      "trait": "Gücü daha çabuk dolar.",
+      "base": "#ff4194",
+      "highlight": "#ffb5e2",
+      "shade": "#b4215e",
+      "symbol": "orbit"
+    }
+  ],
+  "maps": [
+    {
+      "id": "cayir",
+      "name": "Uyanan Çayır",
+      "mechanic": "Işık yağmuru",
+      "rule": "Gökten ışık yağınca ilk sen yetiş, hızla büyü.",
+      "monument": "Ulu ağaç",
+      "symbol": "sun",
+      "tint": "#aee758"
+    },
+    {
+      "id": "deniz",
+      "name": "Mercan Derinliği",
+      "mechanic": "Halka akıntılar",
+      "rule": "Halka akıntılara kapıl, yorulmadan hız kazan.",
+      "monument": "Dev inci",
+      "symbol": "wave",
+      "tint": "#5de5fa"
+    },
+    {
+      "id": "magara",
+      "name": "Kristal Mağara",
+      "mechanic": "Geçitler",
+      "rule": "Kristal duvarların arkasına saklan, geçitlerden karşıya ışınlan.",
+      "monument": "Kristal kalp",
+      "symbol": "crystal",
+      "tint": "#cf9bff"
+    },
+    {
+      "id": "bulut",
+      "name": "Bulut Adaları",
+      "mechanic": "Rüzgâr",
+      "rule": "Rüzgâr seni adadan adaya taşır. Boşlukta uçarken ışık kaybedersin.",
+      "monument": "Gök feneri",
+      "symbol": "wind",
+      "tint": "#88dfff"
+    },
+    {
+      "id": "sehir",
+      "name": "Uyuyan Şehir",
+      "mechanic": "Hızlı caddeler",
+      "rule": "Caddelerde %30 daha hızlısın. Yolunu kesen kulelere dikkat et.",
+      "monument": "Enerji kulesi",
+      "symbol": "bolt",
+      "tint": "#ff9aca"
+    }
+  ],
+  "evolutions": [
+    {
+      "id": "kanat",
+      "name": "Hafif kanat",
+      "description": "%10 daha hızlı uçarsın.",
+      "max": 3,
+      "tint": "sipir"
+    },
+    {
+      "id": "iz",
+      "name": "Geniş iz",
+      "description": "%15 daha geniş bir alanı boyarsın.",
+      "max": 3,
+      "tint": "fisek"
+    },
+    {
+      "id": "saf",
+      "name": "Sıkı saf",
+      "description": "Toplandığında daha da güçlenirsin.",
+      "max": 3,
+      "tint": "puf"
+    },
+    {
+      "id": "cagri",
+      "name": "Çağrı",
+      "description": "Işıkları daha uzaktan çekersin.",
+      "max": 3,
+      "tint": "fisek"
+    },
+    {
+      "id": "yurt",
+      "name": "Yurt",
+      "description": "Kendi renginde %15 hızlanırsın.",
+      "max": 2,
+      "tint": "lumen"
+    },
+    {
+      "id": "bereket",
+      "name": "Bereket",
+      "description": "Boyadığın toprakta yeni ışıklar doğar.",
+      "max": 3,
+      "tint": "cekcek"
+    },
+    {
+      "id": "kapma",
+      "name": "Kapma",
+      "description": "Rakiplerden daha hızlı ışık kaparsın.",
+      "max": 2,
+      "tint": "lumen"
+    },
+    {
+      "id": "taze",
+      "name": "Taze güç",
+      "description": "Özel gücün %20 daha hızlı dolar.",
+      "max": 3,
+      "tint": "sipir"
+    },
+    {
+      "id": "uclu",
+      "name": "Üçe bölün",
+      "description": "Böl düğmesiyle aynı anda iki parça fırlatırsın.",
+      "max": 1,
+      "tint": "kivil"
+    },
+    {
+      "id": "batak",
+      "name": "Ağır toprak",
+      "description": "Boyadığın toprak rakipleri yavaşlatır.",
+      "max": 2,
+      "tint": "fisek"
+    },
+    {
+      "id": "uyandiran",
+      "name": "Uyandıran",
+      "description": "Anıtları 2 kat hızlı uyandırırsın.",
+      "max": 1,
+      "tint": "cekcek"
+    },
+    {
+      "id": "son",
+      "name": "Son ışık",
+      "description": "Yutulmak üzereyken bir kez kaçıp kurtulursun.",
+      "max": 1,
+      "tint": "kivil"
+    }
+  ]
+}

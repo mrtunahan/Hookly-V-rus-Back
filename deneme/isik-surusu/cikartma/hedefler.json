@@ -1,0 +1,1189 @@
+{
+  "ana-menu": [
+    {
+      "action": "sound",
+      "rect": [
+        15,
+        40,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "settings",
+      "rect": [
+        301,
+        40,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        283,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        283,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character",
+      "rect": [
+        60,
+        191,
+        240,
+        322
+      ]
+    },
+    {
+      "action": "map",
+      "rect": [
+        23,
+        531,
+        314,
+        75
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        63,
+        651,
+        234,
+        61
+      ]
+    },
+    {
+      "action": "how",
+      "rect": [
+        87,
+        714,
+        186,
+        40
+      ]
+    }
+  ],
+  "karakter-fisek": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "karakter-sipir": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "karakter-puf": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "karakter-lumen": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "karakter-cekcek": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "karakter-kivil": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "previous",
+      "rect": [
+        16,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "next",
+      "rect": [
+        300,
+        196,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "character.fisek",
+      "rect": [
+        27,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.sipir",
+      "rect": [
+        79,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.puf",
+      "rect": [
+        131,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.lumen",
+      "rect": [
+        183,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.cekcek",
+      "rect": [
+        235,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "character.kivil",
+      "rect": [
+        287,
+        368,
+        45,
+        48
+      ]
+    },
+    {
+      "action": "choose",
+      "rect": [
+        62,
+        660,
+        236,
+        63
+      ]
+    }
+  ],
+  "harita-cayir": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "map.cayir",
+      "rect": [
+        23,
+        129,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.deniz",
+      "rect": [
+        23,
+        213,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.magara",
+      "rect": [
+        23,
+        297,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.bulut",
+      "rect": [
+        23,
+        381,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.sehir",
+      "rect": [
+        23,
+        465,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        58,
+        661,
+        244,
+        64
+      ]
+    }
+  ],
+  "harita-deniz": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "map.cayir",
+      "rect": [
+        23,
+        129,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.deniz",
+      "rect": [
+        23,
+        213,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.magara",
+      "rect": [
+        23,
+        297,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.bulut",
+      "rect": [
+        23,
+        381,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.sehir",
+      "rect": [
+        23,
+        465,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        58,
+        661,
+        244,
+        64
+      ]
+    }
+  ],
+  "harita-magara": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "map.cayir",
+      "rect": [
+        23,
+        129,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.deniz",
+      "rect": [
+        23,
+        213,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.magara",
+      "rect": [
+        23,
+        297,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.bulut",
+      "rect": [
+        23,
+        381,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.sehir",
+      "rect": [
+        23,
+        465,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        58,
+        661,
+        244,
+        64
+      ]
+    }
+  ],
+  "harita-bulut": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "map.cayir",
+      "rect": [
+        23,
+        129,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.deniz",
+      "rect": [
+        23,
+        213,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.magara",
+      "rect": [
+        23,
+        297,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.bulut",
+      "rect": [
+        23,
+        381,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.sehir",
+      "rect": [
+        23,
+        465,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        58,
+        661,
+        244,
+        64
+      ]
+    }
+  ],
+  "harita-sehir": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "map.cayir",
+      "rect": [
+        23,
+        129,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.deniz",
+      "rect": [
+        23,
+        213,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.magara",
+      "rect": [
+        23,
+        297,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.bulut",
+      "rect": [
+        23,
+        381,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "map.sehir",
+      "rect": [
+        23,
+        465,
+        314,
+        72
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        58,
+        661,
+        244,
+        64
+      ]
+    }
+  ],
+  "oyun-deniz": [
+    {
+      "action": "split",
+      "rect": [
+        168,
+        653,
+        68,
+        73
+      ]
+    },
+    {
+      "action": "power",
+      "rect": [
+        252,
+        615,
+        92,
+        94
+      ]
+    }
+  ],
+  "oyun-cayir": [
+    {
+      "action": "split",
+      "rect": [
+        168,
+        653,
+        68,
+        73
+      ]
+    },
+    {
+      "action": "power",
+      "rect": [
+        252,
+        615,
+        92,
+        94
+      ]
+    }
+  ],
+  "evrim-1": [
+    {
+      "action": "choose.0",
+      "rect": [
+        29,
+        260,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.1",
+      "rect": [
+        29,
+        402,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.2",
+      "rect": [
+        29,
+        544,
+        302,
+        128
+      ]
+    }
+  ],
+  "evrim-2": [
+    {
+      "action": "choose.0",
+      "rect": [
+        29,
+        260,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.1",
+      "rect": [
+        29,
+        402,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.2",
+      "rect": [
+        29,
+        544,
+        302,
+        128
+      ]
+    }
+  ],
+  "evrim-3": [
+    {
+      "action": "choose.0",
+      "rect": [
+        29,
+        260,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.1",
+      "rect": [
+        29,
+        402,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.2",
+      "rect": [
+        29,
+        544,
+        302,
+        128
+      ]
+    }
+  ],
+  "evrim-4": [
+    {
+      "action": "choose.0",
+      "rect": [
+        29,
+        260,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.1",
+      "rect": [
+        29,
+        402,
+        302,
+        128
+      ]
+    },
+    {
+      "action": "choose.2",
+      "rect": [
+        29,
+        544,
+        302,
+        128
+      ]
+    }
+  ],
+  "rehber-1": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "continue",
+      "rect": [
+        60,
+        661,
+        240,
+        63
+      ]
+    }
+  ],
+  "rehber-2": [
+    {
+      "action": "close",
+      "rect": [
+        299,
+        41,
+        44,
+        44
+      ]
+    },
+    {
+      "action": "play",
+      "rect": [
+        60,
+        661,
+        240,
+        63
+      ]
+    }
+  ],
+  "zafer": [
+    {
+      "action": "replay",
+      "rect": [
+        54,
+        641,
+        252,
+        57
+      ]
+    },
+    {
+      "action": "home",
+      "rect": [
+        106,
+        703,
+        148,
+        44
+      ]
+    }
+  ],
+  "yenilgi": [
+    {
+      "action": "replay",
+      "rect": [
+        54,
+        641,
+        252,
+        57
+      ]
+    },
+    {
+      "action": "home",
+      "rect": [
+        106,
+        703,
+        148,
+        44
+      ]
+    }
+  ]
+}
