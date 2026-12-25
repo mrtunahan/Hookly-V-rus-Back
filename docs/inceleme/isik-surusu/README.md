@@ -13,7 +13,7 @@ Karakterler, logo ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayü
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-*` (oyundaki ana ekran; `2` ikinci adım: mod ve harita), `oyun-*`, `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi), `evrim-secimi`, `duraklatma` (Mercan Derinliği), `duraklatma-haritalar` (diğer dört harita), `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana). `taslak-*`: sekmelerin dolu hâli (örnek veri, henüz oyunda değil). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | 23 ikon, SVG: `guc-*` (6 güç), `evrim-*` (12 evrim), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -34,21 +34,25 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz: koyu zemin `#170c33`, panel `#23143f`, kenar `#7f6db4`, yazı `#fffaf4`, soluk yazı `#cfc4ea`, altın düğme `#ffe765` → `#ffb01c`, düğme altı `#d9760d`, düğme yazısı `#3a1730`. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Her karakterin ekranı bu yüzden başka renktedir ama kalıp aynıdır: üstte tabak, altta dalgalı beyaz sayfa, tek koyu düğme. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+
+![Aynı kalıp, her karakterin kendi rengi](arayuz/ana-ekran-renkler.webp)
 
 ## Görünümü değiştirmek için nereye bakmalı
 
 | Ne | Dosya (`deneme/isik-surusu/`) |
 |---|---|
-| Ana ekran, pencereler, sekmeler | `index.html`, `ana.js`, `lobi.css` |
-| Düğmeler, tur ekranı, kartlar, sonuç | `index.html`, `stil.css` |
+| Sayfa renkleri | `ana.js` (`Tema`), tonlar `sanat.js` (`TONE`) |
+| Ana ekran, mod ve harita, profil, ayarlar | `index.html`, `ana.js`, `lobi.css` |
+| Dört sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
+| Tabak, dalgalı sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
 | Yarış çubuğu, mini harita, saat | `gosterge.js` |
 | Kamera açıları | `oyun.js` (`ANGLE`, `HIGH`, `camera`), `cizim.js` (`aim`), seçim kartı `index.html` ve `stil.css` (`#bakis`) |
 | Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |
 | Tur sonu sayfası ve resmi | `sonuc.js`, `stil.css` |
-| Duraklatma sayfası | `ara.js`, `stil.css` |
+| Duraklatma sayfası | `index.html`, `stil.css` (`#ara`) |
 | Güç ve evrim ikonları | `oyun.js`, `ICON` |
-| Karakter resimleri, logo, ana ekranın arkası | `resim/` |
+| Karakter resimleri ve renkleri, logo | `resim/` |
 | Yavrular, dizilişler, bitkiler, evler, zemin, paletler | `sanat.js` (`baby`, `HERD`, `TONE`) |
 | Lider, ışık, gölge, parlama, sürü gövdesi | `cizim.js` |
 | Metinler, haritalar, sayılar | `veri.js` |
@@ -58,7 +62,10 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 ## Bilinen eksikler
 
 - Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
-- Seviye, can, VirusGem, çevrimiçi oyun ve dört sekmenin içi henüz yok; ana ekranda yalnızca yerleri var.
+- Sıralamadaki rakipler bilgisayardır. Gerçek oyuncuların tablosu ve aynı anda birlikte oynamak için sunucu gerekir; bugün arkadaşla yalnızca kodla düello yapılır.
+- İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
+- 3v3 ve müzik henüz yok, yerleri "Yakında" der.
+- Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi.
 - Liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz ve yüzü değişmez.
 - Gerçek telefonda akıcılık ölçülmedi.
 - Metinler yalnızca Türkçe. Ana oyuna alınırsa `AGENTS.md` içindeki 6 dil, kayıt ve akıcılık kuralları uygulanmalı.

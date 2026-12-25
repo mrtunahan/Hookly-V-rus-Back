@@ -9,7 +9,8 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 - **5 harita:** Uyanan Çayır (ışık yağmuru), Mercan Derinliği (akıntılar), Kristal Mağara (duvarlar, geçitler), Bulut Adaları (rüzgâr, boşluk), Uyuyan Şehir (hızlı caddeler, kuleler).
 - **6 karakter:** Fişek (Kuyruklu yıldız), Şıpır (Işık dalgası), Puf (Görünmezlik), Lümen (Fener), Çekçek (Çekim), Kıvıl (Çember). Lider önde gider, yavruları gücünü anlatan bir biçimde çevresini sarar.
 - **12 evrim:** ışık topladıkça üç karttan biri seçilir. **Anıtlar:** yanında toplanınca uyanır, çevresini boyar ve ışık verir.
-- **Rakipler:** 7 sürü, hepsini bilgisayar yönetir; sunucu yoktur.
+- **Rakipler:** 7 sürü, hepsini bilgisayar yönetir; sunucu yoktur. Ustalıkları oyuncunun rütbesiyle artar (`veri.js`, `RANKS`), etkinlikte ve düelloda ortadadır (`EVEN`).
+- **Kazanılanlar:** her tur sıraya göre elmas (VirusGem) ve kupa getirir. Kupa rütbeyi ve haftalık sıralamayı, elmas atölyeyi ilerletir.
 - **Eşit başlangıç:** sekiz sürü de 14 ışık, aynı hız ve aynı güçle başlar. Herkesin çevresinde aynı uzaklıklarda 10 boş ışık vardır (`veri.js`, `NEAR`), başlangıç yerleri kurayla dağıtılır ve tur 3-2-1 ile aynı anda açılır. Karakterlerin oyuncuya anlatılan özellikleri durur (Şıpır geniş boyar, Çekçek uzaktan çeker gibi).
 
 | Dosya | İçinde |
@@ -19,33 +20,44 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `sanat.js` | Kodla çizilen her şey: bitkiler, evler, anıtlar, zemin, yavru mikroplar, sürü paletleri |
 | `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `giris.js`, `video/` | Giriş filmi: `giris-dikey.mp4` (telefon), `giris-yatay.mp4` (yan tutulan telefon, bilgisayar) |
-| `ana.js`, `lobi.css` | Ana ekran: vitrin, profil, mod ve harita, ayarlar, dört sekme |
+| `ana.js`, `lobi.css` | Sayfa renkleri (`Tema`), ana ekran, mod ve harita adımı, profil, ayarlar |
+| `sekmeler.js` | Sıralama, Çevrimiçi, Atölye, Etkinlikler ve Karakterler sayfalarının içi |
+| `ilerleme.js` | Elmas, kupa, rütbe, haftalık tablo, atölye, günlük görevler, etkinlikler, düello kodu ve bunların kaydı (ekrandan habersiz) |
+| `stil.css` | Ortak parçalar (tabak, dalgalı sayfa, düğme, satır) ve tur, duraklatma, tur sonu |
 | `gosterge.js` | Turda okunanlar: yarış çubuğu, mini harita, mikrop saat, sıra, evrim |
 | `tuslar.js` | Yön kolu ve "Tuşları yerleştir" ekranı |
 | `sonuc.js` | Tur sonu: sıralama sayfası ve boyanan dünyanın resmi |
-| `ara.js` | Duraklatma sayfası: beş haritanın kenarı, ortası ve renkleri |
 | `oyun.js` | Tur ekranları, geri sayım, duraklatma, ayarların kaydı, kamera, dokunma, ses, döngü |
-| `resim/` | Hazır görseller: 6 karakter, `liderler.webp`, logo, `lobi.webp` (ana ekranın arkası), `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
+| `resim/` | Hazır görseller: 6 karakter ve her birinin `-gece`, `-cimen` renkleri (seçilince yüklenir), `liderler.webp`, logo, `haritalar.webp` (beş küçük harita yan yana), `harita-*.webp` (mod ve harita sayfasındaki büyük resimler, seçilince yüklenir) |
 | `yazi.css` | Yazı tipi, tek dosya |
-| `lobi.html`, `lobi.js` | Dört sekmenin dolu hâlini gösteren tıklanabilir taslak, oyuna bağlı değil |
 
 **Renkler:** Renk karaktere aittir (`veri.js`, `LOOKS`). Turda 8 sürü, 6 karakter olduğu için iki karakter iki kez çıkar; ikincisi Gece ya da Çimen rengini giyer. `liderler.webp` altı karakteri yan yana, bu üç rengi alt alta tutar.
 
 **Yazı tipi:** Fredoka'da Ğ, ğ, İ, Ş, ş harfleri yok. `yazi.css` içindeki sürümde bu beş harf yazı tipinin kendi parçalarından (kavis, nokta, çengel) kuruldu; tek dosya olduğu için harfler ayrı ayrı yüklenmez. Lisansı `OFL.txt`.
 
-**Ana ekran:** Önce karakter seçilir, "Salgını Başlat" mod ve harita sayfasını açar, turu oradaki "Başla" başlatır. "Mod" düğmesi aynı sayfayı açar ama tur başlatmaz, "Tamam" ana ekrana döner. Çalışanlar: karakter, harita, ad, avatar ve ayarlar. Oyunda henüz olmayanların yeri hazır, içleri "Yakında" der: Sıralama, Çevrimiçi, Atölye, Etkinlikler, Işık Koşusu 3v3, müzik. Seviye (1), canlar (5) ve VirusGem (0) herkeste aynıdır, `ana.js` başında durur ve hiçbir şeyi etkilemez. Kayıt anahtarları: `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz`.
+**Görünüm, "Kendi Rengin":** Bütün sayfalar tek kalıptır. Zemin, seçtiğin karakterin rengidir. Üstte beyaz kenarlı yuvarlak tabak sayfanın konusunu tutar (karakter, harita, etkinlik, boyanan dünya). Alttaki dalgalı beyaz sayfada yazılar, en altta tek koyu düğme vardır. Renkler `sanat.js` içindeki `TONE`'dan gelir; `ana.js` (`Tema.tones`) zemini, üstündeki yazı okunana kadar açar. Yeni bir sayfa eklerken `.sf`, `.sahne`, `.kap.ana`, `.kagit`, `.satir`, `.go` parçaları yeter.
 
-**Tur göstergeleri:** Üstte sürüler birinciden sona dizilir; taç birincide, beyaz halkalı yüz sensin. Saatin 12 topuzundan her 15 saniyede biri söner. Yeşil sayı evrim sayın, yanındaki çubuk sonrakine kalan. `Hud.draw` saniyede en çok sekiz kez çağrılır ve işi böler: noktalar ile saat her seferinde, boyalı zemin ve yarış çubuğu sırayla çizilir. Kıyı, duvar, yol ve akıntılar tur başında bir kez çizilir.
+**Ana ekran:** Önce karakter seçilir, renk karakterden bütün sayfaya yayılır. "Salgını Başlat" mod ve harita adımını açar, turu oradaki "Başla" başlatır. "Mod" satırı aynı adımı açar ama tur başlatmaz. Büyük karaktere dokununca Karakterler sayfası açılır (güç ve özellik). Alınacak ödül varsa sekmenin üstünde nokta çıkar. Henüz olmayanlar "Yakında" der: 3v3 ve müzik.
+
+**Sıralama:** "Bu hafta" oynadığın turlardaki sürülerin tablosudur; herkes bitirdiği sıraya göre kupa alır (`CUPS`), pazartesi yeni hafta başlar, haftayı bitirdiğin sıranın ödülü (`WEEKLY`) bir sonraki açılışta alınır. Rakipler bilgisayardır, gerçek oyuncuların tablosu değildir. "Rütben" beş basamaktır: Zerre, Küme, Koloni, Salgın, Efsane. Çıkılan rütbeden aşağı düşülmez.
+
+**Çevrimiçi:** Sunucusuz arkadaş düellosu. Harita seçilir, tur oynanır, sonunda 8 harflik kod çıkar. Kodda harita, dünyanın tohumu, karakter ve pay vardır. Arkadaş kodu yazınca aynı haritada, aynı yerleşimle ve aynı başlangıçla oynar; daha çok yer uyandıran kazanır. Onun kodu da sonucu geri getirir. Aynı anda birlikte oynamak için sunucu gerekir, o yoktur.
+
+**Atölye:** Karakter başına 10 seviye (`LEVELS`). 2, 4, 6 ve 8. seviyeler gücü %5 daha çabuk doldurur; o turda rakipler de aynı hızı alır, başlangıç eşit kalır. Diğerleri yalnızca görünüştür: yıldız izi, Gece rengi, ışık halkası, Çimen rengi, altın taç.
+
+**Etkinlikler:** Her gün üç görev (`TASKS`), her hafta bir kuralı değişik bir harita (`EVENTS`), yılbaşında Yılbaşı Işıkları. Etkinlik turu iki kat elmas verir, kupayı değiştirmez.
+
+**Kayıt:** `isik-ruh`, `isik-harita`, `isik-ad`, `isik-yuz` ve ilerlemenin tamamı tek anahtarda: `isik-ilerleme`. Kayıt telefondadır; tarayıcı verisi silinirse gider.
+
+**Tur göstergeleri:** Üstte sürüler birinciden sona dizilir; taç birincide, koyu halkalı yüz sensin. Saatin 12 topuzundan her 15 saniyede biri söner, son 45 saniyede saat sarı, son 15 saniyede kırmızı olur. Sayacın altındaki sayı evrim sayın, yanındaki çubuk sonrakine kalan. `Hud.draw` saniyede en çok sekiz kez çağrılır ve işi böler: noktalar ile saat her seferinde, boyalı zemin ve yarış çubuğu sırayla çizilir. Kıyı, duvar, yol ve akıntılar tur başında bir kez çizilir.
 
 **Tuşların yeri:** Ayarlar'daki "Tuşları yerleştir" ile yön kolu, güç, Böl, duraklatma, mini harita ve sayaç taşınır, büyütülüp küçültülür. Yerler dik ve yan ekran için ayrı, boş alanın oranı olarak saklanır (`isik-tus`); hiç taşınmayan parça `stil.css`'teki yerinde kalır. İki tuş üst üste konamaz. Yön kolu saydamdır ve sayfada değil oyun resminin içinde çizilir (`cizim.js`); kapatılabilir (`isik-yon`), o zaman kol parmağın değdiği yerde belirir.
 
-**Duraklatma:** Sağ üstteki düğme, Esc ya da P. Uygulama arkaya geçince kendiliğinden durur. Alttan gelen sayfada devam, ses ve "Ana ekrana dön" vardır; devam edince 3-2-1 sayılır. Sayfa turun haritasını giyer (`ara.js`, `LOOK_OF`): denizde dalga ve istiridye, çayırda tepe ve papatya, mağarada kristal, bulutta güneş, şehirde saat kulesi. Altın inci ile "Devam et" düğmesi hepsinde aynıdır. Oyun resmi biraz yukarı kayar ki sürün görünür kalsın. Yarıda bırakılan tur kaydedilmez.
+**Duraklatma:** Sağ üstteki düğme, Esc ya da P. Uygulama arkaya geçince kendiliğinden durur. Alttan gelen sayfada devam, ses ve "Ana ekrana dön" vardır, tabakta turun haritası durur; devam edince 3-2-1 sayılır. Oyun resmi biraz yukarı kayar ki sürün görünür kalsın. Yarıda bırakılan tur sayılmaz: elmas, kupa ve görev getirmez.
 
 **Kamera açısı:** Ayarlar'daki "Kamera açısı" ile dört görünümden biri seçilir: Yüksek, Kuş bakışı (varsayılan), Eğik, Alçak. Yüksek de düz yukarıdan bakar, ama daha uzaktan; dünyanın daha büyük bir parçası görünür. Seçim yaşayan bir dünyanın üstünde yapılır, açı hemen görülür (`isik-aci`: 0 Kuş bakışı, 1 Eğik, 2 Alçak, 3 Yüksek). Açılar `oyun.js` içinde `ANGLE` ve `HIGH`, perspektif `cizim.js` içinde `aim` ve `tilt`. Yere yatan her şey (boya, gölge, halka, ışık) perspektife girer (`lay`), ayakta duranlar dik kalır (`flat`, `put`). Sürü, kol nereyi gösterirse ekranda oraya gider (`steer`). Mini haritadaki çerçeve ekranda görünen yeri gösterir. Tur yukarıdan bakarak başlar ve biter.
 
-**Tur sonu:** Dikey ekranda tek sütun, geniş ekranda iki sütun. Üstteki resim o turun gerçek boyanmış dünyasıdır: hücre sahipleri yumuşatılıp kalın boya gibi çizilir, kıyıya o haritanın bitkileri dizilir. Parçalar kamera yükselirken kare kare hazırlanır (`prepare`), sayfa açılırken beklenmez.
-
-**Taslak:** `lobi.html` dört sekmenin dolu hâlini ve eşleşme ekranını gösterir. Ad, puan, fiyat ve görevler örnektir, hiçbir şey kaydedilmez, maç başlamaz.
+**Tur sonu:** Dikey ekranda tek sütun, geniş ekranda iki sütun. Tabaktaki resim o turun gerçek boyanmış dünyasıdır: hücre sahipleri yumuşatılıp kalın boya gibi çizilir, kıyıya o haritanın bitkileri dizilir. Altında sıran, kazandığın kupa ve elmas, yeni rütbe, biten görev ve sekiz sürünün payı vardır. Parçalar kamera yükselirken kare kare hazırlanır (`prepare`), sayfa açılırken beklenmez.
 
 **Giriş filmi:** 10 saniye. İlk açılışta kendiliğinden oynar, sonra Ayarlar'daki "Giriş filmini izle" ile açılır; "Geç" düğmesi hep vardır. Tarayıcı sesi ilk dokunuşa kadar engellerse film sessiz başlar. Dosya gelmez ya da takılırsa doğrudan ana ekran açılır, sistemde hareket azaltma açıksa kendiliğinden oynamaz. Yalnızca ekrana uyan dosya indirilir (1,8 MB). Dikey dosya aynı filmin karakterleri izleyen kadrajıdır; üst ve alt boşluk sahnenin kendi renkleriyle dolar. Sondaki logo filmin içinde değil, sayfanın üstündedir.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Germ Gang</title>
-<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. A short opening film shows six germs escaping from a laboratory into the night sky. The home screen shows the player with name and avatar, one big germ with five others around it, and a gold play button; pick one of six germs, each with its own power, and one of five worlds. Tabs for leaderboard, online, workshop and events are marked as coming soon. Drag or use the see-through thumb stick to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals, who all start with the same strength. The round can be paused, and it ends on a ranking page with a picture of the painted world.">
+<meta name="claude:search" content="A one-thumb arena game in Turkish, in the family of agar.io and hole.io, about a gang of round, colourful germs. Every page is flooded with the colour of the germ you picked: a white-rimmed dish holds the germ, the map or the event, a white sheet with a wavy edge holds the words. Pick one of six germs, each with its own power, and one of five worlds. Drag or use the see-through thumb stick to lead the gang fast, let go to gather and grow stronger, split, wake landmarks and choose evolutions. Every place the gang passes turns from grey to colour; after three minutes the gang that woke the most land wins against seven computer-run rivals, who all start with the same strength. Rounds bring cups and gems: a weekly table and five ranks, a workshop with ten levels for each germ, three daily tasks, events with one rule changed, and duels with a friend by an eight-letter code. A round ends on a ranking page with a picture of the painted world.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="stylesheet" href="yazi.css">
 <link rel="stylesheet" href="stil.css">
@@ -13,7 +13,7 @@
 <section id="intro" hidden aria-label="Giriş filmi">
   <video id="film" playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
   <img id="introT" src="resim/logo.webp" width="900" height="195" alt="">
-  <button id="introS" class="round snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+  <button id="introS" class="yuv snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
   <button id="skip">Geç<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
 </section>
 <script src="giris.js"></script>
@@ -21,20 +21,19 @@
 <canvas id="cv" aria-label="Oyun alanı"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-gem" viewBox="0 0 32 32"><g fill="#0f8f86" stroke="none"><circle cx="16" cy="3.600" r="3"/><circle cx="27" cy="9.800" r="3"/><circle cx="27" cy="22.200" r="3"/><circle cx="16" cy="28.400" r="3"/><circle cx="5" cy="22.200" r="3"/><circle cx="5" cy="9.800" r="3"/></g><path fill="#22c7ac" stroke="#0b6f6d" stroke-width="1.400" d="M16 4.800l9.700 5.600v11.200L16 27.200l-9.700-5.600V10.400z"/><path fill="#7ff5d6" stroke="none" d="M16 6.200l8.300 4.800L16 15.500 7.700 11z"/><path fill="#17a694" stroke="none" d="M16 15.500l8.300-4.500v9.900L16 25.700z"/><path fill="#e2fff6" stroke="none" d="M11 10.600l4.600-2.700 1.500.9-4.600 2.600z"/></symbol>
-  <symbol id="i-can" viewBox="0 0 24 24"><path stroke="none" d="M12 21.200C4.800 16 2 12.400 2 8.500A5.400 5.400 0 0 1 12 5.700a5.400 5.400 0 0 1 10 2.800c0 3.900-2.800 7.500-10 12.700z"/></symbol>
-  <symbol id="i-kalem" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 16.500L15.200 5.300l3.500 3.500L7.500 20H4zM16.300 4.200l1.200-1.200a1.500 1.500 0 0 1 2.100 0l1.400 1.400a1.500 1.500 0 0 1 0 2.100l-1.200 1.200z"/></symbol>
   <symbol id="i-simsek" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.500 2.500h-6L4 13h5.500L7.500 21.500 19 10h-6.500z"/></symbol>
-  <symbol id="i-gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></symbol>
   <symbol id="i-kupa" viewBox="0 0 24 24"><path d="M7 5H3.500c0 4 1.500 6 4.300 6.500M17 5h3.500c0 4-1.500 6-4.300 6.500"/><path fill="currentColor" d="M7 3.500h10V9a5 5 0 0 1-10 0z"/><path d="M12 14v3.500"/><path fill="currentColor" d="M8 20.500c0-2 1.500-3 4-3s4 1 4 3z"/></symbol>
   <symbol id="i-cevrim" viewBox="0 0 24 24"><circle cx="7" cy="9.500" r="3" fill="currentColor"/><circle cx="17" cy="9.500" r="3" fill="currentColor"/><path fill="currentColor" d="M2.500 20c0-3 1.800-4.700 4.500-4.700s4.500 1.700 4.500 4.700zM12.500 20c0-3 1.800-4.700 4.500-4.700s4.500 1.700 4.500 4.700z"/><path d="M9 3.800c2-1 4-1 6 0"/></symbol>
   <symbol id="i-atolye" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.300 18a2 2 0 0 0 1.700 3h12a2 2 0 0 0 1.700-3L14 9V3"/><path fill="currentColor" stroke="none" d="M8.300 13.500h7.400l3 4.900a1 1 0 0 1-.9 1.500H6.200a1 1 0 0 1-.9-1.500z"/></symbol>
   <symbol id="i-etkin" viewBox="0 0 24 24"><path fill="currentColor" d="M4 12.500h16V21H4z"/><path d="M3 8.500h18v4H3zM12 8.500V21M12 8.500C9.500 8.500 7 7.500 7 5.500S10.500 3 12 8.500c1.500-5.500 5-5 5-3s-2.500 3-5 3z"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
   <symbol id="i-geri" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
-  <symbol id="i-yer" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 1 7.500 7.500C19.500 15 12 22 12 22S4.500 15 4.500 9.500A7.500 7.500 0 0 1 12 2zm0 4.700a2.800 2.800 0 1 0 0 5.600 2.800 2.800 0 0 0 0-5.600z"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
   <symbol id="i-ev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.500L2 11.500h3V21h5.200v-6h3.600v6H19v-9.500h3z"/></symbol>
-  <symbol id="i-cak" viewBox="0 0 24 40"><path fill="currentColor" stroke="none" d="M22 13L4 4l2 6zM21 21L1 18v5zM22 28L5 35l3.500 3z"/></symbol>
+  <symbol id="i-onay" viewBox="0 0 24 24"><path stroke-width="3.200" d="M5 12.500l4.800 4.800L19 7.500"/></symbol>
+  <symbol id="i-kilit" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
+  <symbol id="i-paylas" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500L12 3l4.500 4.500M5 12.500V18a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5.500"/></symbol>
+  <symbol id="i-cark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3h3.400l.5 2.500 1.900 1.100 2.400-.9 1.700 2.900-1.900 1.700v2.400l1.900 1.700-1.700 2.900-2.400-.9-1.900 1.100-.5 2.500h-3.400l-.5-2.500-1.900-1.100-2.400.9-1.700-2.900 1.900-1.700v-2.400L3.800 8.600l1.700-2.900 2.400.9 1.900-1.100z"/></symbol>
   <symbol id="i-arti" viewBox="0 0 24 24"><path stroke-width="3.400" d="M12 5.500v13M5.500 12h13"/></symbol>
 </svg>
 
@@ -43,31 +42,31 @@
   <div id="alan">
     <canvas id="mini" role="img" aria-label="Dünya haritası"></canvas>
     <div id="mid">
-      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="43"/><path class="parla" d="M29 47a34 34 0 0 1 25-20"/></svg><b id="clock">3:00</b></div>
+      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="44"/></svg><b id="clock">3:00</b></div>
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
       <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><b id="kac">0</b><i><u id="xp"></u></i></p>
     </div>
-    <button id="dur" class="round" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.200" d="M8.200 5.500v13M15.800 5.500v13"/></svg></button>
+    <button id="dur" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.200" d="M8.200 5.500v13M15.800 5.500v13"/></svg></button>
     <div id="pad" role="img" aria-label="Yön kolu"></div>
   <button id="split" aria-label="Sürüyü böl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="16.500" r="4"/><circle cx="17.500" cy="7.500" r="4"/><path d="M13.500 16.500h6M17 14l2.500 2.500L17 19M10.500 7.500h-6M7 5L4.500 7.500 7 10"/></svg><span>Böl</span></button>
   <button id="power"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
   </div>
   <b id="say" aria-hidden="true"></b>
   <p id="msg" role="status"></p>
-  <section id="duzen" hidden aria-labelledby="duzenT">
+  <section id="duzen" class="kart" hidden aria-labelledby="duzenT">
     <h2 id="duzenT">Tuşlarını yerleştir</h2><p id="duzenS" role="status"></p>
-    <div id="duzenB"><button id="kucult" class="round" aria-label="Küçült"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="duzenA"></b><button id="buyut" class="round" aria-label="Büyüt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
-    <div class="bitis"><button id="sifirla" class="plain">Sıfırla</button><button id="tamam" class="go">Tamam</button></div>
+    <div id="duzenB"><button id="kucult" class="yuv" aria-label="Küçült"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><b id="duzenA"></b><button id="buyut" class="yuv" aria-label="Büyüt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+    <div class="bitis"><button id="sifirla" class="duz">Sıfırla</button><button id="tamam" class="go">Tamam</button></div>
   </section>
 </div>
 
-<section id="bakis" hidden aria-labelledby="bakisT">
+<section id="bakis" class="kart" hidden aria-labelledby="bakisT">
   <h2 id="bakisT">Kamera açısı</h2>
   <div id="acilar" role="radiogroup" aria-labelledby="bakisT">
-    <button role="radio" data-aci="3" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="23" rx="20" ry="19" fill="#120927"/><ellipse cx="32" cy="20" rx="20" ry="19" fill="#1fa79a"/><ellipse cx="32" cy="20" rx="14.4" ry="13.7" fill="#4fd6c0"/><circle cx="21" cy="11" r="2.6" fill="#ffd23f"/><circle cx="45" cy="13" r="2.6" fill="#8d6bff"/><circle cx="41" cy="31" r="2.6" fill="#ff9a3c"/><circle cx="21" cy="28.5" r="2.6" fill="#7ed321"/><g fill="#ff7f9f"><circle cx="32" cy="20" r="4.6"/><circle cx="36.8" cy="22.0" r="1.1"/><circle cx="34.0" cy="24.8" r="1.1"/><circle cx="30.0" cy="24.8" r="1.1"/><circle cx="27.2" cy="22.0" r="1.1"/><circle cx="27.2" cy="18.0" r="1.1"/><circle cx="30.0" cy="15.2" r="1.1"/><circle cx="34.0" cy="15.2" r="1.1"/><circle cx="36.8" cy="18.0" r="1.1"/></g><g fill="#3a1730"><circle cx="30.4" cy="19.7" r="1"/><circle cx="33.6" cy="19.7" r="1"/></g></g></svg><span>Yüksek</span></button>
-    <button role="radio" data-aci="0" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="23" rx="20" ry="19" fill="#120927"/><ellipse cx="32" cy="20" rx="20" ry="19" fill="#1fa79a"/><ellipse cx="32" cy="20" rx="14.4" ry="13.7" fill="#4fd6c0"/><g fill="#ff7f9f"><circle cx="32" cy="20" r="7"/><circle cx="39.3" cy="23.0" r="1.7"/><circle cx="35.0" cy="27.2" r="1.7"/><circle cx="29.0" cy="27.3" r="1.7"/><circle cx="24.8" cy="23.0" r="1.7"/><circle cx="24.7" cy="17.0" r="1.7"/><circle cx="29.0" cy="12.8" r="1.7"/><circle cx="35.0" cy="12.7" r="1.7"/><circle cx="39.2" cy="17.0" r="1.7"/></g><g fill="#fff"><circle cx="29.5" cy="19.4" r="1.8"/><circle cx="34.5" cy="19.4" r="1.8"/></g><g fill="#3a1730"><circle cx="29.7" cy="19.6" r="1.0"/><circle cx="34.3" cy="19.6" r="1.0"/></g></g></svg><span>Kuş bakışı</span></button>
-    <button role="radio" data-aci="1" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="31" rx="25" ry="11.5" fill="#120927"/><ellipse cx="32" cy="28" rx="25" ry="11.5" fill="#1fa79a"/><ellipse cx="32" cy="28" rx="18.0" ry="8.3" fill="#4fd6c0"/><g fill="#ff7f9f"><circle cx="32" cy="21" r="9"/><circle cx="41.3" cy="24.8" r="2.2"/><circle cx="35.9" cy="30.3" r="2.2"/><circle cx="28.2" cy="30.3" r="2.2"/><circle cx="22.7" cy="24.9" r="2.2"/><circle cx="22.7" cy="17.2" r="2.2"/><circle cx="28.1" cy="11.7" r="2.2"/><circle cx="35.8" cy="11.7" r="2.2"/><circle cx="41.3" cy="17.1" r="2.2"/></g><g fill="#fff"><circle cx="28.8" cy="20.3" r="2.3"/><circle cx="35.2" cy="20.3" r="2.3"/></g><g fill="#3a1730"><circle cx="29.0" cy="20.6" r="1.3"/><circle cx="35.0" cy="20.6" r="1.3"/></g></g></svg><span>Eğik</span></button>
-    <button role="radio" data-aci="2" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="38" rx="29" ry="6" fill="#120927"/><ellipse cx="32" cy="35" rx="29" ry="6" fill="#1fa79a"/><ellipse cx="32" cy="35" rx="20.9" ry="4.3" fill="#4fd6c0"/><g fill="#ff7f9f"><circle cx="32" cy="20.5" r="13"/><circle cx="45.5" cy="26.0" r="3.1"/><circle cx="37.6" cy="33.9" r="3.1"/><circle cx="26.5" cy="34.0" r="3.1"/><circle cx="18.6" cy="26.1" r="3.1"/><circle cx="18.5" cy="15.0" r="3.1"/><circle cx="26.4" cy="7.1" r="3.1"/><circle cx="37.5" cy="7.0" r="3.1"/><circle cx="45.4" cy="14.9" r="3.1"/></g><g fill="#fff"><circle cx="27.3" cy="19.5" r="3.4"/><circle cx="36.7" cy="19.5" r="3.4"/></g><g fill="#3a1730"><circle cx="27.7" cy="19.9" r="1.8"/><circle cx="36.3" cy="19.9" r="1.8"/></g></g></svg><span>Alçak</span></button>
+    <button role="radio" data-aci="3" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="23" rx="20" ry="19" fill="var(--d1)"/><ellipse cx="32" cy="20" rx="20" ry="19" fill="var(--d2)"/><ellipse cx="32" cy="20" rx="14.0" ry="13.3" fill="#ffffff80"/><g fill="var(--d0)"><circle cx="21" cy="11" r="2.4"/><circle cx="45" cy="13" r="2.4"/><circle cx="41" cy="31" r="2.4"/><circle cx="21" cy="28.5" r="2.4"/><circle cx="32" cy="20" r="4.6"/><circle cx="37.6" cy="22.3" r="1.1"/><circle cx="34.3" cy="25.6" r="1.1"/><circle cx="29.7" cy="25.6" r="1.1"/><circle cx="26.4" cy="22.3" r="1.1"/><circle cx="26.4" cy="17.7" r="1.1"/><circle cx="29.7" cy="14.4" r="1.1"/><circle cx="34.3" cy="14.4" r="1.1"/><circle cx="37.6" cy="17.7" r="1.1"/></g><g fill="#fff"><circle cx="30.3" cy="19.6" r="1.2"/><circle cx="33.7" cy="19.6" r="1.2"/></g></g></svg><span>Yüksek</span></button>
+    <button role="radio" data-aci="0" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="23" rx="20" ry="19" fill="var(--d1)"/><ellipse cx="32" cy="20" rx="20" ry="19" fill="var(--d2)"/><ellipse cx="32" cy="20" rx="14.0" ry="13.3" fill="#ffffff80"/><g fill="var(--d0)"><circle cx="32" cy="20" r="7"/><circle cx="40.5" cy="23.5" r="1.7"/><circle cx="35.5" cy="28.5" r="1.7"/><circle cx="28.5" cy="28.5" r="1.7"/><circle cx="23.5" cy="23.5" r="1.7"/><circle cx="23.5" cy="16.5" r="1.7"/><circle cx="28.5" cy="11.5" r="1.7"/><circle cx="35.5" cy="11.5" r="1.7"/><circle cx="40.5" cy="16.5" r="1.7"/></g><g fill="#fff"><circle cx="29.5" cy="19.4" r="1.8"/><circle cx="34.5" cy="19.4" r="1.8"/></g></g></svg><span>Kuş bakışı</span></button>
+    <button role="radio" data-aci="1" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="31" rx="25" ry="11.5" fill="var(--d1)"/><ellipse cx="32" cy="28" rx="25" ry="11.5" fill="var(--d2)"/><ellipse cx="32" cy="28" rx="17.5" ry="8.0" fill="#ffffff80"/><g fill="var(--d0)"><circle cx="32" cy="21" r="9"/><circle cx="43.0" cy="25.5" r="2.2"/><circle cx="36.5" cy="32.0" r="2.2"/><circle cx="27.5" cy="32.0" r="2.2"/><circle cx="21.0" cy="25.5" r="2.2"/><circle cx="21.0" cy="16.5" r="2.2"/><circle cx="27.5" cy="10.0" r="2.2"/><circle cx="36.5" cy="10.0" r="2.2"/><circle cx="43.0" cy="16.5" r="2.2"/></g><g fill="#fff"><circle cx="28.8" cy="20.3" r="2.3"/><circle cx="35.2" cy="20.3" r="2.3"/></g></g></svg><span>Eğik</span></button>
+    <button role="radio" data-aci="2" aria-checked="false"><svg viewBox="0 0 64 44" aria-hidden="true"><g stroke="none"><ellipse cx="32" cy="38" rx="29" ry="6" fill="var(--d1)"/><ellipse cx="32" cy="35" rx="29" ry="6" fill="var(--d2)"/><ellipse cx="32" cy="35" rx="20.3" ry="4.2" fill="#ffffff80"/><g fill="var(--d0)"><circle cx="32" cy="20.5" r="13"/><circle cx="47.9" cy="27.1" r="3.1"/><circle cx="38.6" cy="36.4" r="3.1"/><circle cx="25.4" cy="36.4" r="3.1"/><circle cx="16.1" cy="27.1" r="3.1"/><circle cx="16.1" cy="13.9" r="3.1"/><circle cx="25.4" cy="4.6" r="3.1"/><circle cx="38.6" cy="4.6" r="3.1"/><circle cx="47.9" cy="13.9" r="3.1"/></g><g fill="#fff"><circle cx="27.3" cy="19.5" r="3.4"/><circle cx="36.7" cy="19.5" r="3.4"/></g></g></svg><span>Alçak</span></button>
   </div>
   <button class="go" id="bakisK">Tamam</button>
 </section>
@@ -75,76 +74,62 @@
 <section id="evo" hidden aria-labelledby="evoT"><h2 id="evoT">Sürün evrimleşiyor</h2><div id="cards"></div></section>
 
 <div id="ana">
-<main id="menu">
-  <div id="manzara" aria-hidden="true"></div>
-
-  <div id="ust">
-    <button id="prof" aria-label="Profilini düzenle">
-      <span class="cer"><i class="face"></i></span><u><svg aria-hidden="true"><use href="#i-kalem"/></svg></u>
-      <span class="kim"><b id="ad">Oyuncu</b><em>SV 1</em><span id="can"></span></span>
-    </button>
-    <button id="gem" aria-label="VirusGem kazan"><svg aria-hidden="true"><use href="#i-gem"/></svg><b>0</b><i><svg aria-hidden="true"><use href="#i-arti"/></svg></i></button>
-    <button id="cark" class="round" aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3h3.400l.5 2.500 1.900 1.100 2.400-.9 1.700 2.900-1.900 1.700v2.400l1.900 1.700-1.700 2.900-2.400-.9-1.900 1.100-.5 2.500h-3.400l-.5-2.500-1.900-1.100-2.400.9-1.700-2.900 1.900-1.700v-2.400L3.800 8.600l1.700-2.900 2.400.9 1.900-1.100z"/></svg></button>
+<i id="boya" aria-hidden="true"></i>
+<main id="menu" class="sf">
+  <div class="tepe">
+    <button id="prof"><span class="kap"></span><b id="ad">Oyuncu</b></button>
+    <button id="gem" class="elmas"><svg aria-hidden="true"><use href="#i-gem"/></svg><b></b></button>
+    <button id="cark" class="yuv" aria-label="Ayarlar"><svg aria-hidden="true"><use href="#i-cark"/></svg></button>
   </div>
-
   <h1 id="logo"><img src="resim/logo.webp" width="900" height="195" alt="Germ Gang"></h1>
-
-  <div id="vitrin" role="radiogroup" aria-label="Vitrin karakteri"><div id="isik" aria-hidden="true"></div><button id="etiket"></button></div>
-
-  <div id="alt">
-    <button id="mod"><b>Mod</b><svg class="yer" aria-hidden="true"><use href="#i-yer"/></svg><small></small><svg class="ok" aria-hidden="true"><use href="#i-ileri"/></svg></button>
+  <div class="sahne"><button id="buyuk" class="kap ana"><img class="kar" width="512" height="512" alt="" draggable="false"></button></div>
+  <div class="kagit">
+    <h2 id="etiket"></h2>
+    <div id="vitrin" class="raf" role="radiogroup" aria-label="Karakter"></div>
+    <button id="mod" class="satir"><b>Mod</b><span></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button>
     <button id="go" class="go">Salgını Başlat</button>
   </div>
 </main>
 
+<section id="sayfa" class="sf" hidden role="dialog" aria-labelledby="sayfaT"></section>
+
 <nav id="sekme" aria-label="Bölümler">
-  <button data-s="siralama"><svg aria-hidden="true"><use href="#i-kupa"/></svg>Sıralama</button>
-  <button data-s="cevrimici"><svg aria-hidden="true"><use href="#i-cevrim"/></svg>Çevrimiçi</button>
-  <button data-s="atolye"><svg aria-hidden="true"><use href="#i-atolye"/></svg>Atölye</button>
-  <button data-s="etkinlikler"><svg aria-hidden="true"><use href="#i-etkin"/></svg>Etkinlikler</button>
+  <button data-s="siralama"><span><svg aria-hidden="true"><use href="#i-kupa"/></svg></span>Sıralama</button>
+  <button data-s="cevrimici"><span><svg aria-hidden="true"><use href="#i-cevrim"/></svg></span>Çevrimiçi</button>
+  <button data-s="atolye"><span><svg aria-hidden="true"><use href="#i-atolye"/></svg></span>Atölye</button>
+  <button data-s="etkinlikler"><span><svg aria-hidden="true"><use href="#i-etkin"/></svg></span>Etkinlikler</button>
 </nav>
 
-<section id="kur" hidden role="dialog" aria-modal="true" aria-labelledby="kurT">
-  <div class="ust"><button class="round" id="kurX" aria-label="Geri dön"><svg aria-hidden="true"><use href="#i-geri"/></svg></button><h2 id="kurT">Mod ve harita</h2><img id="kurK" width="512" height="512" alt=""></div>
-  <div class="modlar" role="radiogroup" aria-label="Mod"></div>
-  <div class="mekan"><img id="kurP" width="800" height="640" alt=""><h3 id="kurA"></h3><p id="kural"></p></div>
-  <div class="haritalar" role="radiogroup" aria-label="Harita"></div>
-  <button class="go" id="basla"></button>
+<section id="kur" class="sf" hidden role="dialog" aria-modal="true" aria-labelledby="kurT">
+  <div class="tepe"><button class="yuv" id="kurX" aria-label="Geri dön"><svg aria-hidden="true"><use href="#i-geri"/></svg></button><h2 id="kurT"></h2></div>
+  <div class="iki" role="radiogroup" aria-label="Mod"><button role="radio" aria-checked="true">Uyanış Turu</button><button role="radio" aria-checked="false" disabled>3v3 <small>Yakında</small></button></div>
+  <div class="sahne"><div id="kurP" class="kap ana har" role="img"></div></div>
+  <div class="kagit"><h3 id="kurA"></h3><p id="kural"></p><div class="raf haritalar" role="radiogroup" aria-label="Harita"></div><button class="go" id="basla"></button></div>
 </section>
 
-<section id="sayfa" hidden role="dialog" aria-labelledby="sayfaT"><div class="bas"><h2 id="sayfaT"></h2><button class="round" id="sayfaX" aria-label="Kapat"><svg aria-hidden="true"><use href="#i-kapat"/></svg></button></div><div class="ic" tabindex="-1"></div></section>
-
-<section id="perde" hidden role="dialog" aria-modal="true" aria-labelledby="perdeT"><div class="box"></div></section>
-
+<section id="perde" hidden role="dialog" aria-modal="true" aria-labelledby="perdeT"><div class="kagit box"></div></section>
 </div>
 
-<section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT" aria-describedby="araM"><div class="levha">
-  <div class="golge" aria-hidden="true"></div>
-  <div class="tepe" aria-hidden="true"></div>
+<section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT" aria-describedby="araM"><div class="kagit levha">
+  <div class="kap har" id="araP" aria-hidden="true"></div>
   <div class="icerik">
     <div class="unvan"><h2 id="araT">Duraklatıldı</h2><p id="araM"></p></div>
     <div class="secim">
-      <button role="switch" data-set="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.500h4l5.500-4.700v14.400L7 14.500H3z"/><path class="acik" d="M15.800 9.200a4 4 0 0 1 0 5.600M18.400 6.600a7.700 7.700 0 0 1 0 10.800"/><path class="kapali" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ses</span><i></i></button>
-      <button id="cik"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg class="ok" aria-hidden="true"><use href="#i-ileri"/></svg></button>
+      <button class="satir" role="switch" data-set="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.500h4l5.500-4.700v14.400L7 14.500H3z"/><path class="acik" d="M15.800 9.200a4 4 0 0 1 0 5.600M18.400 6.600a7.700 7.700 0 0 1 0 10.800"/><path class="kapali" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ses</span><i class="anahtar"></i></button>
+      <button class="satir" id="cik"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button>
     </div>
-    <button id="devam"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke-width="3" d="M6 4.500L19 12 6 19.500z"/></svg>Devam et</button>
+    <button id="devam" class="go">Devam et</button>
   </div>
 </div></section>
 
-<section id="end" hidden aria-labelledby="endT"><div class="kagit">
-  <svg class="yaprak" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0.9 1.0C3.9 -1.2 10.2 0.9 15.8 0.9C21.5 0.9 23.7 1.0 29.0 1.0C34.3 1.0 36.7 0.9 42.4 0.9C48.0 1.0 51.7 1.3 57.3 1.2C62.8 1.2 64.8 0.7 70.2 0.7C75.6 0.7 78.4 1.2 84.2 1.2C90.0 1.3 96.3 -1.1 99.2 1.0C102.1 3.1 98.4 7.5 98.5 11.9C98.6 16.2 99.3 18.4 99.5 22.8C99.7 27.1 99.6 29.3 99.5 33.7C99.4 38.0 99.2 40.2 99.2 44.6C99.1 48.9 99.2 51.1 99.1 55.4C99.0 59.8 98.8 62.0 98.6 66.3C98.5 70.7 98.4 72.9 98.5 77.2C98.5 81.6 99.1 83.8 99.0 88.1C99.0 92.4 101.0 96.7 98.1 98.8C95.2 100.9 89.9 98.6 84.5 98.6C79.0 98.7 76.3 98.9 70.9 99.0C65.6 99.1 63.2 99.1 57.7 99.1C52.2 99.1 49.0 99.1 43.3 99.1C37.6 99.1 35.1 99.0 29.3 99.1C23.6 99.2 20.1 99.6 14.6 99.6C9.0 99.6 4.2 101.3 1.5 99.0C-1.1 96.7 1.4 92.5 1.4 88.1C1.3 83.8 1.3 81.6 1.2 77.2C1.1 72.9 0.9 70.7 0.8 66.3C0.7 62.0 0.7 59.8 0.7 55.4C0.7 51.1 0.8 48.9 0.8 44.6C0.7 40.2 0.4 38.0 0.5 33.7C0.6 29.3 1.2 27.1 1.3 22.8C1.4 18.4 1.0 16.3 0.9 11.9C0.8 7.5 -2.1 3.2 0.9 1.0z"/></svg>
-  <div class="nokta" aria-hidden="true"></div>
-  <img class="marka" src="resim/logo.webp" width="900" height="195" alt="Germ Gang">
-  <div id="sahne"><canvas id="endC" role="img" aria-label="Turun sonunda dünya"></canvas></div>
-  <div class="baslik"><svg aria-hidden="true"><use href="#i-cak"/></svg><h2 id="endT"></h2><svg aria-hidden="true"><use href="#i-cak"/></svg></div>
-  <p id="endM"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></p>
-  <ul id="endS">
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#f08a1c" d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M19.400 4.600l-2.100 2.100M6.700 17.300l-2.100 2.100"/><circle cx="12" cy="12" r="5.200" fill="#ffc22e" stroke="#c9630c" stroke-width="1.600"/></svg><span id="endU"></span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#0c3f4a" stroke-width="1.600"><path fill="#3fc1aa" d="M8.700 19l1.300-13L12 2.500 14 6l1.300 13z"/><path fill="#ffd23f" d="M5.500 22.500V19h13v3.500z"/></svg><span id="endA"></span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#168fc4" stroke-width="2.600" d="M20.500 9.500A9 9 0 0 0 4.200 7.600M3.500 14.500a9 9 0 0 0 16.300 1.900M4 3v5h5M20 21v-5h-5"/><path fill="#ffc22e" stroke="#c9630c" stroke-width="1.200" d="M13.300 6.500L8.700 13h2.800l-.8 4.500 4.600-6.500h-2.800z"/></svg><span id="endE"></span></li>
-  </ul>
-  <div class="liste"><h3><svg aria-hidden="true"><use href="#i-kupa"/></svg>Sıralama<small>Boyanan alan</small></h3><ol id="rank"></ol></div>
-  <div class="son"><button class="go kirmizi" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.200" d="M19.500 12.500a7.500 7.500 0 1 1-2.300-5.800M18.500 2.500v5h-5"/></svg>Tekrar oyna</button><button class="plain" id="change"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekran</span></button></div>
+<section id="end" hidden aria-labelledby="endT"><div class="sf">
+  <div class="sahne"><canvas id="endC" role="img" aria-label="Turun sonunda dünya"></canvas></div>
+  <div class="kagit">
+    <h2 id="endT"></h2><p id="endS"></p><ul id="endO"></ul>
+    <div id="endK" class="satir" hidden></div>
+    <ol id="rank"></ol>
+    <div class="ayak"><button class="go" id="again"></button><button class="duz" id="change"></button></div>
+  </div>
 </div></section>
 
 <div id="fade" aria-hidden="true"></div>
@@ -157,9 +142,10 @@
 <script src="cizim.js"></script>
 <script src="gosterge.js"></script>
 <script src="ana.js"></script>
+<script src="ilerleme.js"></script>
+<script src="sekmeler.js"></script>
 <script src="tuslar.js"></script>
 <script src="sonuc.js"></script>
-<script src="ara.js"></script>
 <script src="oyun.js"></script>
 </body>
 </html>
