@@ -20,6 +20,7 @@
 
 <canvas id="cv" aria-label="Oyun alanı"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <radialGradient id="kor" cx=".5" cy="1.15" r=".78" gradientTransform="translate(.5 1.15) scale(1 1.05) translate(-.5 -1.15)"><stop style="stop-color:var(--kor)"/><stop offset="1" style="stop-color:var(--kor);stop-opacity:0"/></radialGradient>
   <symbol id="i-gem" viewBox="0 0 32 32"><g fill="#0f8f86" stroke="none"><circle cx="16" cy="3.600" r="3"/><circle cx="27" cy="9.800" r="3"/><circle cx="27" cy="22.200" r="3"/><circle cx="16" cy="28.400" r="3"/><circle cx="5" cy="22.200" r="3"/><circle cx="5" cy="9.800" r="3"/></g><path fill="#22c7ac" stroke="#0b6f6d" stroke-width="1.400" d="M16 4.800l9.700 5.600v11.200L16 27.200l-9.700-5.600V10.400z"/><path fill="#7ff5d6" stroke="none" d="M16 6.200l8.300 4.800L16 15.500 7.700 11z"/><path fill="#17a694" stroke="none" d="M16 15.500l8.300-4.500v9.900L16 25.700z"/><path fill="#e2fff6" stroke="none" d="M11 10.600l4.600-2.700 1.500.9-4.600 2.600z"/></symbol>
   <symbol id="i-simsek" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.500 2.500h-6L4 13h5.500L7.500 21.500 19 10h-6.500z"/></symbol>
   <symbol id="i-kupa" viewBox="0 0 24 24"><path d="M7 5H3.500c0 4 1.500 6 4.300 6.500M17 5h3.500c0 4-1.500 6-4.300 6.500"/><path fill="currentColor" d="M7 3.500h10V9a5 5 0 0 1-10 0z"/><path d="M12 14v3.500"/><path fill="currentColor" d="M8 20.500c0-2 1.500-3 4-3s4 1 4 3z"/></symbol>
@@ -42,7 +43,7 @@
   <div id="alan">
     <canvas id="mini" role="img" aria-label="Dünya haritası"></canvas>
     <div id="mid">
-      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="44"/></svg><b id="clock">3:00</b></div>
+      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="44"/><clipPath id="kabi"><circle cx="60" cy="60" r="39"/></clipPath><g clip-path="url(#kabi)"><path id="seviye"/></g></svg><b id="clock">3:00</b></div>
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
       <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><b id="kac">0</b><i><u id="xp"></u></i></p>
     </div>
@@ -82,7 +83,7 @@
     <button id="cark" class="yuv" aria-label="Ayarlar"><svg aria-hidden="true"><use href="#i-cark"/></svg></button>
   </div>
   <h1 id="logo"><img src="resim/logo.webp" width="900" height="195" alt="Germ Gang"></h1>
-  <div class="sahne"><button id="buyuk" class="kap ana"><img class="kar" width="512" height="512" alt="" draggable="false"></button></div>
+  <div class="sahne"><button id="buyuk" class="kap ana"><img class="kar" width="512" height="512" alt="" draggable="false"><i class="su"></i></button></div>
   <div class="kagit">
     <h2 id="etiket"></h2>
     <div id="vitrin" class="raf" role="radiogroup" aria-label="Karakter"></div>
@@ -143,6 +144,7 @@
 <script src="cizim.js"></script>
 <script src="gosterge.js"></script>
 <script src="sivi.js"></script>
+<script src="jole.js"></script>
 <script src="ana.js"></script>
 <script src="ilerleme.js"></script>
 <script src="sekmeler.js"></script>

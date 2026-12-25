@@ -21,6 +21,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `cizim.js` | WebGL 2 çizim motoru: liderler, jöle gibi eriyen sürü gövdesi, ışık izi, yönlü ışık ve gölge, parlama, şok dalgası |
 | `giris.js`, `video/` | Giriş filmi: `giris-dikey.mp4` (telefon), `giris-yatay.mp4` (yan tutulan telefon, bilgisayar) |
 | `sivi.js` | Sayfaların canlı sıvı zemini: topuzlu kenar, sayfalar arası çalkalanma, yayılan renk, tura giriş ve çıkışta ekranı kaplayan sıvı |
+| `jole.js` | Sıvı parçalar: parmağın altında esneyen ve damlayan ana düğme, bir seçenekten ötekine akan seçim damlası, basılınca jöle gibi sallanan düğmeler |
 | `ana.js`, `lobi.css` | Sayfa renkleri (`Tema`), ana ekran, mod ve harita adımı, profil, ayarlar |
 | `sekmeler.js` | Sıralama, Çevrimiçi, Atölye, Etkinlikler ve Karakterler sayfalarının içi |
 | `ilerleme.js` | Elmas, kupa, rütbe, haftalık tablo, atölye, günlük görevler, etkinlikler, düello kodu ve bunların kaydı (ekrandan habersiz) |
@@ -40,6 +41,10 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 
 **Sıvı virüs teması:** Renkli zemin tek bir canlı sıvıdır (`sivi.js`, küçük bir WebGL 2 katmanı). İçinde soluk mikroplar süzülür, kenarı kısa ve tombul topuzlarla beyaz sayfanın üstüne sarkar; topuzlar bilerek kısadır, uzun ince damla kırmızı renkte kana benziyor. Sayfa değişince sıvı çalkalanarak yeni yerine oturur, karakter değişince yeni renk tabaktan topuzlu bir virüs gibi yayılır. Tura girerken, turdan çıkarken ve tur bitince sıvı ekranı kaplar, ortadan açılır (`Sivi.pour`); 3-2-1 sıvı çekilince başlar. Turda uyanan toprak da kabarık, ıslak kenarlı bir sıvı gibi yayılır (`cizim.js`, `knob` ve "wet edge"). Koyu ton yalnızca topuzlarda durur ki yazılar her renkte okunsun (en düşük karşıtlık 4,6).
 Sıvı dururken saniyede en çok 30 kare çizilir, bir dakika dokunulmazsa ve turda hiç çizilmez. "Sade görüntü" açıkken ya da telefonda hareket azaltma seçiliyse kımıldamaz. Yavaş telefonda önce çözünürlüğü düşer, yetmezse durur. WebGL koparsa `stil.css` içindeki düz zemin ve topuzlu beyaz sayfa geri gelir (`<html>` üstünde `islak` sınıfı yokken).
+
+**Sıvı arayüz:** Zeminin üstündeki parçalar da aynı sıvıdandır, üç malzeme yeter: basılan her şey koyu ve kalın bir damla (`--jole`), renkli zeminin ya da dünyanın üstündekiler inci gibi beyaz damla (`--inci`), satırlar ince ve soluk bir su birikintisi (`--sulu`). Kalın parçaların sol üstünde ıslak bir ışık durur (`--isik`). Yeni bir düğmeye `.go` ya da `.kucuk`, yeni bir seçim sırasına `.raf` ya da `.iki` sınıfı yeter, gerisini `jole.js` kendisi bulur.
+Ana düğmenin kabuğu canlıdır: dokunulan yer içeri göçer, dalga kenar boyunca yayılır, alttaki topuzlar uzayıp toplanır. Seçim halkası, iki parçalı anahtar ve alt menüdeki işaret tek bir damladır; eski yerinden kopar, uzar ve yenisinde birleşir. Turda güç düğmesi alttan sıvıyla dolar, sayaçtaki sıvı süreyle birlikte iner, yarış çubuğunun renkleri dalgalı sınırlarla ayrılır, Rütben ve Atölye tabağı on topuzlu bir mikroptur.
+`jole.js` yalnızca sayfalarda çalışır; turda hiçbir parça kare kare değişmez. Sade görüntüde, hareket azaltmada ve bir dakika dokunulmayınca durur. Çalışamazsa `stil.css` içindeki düz düğme ve halkalar kalır.
 
 **Ana ekran:** Önce karakter seçilir, renk karakterden bütün sayfaya yayılır. "Salgını Başlat" mod ve harita adımını açar, turu oradaki "Başla" başlatır. "Mod" satırı aynı adımı açar ama tur başlatmaz. Büyük karaktere dokununca Karakterler sayfası açılır (güç ve özellik). Alınacak ödül varsa sekmenin üstünde nokta çıkar. Henüz olmayanlar "Yakında" der: 3v3 ve müzik.
 
