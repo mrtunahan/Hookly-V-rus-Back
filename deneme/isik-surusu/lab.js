@@ -13,7 +13,7 @@ const germs = () => { const all_ = SPIRITS.map((_, i) => i); return [...all_.fil
 const total = () => S.need.reduce((a, b) => a + b, 0), best = () => { const k = MADDE.map((_, i) => i).filter(i => Prog.price(pick, i)); return k.find(i => Prog.s.madde[i] >= Prog.price(pick, i)) ?? k[0] ?? 0; };
 
 /* ---------- the page ---------- */
-const page = head => '<canvas id="boru" aria-hidden="true"></canvas>' + head('Atölye', true, `<div id="kavanozlar">${MADDE.map((m, i) => `<button data-m="${i}"><span class="cam"></span><span class="etiket"><b>${m.name}</b><em></em></span></button>`).join('')}</div>`) + `<div class="sahne sise"><button id="kazan"><img class="kar" width="512" height="512" alt="" draggable="false"></button></div><div class="raf" id="virusler" role="radiogroup" aria-label="Virüs"></div>
+const page = head => '<canvas id="boru" aria-hidden="true"></canvas>' + head('Atölye', `<div id="kavanozlar">${MADDE.map((m, i) => `<button data-m="${i}"><span class="cam"></span><span class="etiket"><b>${m.name}</b><em></em></span></button>`).join('')}</div>`) + `<div class="sahne sise"><button id="kazan"><img class="kar" width="512" height="512" alt="" draggable="false"></button></div><div class="raf" id="virusler" role="radiogroup" aria-label="Virüs"></div>
 <div class="etk"><h3 class="satilan"></h3><p class="yazi" aria-live="polite"></p><div class="adim"></div></div><div class="alt"><button class="go" data-yap><span></span></button></div>
 <div class="mujde" hidden><h3 class="tut" id="mujdeT">Kilidi açıldı!</h3><i></i><p class="satilan tut"></p><p class="guc tut"></p><button class="go" data-oyna>Bununla oyna</button><button class="duz" data-kal>Atölyede kal</button></div>`;
 const sign = k => `<svg viewBox="0 0 40 40" class="madde" aria-hidden="true">${MADDE[k].art.map(([d, f, l, w]) => { const c = MADDE[k].renk, tone = i => ['var(--d0)', c[1], c[2], c[0], '#fff'][i]; return `<path d="${d}" fill="${f === undefined || f === null ? 'none' : tone(f)}" stroke="${l === undefined || l === null ? 'none' : tone(l)}"${w ? ` stroke-width="${w}"` : ''}/>`; }).join('')}</svg>`;
@@ -35,7 +35,7 @@ const poke = () => { if (S){ S.tv += rand() < .5 ? -1.1 : 1.1; S.wave = 5; Sise.
 function enter(k){ const ripe = SPIRITS.findIndex((_, i) => Prog.ripe(i)); T = 3; choose(k ?? (ripe >= 0 ? ripe : Home.spirit), true); }
 // a tap. true: it was ours
 function press(b){ const d = b.dataset; if ('oyna' in d){ const k = pick; me.gone(); Home.choose(k); Home.go(null); return true; } if ('kal' in d){ curtain(false); S.act = ''; choose(pick, true); $('#virusler [aria-checked=true]').focus({ preventScroll:true }); return true; }
-  if (busy()) return b.id !== 'sayfaX'; if (b.id === 'kazan'){ if (S.act === 'ready') stir(); else poke(); return true; }
+  if (busy()) return true; if (b.id === 'kazan'){ if (S.act === 'ready') stir(); else poke(); return true; }
   if ('m' in d && !S.own){ const k = +d.m, n = S.need[k] - Prog.s.madde[k]; if (S.sent[k]) return true; if (n > 0){ S.hit[k] = 1; said = `<b>${MADDE[k].name}:</b> ${low(MADDE[k].what)}. ${n} tane daha gerek.`; fill(); Sise.wake(); if (!Sise.ok) still_(); } else pour([k]); return true; }
   if ('yap' in d){ if (d.yap === 'topla') Home.go('etkinlikler'); else if (d.yap === 'koy') pour(MADDE.map((_, k) => k).filter(k => !S.sent[k])); else if (d.yap === 'karistir') stir(); else if (d.yap === 'gelistir') improve(); return true; } return false; }
 

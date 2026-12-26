@@ -36,4 +36,6 @@ addEventListener('pointerdown', e => { const b = e.target.closest && e.target.cl
 for (const e of ['resize', 'keydown']) addEventListener(e, wake, true); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); calm.addEventListener('change', wake); if (document.fonts) document.fonts.ready.then(() => { key = ''; wake(); });
 new MutationObserver(wake).observe(document.getElementById('ana'), { subtree:true, attributes:true, attributeFilter:['hidden', 'data-sayfa', 'aria-expanded'] });
 root.classList.add('tabanli'); wake();
-return { wake, get awake(){ return going; }, get up(){ return tabs.map(p => p.up); } }; })();
+// something fell into the liquid of a tab: it swings and sprays a little
+const drop = name => { const p = tabs.find(p => p.b.dataset.s === name); if (!p || quiet() || !place()) return; p.v = Math.min(p.v + 60, 150); if (hits.length < 6) hits.push({ x:p.x, t:.05 }); for (let i = 0; i < 2; i++) drops.push({ x:p.x + (Math.random() - .5) * gap * .5, y:top(p.x, T) + 4, u:(Math.random() - .5) * 60, v:-80 - Math.random() * 50, r:1.6 + Math.random() * 2, c:p.c[i + 1] }); wake(); };
+return { wake, drop, get awake(){ return going; }, get up(){ return tabs.map(p => p.up); }, get splash(){ return drops.length; } }; })();

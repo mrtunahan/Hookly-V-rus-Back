@@ -49,7 +49,7 @@ function top(){ const n = me.name || 'Oyuncu', f = PICS[me.look] || PICS[0], w =
 function toWorld(i){ me.map = i; store.set('isik-harita', i); top(); }
 
 /* ---------- the page over the home screen: a tab, or the characters ---------- */
-function go(t, at_){ if (!t || tab === t) return shut(); const b = $(`[data-s=${t}]`), r = b && b.getBoundingClientRect(), at = r && r.width ? [r.left + r.width / 2, r.top + r.height * .4] : null; tab = t; $('#sayfa').hidden = false; Pages.show(t, at_); Tema.wear(Pages.wears(), at); lock(); $('#sayfaX').focus({ preventScroll:true }); }
+function go(t, at_){ if (!t || tab === t) return shut(); const b = $(`[data-s=${t}]`), r = b && b.getBoundingClientRect(), at = r && r.width ? [r.left + r.width / 2, r.top + r.height * .4] : null; tab = t; $('#sayfa').hidden = false; Pages.show(t, at_); Tema.wear(Pages.wears(), at); lock(); ($('#sayfaX') || b).focus({ preventScroll:true }); }
 function shut(){ const b = tab && ($(`[data-s=${tab}]`) || $('#guc')); tab = null; $('#sayfa').hidden = true; $('#sayfa').innerHTML = ''; delete $('#sayfa').dataset.sayfa; Tema.wear(null); germ(false); top(); lock(); if (b) b.focus({ preventScroll:true }); }
 function lock(){ const over = !$('#perde').hidden || !$('#kur').hidden, full = tab === 'karakterler'; $('#sayfa').classList.toggle('tam', full); $('#menu').inert = over || !!tab; $('#sekme').inert = over || full; $('#sayfa').inert = over; $('#kur').inert = !$('#perde').hidden; all('[data-s]').forEach(b => b.setAttribute('aria-expanded', b.dataset.s === tab)); Sivi.wake(); }
 
