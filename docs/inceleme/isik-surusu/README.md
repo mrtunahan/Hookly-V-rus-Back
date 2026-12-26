@@ -38,7 +38,7 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Hiçbir turda 
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile oyuncu, elmas ve ayarlar onun içinde durur, karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi kavanozunun sıvısıdır; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Oyuna götüren düğmeler altın, beş sekme turuncu, mavi, mor, yeşil ve pembe sıvıyla doludur; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile oyuncu, elmas ve ayarlar onun içinde durur, karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi sıvısının rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır; oyuna götüren düğme altın sıvılı bir tüptür, ana ekranda yarım, mod ve harita sayfasında tam doludur. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ![Tıpa fırlar, karakter şişeden çıkar, kolonisi sayfaya yayılır](arayuz/ana-ekran-sise.webp)
 
@@ -61,9 +61,10 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 | Ne | Dosya (`deneme/isik-surusu/`) |
 |---|---|
 | Sayfa renkleri | `ana.js` (`Tema`), tonlar `sanat.js` (`TONE`) |
-| Sıvı düğme, akan seçim | `jole.js`; malzemeler `stil.css` (`--jole`, `--inci`, `--sulu`, `--isik`) |
+| Sıvı düğme, dolan tüp, akan seçim | `jole.js`; malzemeler `stil.css` (`--jole`, `--inci`, `--sulu`, `--isik`) |
 | Sıvı zemin, topuzlar, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
 | Tepeden sarkan koyu sıvı, canlı logo | `logo.js`; üst simgelerin yeri ve rengi `lobi.css` (`.akintili`) |
+| Alttaki beş sıvı sekme | `taban.js` (`SEA`); yazı ve simgeleri `lobi.css` (`#sekme`) |
 | Şişe, tıpa, koloni, göz kırpma | `sise.js` (`NET`, `plan`, `blow`) |
 | Ana ekrandaki güç gösterileri | `guc.js` |
 | Ana ekran, mod ve harita, profil, ayarlar, sekmelerin renkleri | `index.html`, `ana.js`, `lobi.css` |

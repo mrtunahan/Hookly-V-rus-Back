@@ -57,7 +57,7 @@ function draw(){ page().innerHTML = DRAW[now](); page().dataset.sayfa = now; con
   if (c) Home.choices(c, 3, () => Prog.skin(Home.spirit), k => { if (!Prog.wear(Home.spirit, k)) return; Home.dress(); again(true, '.renkler [aria-checked=true]'); });
   if (f) f.onsubmit = e => { e.preventDefault(); const t = $('#kodu').value, a = Prog.accept(t); wrong = a.error || ''; duel = a.duel || null; again(!a.error); if (a.error){ $('#kodu').value = t; $('#kodu').focus(); } else $('#sayfa .go').focus({ preventScroll:true }); }; }
 function show(t){ now = t; wrong = ''; duel = null; Prog.roll(); if (!page().onclick) page().onclick = press; if (t === 'magaza') pick = GOODS.find(i => !Prog.mine(i)) || GOODS[0]; draw(); if (t === 'magaza') Sise.enter(pick, Prog.skin(pick), Prog.look(pick)); }
-const wears = () => now === 'magaza' ? Prog.look(pick) : now; // the liquid of the tab's jar, in the shop the colours of the germ in the flask
+const wears = () => now === 'magaza' ? Prog.look(pick) : now; // the liquid of the tab, in the shop the colours of the germ in the flask
 
 // a duel's code: the phone's own share window, or copied
 async function share(d, b){ const code = Prog.code(d), text = `Germ Gang düellosu: ${MAPS[d.map].name} haritasında ${pct(d.ben.share)} uyandırdım. Beni geçebilir misin? Çevrimiçi sekmesine bu kodu yaz: ${code}`, was = b.textContent, said = t => { b.textContent = t; setTimeout(() => { if (b.isConnected) b.textContent = was; }, 1800); };
