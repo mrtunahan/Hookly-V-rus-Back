@@ -123,7 +123,7 @@ const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kend
 const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem of a round, one at most: how often there is one, when it appears, how long it lies there, what it is worth
 
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
-const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // VirusGem at the very start, and for the place in a round
+const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // iksir (gem) at the very start, and for the place in a round
 const CUPS = [30, 20, 12, 6, 0, -4, -8, -12];              // cups for the place; nobody falls out of a rank once reached
 const SIDES = { gem:[30, 14], cup:[20, -8] };               // the same for the winning and the losing side of three against three
 // rank, cups it takes, gems for reaching it, how skilful the rivals are (0 to 1). Everyone still starts a round with the same strength

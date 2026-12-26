@@ -31,14 +31,14 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Hiçbir turda 
 | Lümen | `kaplumbaga` | Fener | Lamba ve ışınları | 2, 4, 2, 4 | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
 | Çekçek | `deniz` | Çekim | Mıknatıs | 2, 2, 5, 3 | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
 | Kıvıl | `ejder` | Çember | Halka | 3, 3, 3, 3 | `#430e50` | `#b01f78` | `#f552a4` | `#ffc8e2` | `#fff39a` |
-| Ayaz (500 elmas) | `ayaz` | Buz nefesi | Kar tanesi | 2, 3, 3, 4 | `#123a63` | `#4f94c9` | `#bdeaff` | `#f4fdff` | `#c9b8ff` |
-| Diken (800 elmas) | `diken` | Diken zırhı | Dikenli top | 2, 2, 3, 5 | `#3a1608` | `#74401c` | `#a2643a` | `#ffd9a8` | `#e879e0` |
-| Pıtır (1200 elmas) | `pitir` | Spor yağmuru | Mantar | 3, 4, 4, 1 | `#3a0420` | `#74123a` | `#a81f50` | `#ffd3cf` | `#ffe2a0` |
-| Volt (1800 elmas) | `volt` | Zincir şimşek | Şimşek | 5, 2, 3, 2 | `#2b1650` | `#7d9208` | `#e3f22a` | `#fbffc2` | `#59f0ff` |
+| Ayaz (500 iksir) | `ayaz` | Buz nefesi | Kar tanesi | 2, 3, 3, 4 | `#123a63` | `#4f94c9` | `#bdeaff` | `#f4fdff` | `#c9b8ff` |
+| Diken (800 iksir) | `diken` | Diken zırhı | Dikenli top | 2, 2, 3, 5 | `#3a1608` | `#74401c` | `#a2643a` | `#ffd9a8` | `#e879e0` |
+| Pıtır (1200 iksir) | `pitir` | Spor yağmuru | Mantar | 3, 4, 4, 1 | `#3a0420` | `#74123a` | `#a81f50` | `#ffd3cf` | `#ffe2a0` |
+| Volt (1800 iksir) | `volt` | Zincir şimşek | Şimşek | 5, 2, 3, 2 | `#2b1650` | `#7d9208` | `#e3f22a` | `#fbffc2` | `#59f0ff` |
 | Gece (ikiz) | | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile üç küçük cam kap onun içinde durur (oyuncu kapsülü, tıpalı şişeli elmas kapsülü, kendi kabında dişli), karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi sıvısının rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır. Ana ekrandaki düğme karakterin renginde bir boya rulosudur; basılınca rulo ekranı virüslü boyayla kaplar ve boya mikrop biçimli deliklerle mod ve haritaya açılır. Oradaki düğme altın sıvılı bir tüptür ve sayfa açılırken dolar. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile üç küçük cam kap onun içinde durur (oyuncu kapsülü, tıpalı şişeli iksir kapsülü, kendi kabında dişli), karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi sıvısının rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır. Ana ekrandaki düğme karakterin renginde bir boya rulosudur; basılınca rulo ekranı virüslü boyayla kaplar ve boya mikrop biçimli deliklerle mod ve haritaya açılır. Oradaki düğme altın sıvılı bir tüptür ve sayfa açılırken dolar. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ![Tıpa fırlar, karakter şişeden çıkar, kolonisi sayfaya yayılır](arayuz/ana-ekran-sise.webp)
 
@@ -48,7 +48,7 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 
 ![Mağaza: karakter şişeden çıkar, gücünü gösterir, sonra alınır](arayuz/sekme-4-magaza-adimlar.webp)
 
-![Işık Sarmalı: bağlar görevle renklenir, biten görev yeşile döner, elmaslar bakiyeye uçar](arayuz/sekme-5-etkinlikler-adimlar.webp)
+![Işık Sarmalı: bağlar görevle renklenir, biten görev yeşile döner, iksirler bakiyeye uçar](arayuz/sekme-5-etkinlikler-adimlar.webp)
 
 ![Güç düğmesi alttan sıvıyla doluyor](arayuz/sivi-guc.webp)
 
@@ -67,7 +67,7 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 | Sıvı zemin, topuzlar, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
 | Tepeden sarkan koyu sıvı, canlı logo | `logo.js`; üst simgelerin yeri ve rengi `lobi.css` (`.akintili`) |
 | Boya rulosu ve ekranı boyayan geçiş | `rulo.js`; yazısı ve yeri `lobi.css` (`#go`) |
-| Oyuncu ve elmas kapsülü, dişlinin kabı | `lobi.css` (`.hap`, `#prof`, `.elmas`, `#cark`); küçük şişe `index.html` (`y-iksir`) |
+| Oyuncu ve iksir kapsülü, dişlinin kabı | `lobi.css` (`.hap`, `#prof`, `.elmas`, `#cark`); küçük şişe `index.html` (`y-iksir`) |
 | Alttaki beş sıvı sekme | `taban.js` (`SEA`); yazı ve simgeleri `lobi.css` (`#sekme`) |
 | Şişe, tıpa, koloni, göz kırpma | `sise.js` (`NET`, `plan`, `blow`) |
 | Ana ekrandaki güç gösterileri | `guc.js` |
