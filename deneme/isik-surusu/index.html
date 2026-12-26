@@ -67,7 +67,7 @@
   <div id="alan">
     <div id="petri">
       <canvas id="tabak" aria-hidden="true"></canvas>
-      <div id="halka"><canvas id="mini" role="img" aria-label="Dünya haritası"></canvas><canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas></div>
+      <div id="halka"><canvas id="mini" role="img" aria-label="Dünya haritası"></canvas><canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas><button id="ac" aria-expanded="true" aria-label="Haritayı kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M9 4.500l7.500 7.500-7.500 7.500"/></svg></button></div>
       <div id="saat"><svg viewBox="0 0 88 88" aria-hidden="true"><clipPath id="kabi"><circle cx="44" cy="44" r="39"/></clipPath><circle class="govde" cx="44" cy="44" r="39"/><path id="seviye" clip-path="url(#kabi)"/></svg><b id="clock">3:00</b></div>
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
       <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><i></i><b id="kac">0</b></p>
@@ -130,15 +130,15 @@
 </nav>
 
 <section id="kur" class="sf" hidden role="dialog" aria-modal="true" aria-labelledby="kurT">
-  <div class="tepe"><h2 id="kurT"></h2><button class="yuv mantar" id="kurX" aria-label="Geri dön"><svg aria-hidden="true"><use href="#i-geri"/></svg></button></div>
+  <h2 class="sesli" id="kurT"></h2><button class="geri" id="kurX" aria-label="Geri dön"><i class="su"></i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-geri"/></svg></button>
   <div class="sahne"><div id="kurP" role="img"></div></div>
   <div class="kagit">
     <div class="ad" aria-live="polite"><h3 id="kurA"></h3><p id="kural"></p></div>
     <div class="haritalar" role="radiogroup" aria-label="Harita"></div>
-    <div class="iki" id="kipler" role="radiogroup" aria-label="Mod"><button role="radio" data-i="0"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#y-tek"/></svg>Uyanış Turu</button><button role="radio" data-i="1"><svg viewBox="0 0 62 40" aria-hidden="true"><use href="#y-uclu"/></svg>3v3</button></div>
-    <div class="sinir"><div class="iki" id="olcut" role="radiogroup" aria-label="Tur ne zaman biter"><button role="radio" data-i="0">Süre</button><button role="radio" data-i="1">Hedef</button></div><div id="tup" role="radiogroup"><button role="radio" data-i="0"></button><button role="radio" data-i="1"></button><button role="radio" data-i="2"></button></div></div>
+    <div id="kipler" role="radiogroup" aria-label="Mod"></div>
+    <div class="sinir"><div class="iki" id="olcut" role="radiogroup" aria-label="Tur ne zaman biter"><button role="radio" data-i="0">Süre</button><button role="radio" data-i="1">Hedef</button></div><div id="tup" role="radiogroup"><button role="radio" data-i="0"></button><button role="radio" data-i="1"></button><button role="radio" data-i="2"></button><button role="radio" data-i="3"></button></div></div>
     <p id="olcutS"></p>
-    <button class="go dolu" id="basla"><span class="sen"></span><i class="ornek"></i><span class="ne"></span></button>
+    <button class="go salgin" id="basla"><img class="sen" width="512" height="512" alt="" draggable="false"><span class="ne"></span></button>
   </div>
 </section>
 
@@ -184,6 +184,7 @@
 <script src="rulo.js"></script>
 <script src="sise.js"></script>
 <script src="guc.js"></script>
+<script src="damar.js"></script>
 <script src="ana.js"></script>
 <script src="ilerleme.js"></script>
 <script src="can.js"></script>

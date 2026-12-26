@@ -3,7 +3,7 @@
 const show = v => '%' + (v < 9.95 ? v.toFixed(1).replace('.', ',') : Math.round(v));
 const Hud = (() => {
 const $ = id => document.getElementById(id), bar = $('share'), bg = bar.getContext('2d'), dish = $('tabak'), mini = $('mini'), mg = mini.getContext('2d');
-let turn = 0, ground, own, W = null, M = null, S = 0, U = 1, F = 1, B = 1, soft = [], mineAt = null, beat = 0, picture = null, faces = [], small, pen, im, out, solid, mask, base, over, ink, shore = [], stale = true, second = -1, was = '';
+let turn = 0, ground, own, W = null, M = null, S = 0, U = 1, F = 1, B = 1, soft = [], mineAt = null, beat = 0, folded = false, picture = null, faces = [], small, pen, im, out, solid, mask, base, over, ink, shore = [], stale = true, second = -1, was = '';
 
 /* ---------- a round opens ---------- */
 function open(world){ W = world; M = W.map; const hex = (c, k) => [1, 3, 5].reduce((v, i, n) => v | Math.min(255, parseInt(c.slice(i, i + 2), 16) * k) << n * 8, 0); ink = Uint32Array.from([M.sleep[1], ...TEAMS.map(t => t[1])].flatMap(c => [hex(c, 1), hex(c, .72)])); own = new Int8Array(W.N * W.N); turn = 0;
@@ -74,6 +74,6 @@ function clock(){ const s = Math.max(0, Math.ceil(W.left)), aim = W.goal && s > 
   const me = W.teams[0], place = 1 + W.land.filter((v, i) => i && v > W.land[0]).length, a = STEPS[me.lvl - 1] || 0, b = STEPS[me.lvl], xp = b ? clamp((me.xp - a) / (b - a), 0, 1) : 1, now = [place, show(W.share(0)), me.lvl, xp.toFixed(2)].join(); if (now === was) return; was = now;
   $('yer').textContent = place + '.'; $('sira').classList.toggle('ilk', place === 1); $('mine').textContent = show(W.share(0)); $('kac').textContent = me.lvl; $('evrim').style.setProperty('--p', (.08 + xp * .84).toFixed(2)); }
 
-return { open, draw(view, steer, half = 0){ if (!W) return; if (stale){ fit(); turn = half = 0; } if (half !== 2){ const n = turn++ % 3, first = turn === 1; if (first || n === 0) colour(); if (first || n === 1) paint(); map(view, steer); } if (half !== 1){ race(); clock(); } }, refit(){ stale = true; }, pictures(img){ picture = img; heads(); } };
+return { open, draw(view, steer, half = 0){ if (!W) return; if (stale){ fit(); turn = half = 0; } if (folded){ if (half !== 1) clock(); return; } if (half !== 2){ const n = turn++ % 3, first = turn === 1; if (first || n === 0) colour(); if (first || n === 1) paint(); map(view, steer); } if (half !== 1){ race(); clock(); } }, refit(){ stale = true; }, /* the player closed the map: only the drops go on */ fold(v){ if (folded && !v) stale = true; folded = v; }, pictures(img){ picture = img; heads(); } };
 })();
 addEventListener('resize', () => Hud.refit());

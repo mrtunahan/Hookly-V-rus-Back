@@ -8,16 +8,17 @@ function stats(T){ const e = id => evoOf(T, id), s = SPIRITS[T.spirit].id, q = S
 
 // opt.duo: three against three. opt.time: length of the round. opt.goal: the round ends when a side owns this share of the world, in percent.
 // opt.seed: the same world every time. opt.skill: how clever the rivals are, 0 to 1. opt.cool: how long powers take to fill up, for everyone alike.
-// opt.madde: a substance for the laboratory lies in this round (its number in MADDE)
+// opt.madde: the substances for the laboratory that lie in this round (numbers in MADDE), one for every three minutes of it, -1 for none; a single number: only in the first three
 function makeWorld(map, opt){
   if (opt.seed !== undefined) dice = fixed(opt.seed); const FIRST = map.start || START_N, skill = opt.skill === undefined ? EVEN : opt.skill, cool = opt.cool || 1, duo = !!opt.duo, many = duo ? 6 : TEAMS.length;
   // a side: one swarm, or three of them. The land and the landmarks of a side belong to its first swarm
   const own = o => duo ? (o < 3 ? 0 : 3) : o, foe = (a, b) => own(a) !== own(b);
   const N = Math.ceil(R * 2 / CELL), walls = map.walls || [], W = { map, N, time:0, len:opt.goal ? LIMIT : opt.time || ROUND, left:opt.goal ? LIMIT : opt.time || ROUND, goal:opt.goal || 0, won:-1, ran:0, duo, own, foe, live:false, skin:opt.skin | 0, shown:opt.shown || 0, teams:[], clusters:[], decoys:[], strays:[], cells:[], open:[], land:TEAMS.map(() => 0),
-    marks:map.marks.map(m => ({ ...m, o:-1, by:-1, p:0, t:-9, next:0 })), beacons:[], waves:[], rain:null, rainAt:map.rain > 1 ? 9 : 16, spores:[], piles:(map.piles || []).map(p => ({ ...p, next:0 })), vents:(map.vents || []).map(p => ({ ...p, t:-9 })), gem:null, gemAt:1e9, madde:null, maddeAt:1e9, stamps:[], ev:[] };
+    marks:map.marks.map(m => ({ ...m, o:-1, by:-1, p:0, t:-9, next:0 })), beacons:[], waves:[], rain:null, rainAt:map.rain > 1 ? 9 : 16, spores:[], piles:(map.piles || []).map(p => ({ ...p, next:0 })), vents:(map.vents || []).map(p => ({ ...p, t:-9 })), gem:null, gemAt:1e9, madde:null, maddeAt:1e9, part:0, stamps:[], ev:[] };
   const tell = (k, o, x, y, more) => { if (W.shown && W.ev.length < 200) W.ev.push({ k, o, x, y, ...more }); };
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++){ const x = (i + .5) * CELL - R, y = (j + .5) * CELL - R, on = map.edge(x, y) > 8 && !(map.lava && map.zone(x, y) > 6) && !walls.some(w => Math.hypot(w.x - x, w.y - y) < w.r - 6); const c = { on, i, j, x, y, o:-1, t:-9 }; W.cells.push(c); if (on) W.open.push(c); }
   const cellAt = (x, y) => { const i = (x + R) / CELL | 0, j = (y + R) / CELL | 0; return i < 0 || j < 0 || i >= N || j >= N ? null : W.cells[j * N + i]; };
+  const rare = p => (Array.isArray(opt.madde) ? opt.madde[p] : p ? -1 : opt.madde) ?? -1, hide = p => { if (dice() < LOOT.chance) W.gemAt = p * ROUND + rnd(...LOOT.when); if (rare(p) >= 0) W.maddeAt = p * ROUND + rnd(...BULUNUR.when); };
   W.cellAt = cellAt; W.share = o => W.land[own(o)] / W.open.length * 100;
   const T = o => W.teams[o], strength = c => c.n * (1 + T(c.o).s.clump * c.c); W.strength = strength;
 
@@ -130,8 +131,9 @@ function makeWorld(map, opt){
     for (const b of W.beacons.slice()){ if (time > b.until){ W.beacons.splice(W.beacons.indexOf(b), 1); continue; } if (time > b.next){ b.next = time + .5; claimAt(b.o, b.x, b.y, Math.min(b.r, 70 + (time - b.t) * 90)); } const m = T(b.o).main; for (const e of cl.slice()) if (m && foe(e.o, b.o) && e.n > 6 && e.shield <= 0 && Math.hypot(e.x - b.x, e.y - b.y) < b.r) winOver(m, e, Math.min(e.n - 4, 2.4 * dt)); }
     for (const w of W.waves.slice()){ const age = (time - w.t) / .8, r = w.r * Math.min(1, age); if (w.ice) for (const e of cl) if (foe(e.o, w.o) && e.shield <= 0 && !(e.ghost > time) && !w.hit.has(e) && Math.hypot(e.x - w.x, e.y - w.y) < r + radiusOf(e.n) * .4){ w.hit.add(e); e.ice = time + 1.45; e.vx = e.vy = 0; e.c *= .4; tell('ice', e.o, e.x, e.y, { by:w.o }); } if (w.push) for (const e of cl.slice()) if (foe(e.o, w.o) && e.shield <= 0 && !w.hit.has(e)){ const x = e.x - w.x, y = e.y - w.y, d = Math.hypot(x, y) || 1; if (d < r + radiusOf(e.n) * .5){ w.hit.add(e); e.vx += x / d * 620; e.vy += y / d * 620; const lost = Math.floor(e.n * .14); if (e.n - lost > 6){ e.n -= lost; for (let i = 0; i < lost; i++){ const m = dropMote(e); W.strays.push(stray(m ? m.x : e.x + rnd(-40, 40), m ? m.y : e.y + rnd(-40, 40))); } } } } if (age >= 1) W.waves.splice(W.waves.indexOf(w), 1); }
     for (const s of W.spores.slice()) if (time - s.t > .62){ W.spores.splice(W.spores.indexOf(s), 1); bloom(s); }
+    if (!W.goal && time > (W.part + 1) * ROUND) hide(++W.part); // a long round hides something again every three minutes
     if (W.live && W.left > 8 && !W.gem && time > W.gemAt){ const [x, y] = spot(); W.gem = { x, y, t:time, until:time + LOOT.stay }; tell('gemin', -1, x, y); } if (W.gem && time > W.gem.until){ W.gem = null; W.gemAt = 1e9; }
-    if (W.live && W.left > 8 && time > W.maddeAt){ const [x, y] = spot(); W.maddeAt = 1e9; W.madde = { k:opt.madde, x, y, t:time, until:time + BULUNUR.stay }; tell('maddein', -1, x, y, { m:opt.madde }); } if (W.madde && time > W.madde.until) W.madde = null;
+    if (W.live && W.left > 8 && time > W.maddeAt){ const [x, y] = spot(), k = rare(W.part); W.maddeAt = 1e9; W.madde = { k, x, y, t:time, until:time + BULUNUR.stay }; tell('maddein', -1, x, y, { m:k }); } if (W.madde && time > W.madde.until) W.madde = null;
     if (map.rain){ if (!W.rain && time > W.rainAt){ const [x, y] = spot(); W.rain = { x, y, t:time, until:time + 9 }; W.rainAt = time + (map.rain > 1 ? map.rain : 34); tell('rain', -1, x, y); } if (W.rain){ if (dice() < dt * 5.5){ const a = rnd(0, TAU), d = Math.sqrt(dice()) * 150; W.strays.push(stray(W.rain.x + Math.cos(a) * d, W.rain.y + Math.sin(a) * d)); tell('drop', -1, W.strays[W.strays.length - 1].x, W.strays[W.strays.length - 1].y); } if (time > W.rain.until) W.rain = null; } }
     if ((paintT -= dt) <= 0){ paintT = .06; for (const c of cl) if (!(map.abyss && map.edge(c.x, c.y) < -30) && !(c.fly > time)) claimAt(c.o, c.x, c.y, (radiusOf(c.n) * 1.05 + 10) * T(c.o).s.paint * (c.ghost > time ? 1.5 : 1)); for (const w of W.waves) claimAt(w.o, w.x, w.y, w.r * Math.min(1, (time - w.t) / .8), true); } };
 
@@ -142,4 +144,4 @@ function makeWorld(map, opt){
   const far = NEAR[NEAR.length - 1] + 30, firm = (x, y) => map.edge(x, y) > 24 && dry(x, y) && !walls.some(w => Math.hypot(w.x - x, w.y - y) < w.r + 14);
   for (const [hx, hy] of home) for (const q of NEAR){ let x = hx, y = hy; for (let i = 0; i < 60; i++){ const a = rnd(0, TAU); x = hx + Math.cos(a) * q; y = hy + Math.sin(a) * q; if (firm(x, y)) break; } W.strays.push(stray(x, y)); }
   while (W.strays.length < STRAYS){ const s = stray(); if (!home.some(([x, y]) => Math.hypot(s.x - x, s.y - y) < far)) W.strays.push(s); } for (const s of W.strays) s.t = -9;
-  dice = Math.random; if (dice() < LOOT.chance) W.gemAt = rnd(...LOOT.when); if (opt.madde >= 0) W.maddeAt = rnd(...BULUNUR.when); return W; }
+  dice = Math.random; hide(0); return W; }

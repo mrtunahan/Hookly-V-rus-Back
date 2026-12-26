@@ -104,7 +104,7 @@ const SPIRITS = [
 ];
 
 /* ---------- evolutions: chosen during the round, one of three each time ---------- */
-const STEPS = [16, 44, 84, 136, 200, 280, 380]; // lights won in total before each choice
+const STEPS = [16, 44, 84, 136, 200, 280, 380, 520, 700, 920, 1180]; // lights won in total before each choice; the last four are only reached in rounds of ten and fifteen minutes
 const EVOS = [
   { id:'kanat', name:'Hafif kanat', text:'%10 daha hızlı uç', max:3 }, { id:'iz', name:'Geniş iz', text:'%15 daha geniş boya', max:3 },
   { id:'saf', name:'Sıkı saf', text:'Toplanınca daha da güçlen', max:3 }, { id:'cagri', name:'Çağrı', text:'Işıkları daha uzaktan çek', max:3 },
@@ -119,8 +119,8 @@ const EVOS = [
 const SPOTS = { cayir:'#4fb4cf', deniz:'#ecd9a4', magara:'#5fe0ff', bulut:'#ff9fc4', sehir:'#58d3a2', volkan:'#ff7a26', buz:'#d9f4ff', kuf:'#e3f0c8', seker:'#ffae3b', nabiz:'#ffb3c4' };
 
 /* ---------- modes: alone against seven, or three against three. A round runs for a time, or until somebody owns a share of the world ---------- */
-const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }], TIMES = [120, 180, 300];
-const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem of a round, one at most: how often there is one, when it appears, how long it lies there, what it is worth
+const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }], TIMES = [180, 300, 600, 900];
+const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem, one at most in every three minutes of a round: how often there is one, when it appears, how long it lies there, what it is worth
 
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
 const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // iksir (gem) at the very start, and for the place in a round

@@ -1,9 +1,9 @@
-// Germ Gang: the thumb stick, and the screen where the player puts every button where the thumb wants it.
+// Germ Gang: the thumb stick, the map that folds away to the edge, and the screen where the player puts every button where the thumb wants it.
 'use strict';
 const Keys = (() => {
 const $ = id => document.getElementById(id), area = $('alan'), pad = $('pad'), hud = $('hud'), bar = $('duzen');
-const ITEMS = { pad:['Yön kolu', .8], power:['Güç', .7], split:['Böl', .7], dur:['Duraklat', .9], petri:['Harita', .6] }, TOP = 1.5; // name and smallest size; nothing gets smaller than a thumb can hit
-const me = { edit, held:false, pull:1, steer(){}, release:() => { hold = null; me.held = false; me.pull = 1; me.steer(0, 0); }, place, spot };
+const ITEMS = { pad:['Yön kolu', .8], power:['Güç', .7], split:['Böl', .7], dur:['Duraklat', .9], petri:['Harita', .6] }, TOP = 1.5, dish = $('petri'), lid = $('ac'); // name and smallest size; nothing gets smaller than a thumb can hit
+const me = { edit, held:false, pull:1, steer(){}, release:() => { hold = null; me.held = false; me.pull = 1; me.steer(0, 0); }, place, spot, fold, hint(){}, get shut(){ return shut; }, get right(){ return dish.classList.contains('ters'); } };
 
 /* ---------- thumb stick: any direction. The page only knows where it is; cizim.js draws it into the game picture ---------- */
 let hold = null, where0 = null;
@@ -14,16 +14,29 @@ pad.addEventListener('pointermove', e => { if (e.pointerId === hold) feel(e); })
 for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) pad.addEventListener(k, e => { if (e.pointerId === hold) me.release(); });
 
 /* ---------- places: kept as a share of the free room, apart for an upright and a sideways phone. What was never moved stays where the style puts it ---------- */
+let shut = store.get('isik-harita-kapali') === '1', pull = null, run = null, editing = false; const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let all = {}, old = false; /* old: the map stood alone when it was moved, its drops may now lie on another button */ try { all = JSON.parse(store.get('isik-tus')) || {}; for (const s of Object.values(all)){ if (s.ses){ s.dur = s.ses; delete s.ses; } if (s.mini && !s.petri){ s.petri = s.mini; old = true; } delete s.mini; delete s.mid; } } catch (e) {} const side = () => innerWidth > innerHeight ? 'yan' : 'dik', fine = v => typeof v === 'number' && v >= 0 && v <= 2;
 const spots = () => { const s = side(); return all[s] && typeof all[s] === 'object' ? all[s] : all[s] = {}; };
-function place(){ const s = spots(); for (const id in ITEMS){ const p = s[id], ok = Array.isArray(p) && p.length === 3 && p.every(fine), e = $(id); e.classList.toggle('tasindi', ok); if (ok){ e.style.setProperty('--x', Math.min(1, p[0])); e.style.setProperty('--y', Math.min(1, p[1])); e.style.setProperty('--k', clamp(p[2], ITEMS[id][1], most(id))); } else for (const v of ['--x', '--y', '--k']) e.style.removeProperty(v); } shape(); if (old && !hud.hidden){ old = false; if (s.petri && meets('petri')){ delete s.petri; return place(); } } where0 = null; Hud.refit(); }
+function place(){ const s = spots(); for (const id in ITEMS){ const p = s[id], ok = Array.isArray(p) && p.length === 3 && p.every(fine), e = $(id); e.classList.toggle('tasindi', ok); if (ok){ e.style.setProperty('--x', Math.min(1, p[0])); e.style.setProperty('--y', Math.min(1, p[1])); e.style.setProperty('--k', clamp(p[2], ITEMS[id][1], most(id))); } else for (const v of ['--x', '--y', '--k']) e.style.removeProperty(v); } shape(); room(); if (old && !hud.hidden){ old = false; if (s.petri && meets('petri')){ delete s.petri; return place(); } } where0 = null; Hud.refit(); }
 // the dish turns its drops to the free side, and lets them hang below when it got too big for them
-function shape(){ const e = $('petri'), on = e.classList.contains('tasindi'), v = n => +e.style.getPropertyValue(n) || 0, alt = on && v('--k') > 1 && v('--k') * rem() * 21.4 > innerWidth - 16, ters = on && !alt && v('--x') > .5; if (e.classList.contains('alt') === alt && e.classList.contains('ters') === ters) return; e.classList.toggle('alt', alt); e.classList.toggle('ters', ters); Hud.refit(); }
+function shape(){ const on = dish.classList.contains('tasindi'), v = n => +dish.style.getPropertyValue(n) || 0, yumuk = shut && !editing, iri = on && v('--k') > 1 && v('--k') * rem() * 21.4 > innerWidth - 16, now = { iri, alt:iri && !yumuk, ters:on && !iri && v('--x') > .5, yumuk, sakin:still() }; let turned = false; for (const c in now) if (dish.classList.contains(c) !== now[c]){ dish.classList.toggle(c, now[c]); turned = turned || c === 'alt' || c === 'ters'; } if (turned) Hud.refit(); lid.setAttribute('aria-expanded', !yumuk); lid.setAttribute('aria-label', yumuk ? 'Haritayı aç' : 'Haritayı kapat'); if (!yumuk || !run) Hud.fold(yumuk); }
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, most = id => id === 'petri' ? Math.min(TOP, Math.max(1, Math.floor((innerWidth - 16) / 15.4 / rem() * 10) / 10)) : TOP;
 addEventListener('resize', () => { place(); if (editing) dodge(); }); place();
 
+/* ---------- the map folds away: a swipe towards its edge closes it, a tap (or a swipe back) opens it again. The clock, the place and the evolution go with it and stop at the edge of the screen ---------- */
+function fold(v = !shut){ if (v === shut || editing) return; const a = box('halka'); if (run) run.cancel(); shut = v; store.set('isik-harita-kapali', v ? '1' : '0'); run = still() ? null : {}; dish.style.translate = ''; shape(); room(); const b = box('halka'); slide(a.left - b.left, a.top - b.top); }
+function still(){ return Sivi.plain || Sivi.quiet || calm.matches; }
+// from where the finger left it to its place, a little too far and back like a drop
+function slide(x, y = 0){ dish.style.translate = ''; if (still() || !dish.animate){ run = null; return Hud.fold(shut); } const r = run = dish.animate([{ translate:`${x}px ${y}px`, scale:'1 1' }, { scale:'1.05 .95', offset:.3 }, { translate:'0 0', scale:'1 1' }], { duration:400, easing:'cubic-bezier(.3,1.3,.5,1)' }); r.onfinish = () => { if (run !== r) return; run = null; Hud.fold(shut && !editing); }; }
+// closed it hangs at the edge, where a button may already be: then it moves up or down until nothing touches, and where the screen is too low for that the evolution hangs beside the clock instead of below
+function room(){ dish.style.removeProperty('--kay'); if (dish.classList.contains('dizi')){ dish.classList.remove('dizi'); Hud.refit(); } if (!shut || editing || hud.hidden || !meets('petri')) return; const a = area.getBoundingClientRect(), r = box('halka'); for (let i = 1; i < 80; i++){ const d = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 10; if (r.top + d < a.top - 1 || r.bottom + d > a.bottom + 1) continue; dish.style.setProperty('--kay', d + 'px'); if (!meets('petri')) return; } dish.style.removeProperty('--kay'); dish.classList.add('dizi'); Hud.refit(); }
+dish.addEventListener('pointerdown', e => { if (editing || pull) return; e.preventDefault(); pull = { id:e.pointerId, x:e.clientX, t:e.timeStamp, d:0, far:false, way:me.right === shut ? -1 : 1, em:parseFloat(getComputedStyle(dish).fontSize) }; try { dish.setPointerCapture(e.pointerId); } catch (x) {} });
+dish.addEventListener('pointermove', e => { const p = pull; if (!p || e.pointerId !== p.id) return; const d = (e.clientX - p.x) * p.way; p.far = p.far || Math.abs(d) > 8; p.d = d; if (p.far && !still()){ if (run){ run.cancel(); run = null; } dish.style.translate = p.way * (d < 0 ? d * .12 : Math.min(d, 12 * p.em)) + 'px'; } });
+const lift = (e, off) => { const p = pull; if (!p || e.pointerId !== p.id) return; pull = null; if (editing || hud.hidden){ dish.style.translate = ''; return; } if (!off && p.far && (p.d > 44 || p.d > 16 && p.d / (e.timeStamp - p.t) > .35)) return fold(); if (!off && !p.far) return shut ? fold(false) : me.hint(); if (p.far){ const s = parseFloat(dish.style.translate) || 0; slide(s); } };
+dish.addEventListener('pointerup', e => lift(e, false)); for (const k of ['pointercancel', 'lostpointercapture']) dish.addEventListener(k, e => { if (k[0] === 'p' || e.target === dish) lift(e, true); }); lid.addEventListener('click', e => { if (!e.detail && !editing) fold(); });
+
 /* ---------- arranging ---------- */
-let editing = false, sel = null, drag = null, done = null, talk = 0;
+let sel = null, drag = null, done = null, talk = 0;
 const box = id => $(id).getBoundingClientRect(), shown = () => Object.keys(ITEMS).filter(id => !$(id).hidden), say = t => { $('duzenS').textContent = t; clearTimeout(talk); talk = setTimeout(tell, 2200); };
 function tell(){ $('duzenS').textContent = sel ? 'Sürükleyerek taşı.' : 'Bir tuşa dokun ve istediğin yere sürükle.'; }
 function where(id){ const a = area.getBoundingClientRect(), r = box(id), w = a.width - r.width, h = a.height - r.height; return [w > 0 ? clamp((r.left - a.left) / w, 0, 1) : 0, h > 0 ? clamp((r.top - a.top) / h, 0, 1) : 0, +($(id).style.getPropertyValue('--k') || 1)]; }
@@ -45,5 +58,5 @@ for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) area.addEv
 addEventListener('keydown', e => { if (!editing) return; if (e.code === 'Escape'){ e.stopImmediatePropagation(); return leave(); } const d = { ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1] }[e.code]; if (!d || !sel) return; e.preventDefault(); const p = where(sel), old = spots()[sel]; keep(sel, [clamp(p[0] + d[0] * .02, 0, 1), clamp(p[1] + d[1] * .02, 0, 1), p[2]]); if (meets(sel)){ if (old) keep(sel, old); else { delete spots()[sel]; place(); } } dodge(); });
 $('kucult').onclick = () => grow(-.1); $('buyut').onclick = () => grow(.1); $('sifirla').onclick = () => { delete all[side()]; store.set('isik-tus', JSON.stringify(all)); choose(null); place(); dodge(); }; $('tamam').onclick = leave;
 function edit(after){ done = after; editing = true; hud.classList.add('duzende'); bar.hidden = false; place(); choose(null); $('tamam').focus({ preventScroll:true }); }
-function leave(){ if (!editing) return; if (sel) $(sel).classList.remove('secili'); editing = false; sel = drag = null; clearTimeout(talk); hud.classList.remove('duzende'); bar.hidden = true; done(); }
+function leave(){ if (!editing) return; if (sel) $(sel).classList.remove('secili'); editing = false; sel = drag = null; clearTimeout(talk); hud.classList.remove('duzende'); bar.hidden = true; shape(); done(); }
 return me; })();

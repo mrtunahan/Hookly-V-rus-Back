@@ -72,8 +72,8 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #alan>.tasindi{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;transform:translate(calc(var(--x)*-100%),calc(var(--y)*-100% + var(--press,0px)))}
 #dur{right:0;top:0;width:3em;height:3em;display:grid;place-items:center;border-radius:50%;background:var(--inci);box-shadow:0 .2em 0 var(--dis);pointer-events:auto}#dur svg{width:1.6em;height:1.6em}
 
-/* the petri dish: 12em of map in a ring of 14em, three drops on its rim. The white body under them is drawn by gosterge.js after the places given here. .ters: the dish stands on the right, its drops look to the left. .alt: made so big that there is no room beside it, so the drops hang below. --en: how many em it is wide; it never gets wider than the screen */
-#petri{--en:21.4;left:0;top:0;width:calc(var(--en)*1em);height:14em;font-size:min(1rem*var(--k,1),(100vw - 16px - var(--l) - var(--r))/var(--en))}
+/* the petri dish: 12em of map in a ring of 14em, three drops on its rim. The white body under them is drawn by gosterge.js after the places given here. .ters: the dish stands on the right, its drops look to the left. .alt: made so big that there is no room beside it, so the drops hang below. --en: how many em it is wide; it never gets wider than the screen. .yumuk: the player folded it away, so it lies outside the screen up to a thin slice, and its drops hang at the edge (tuslar.js) */
+#petri{--en:21.4;left:0;top:0;width:calc(var(--en)*1em);height:14em;font-size:min(1rem*var(--k,1),(100vw - 16px - var(--l) - var(--r))/var(--boy,var(--en)))}
 #petri>*,#halka>*{position:absolute}#tabak{left:0;top:0;width:100%}
 #halka{left:0;top:0;width:14em;height:14em;border-radius:50%}#mini{left:1.28em;top:1.28em;width:11.44em;height:11.44em;border-radius:50%}#share{left:-1em;top:-1em;width:16em;height:16em}
 #saat{left:13.7em;top:.2em;width:4.4em;height:4.4em;border-radius:50%;display:grid;place-items:center;--c:#fff;--y:var(--d0)}#saat svg{position:absolute;inset:0;width:100%;height:100%}
@@ -86,7 +86,11 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #sira.ilk b{background:radial-gradient(75% 85% at 50% 118%,#ffa51f,#0000) #ffd23f;color:#3a1730}
 #evrim{left:14em;top:9.4em;width:3.4em;height:3.4em;display:grid;place-items:center;border-radius:50%;font-weight:700;line-height:1}#kac{position:relative;font-size:1.4em}
 #petri.ters #halka{left:7.4em}#petri.ters #saat{left:3.3em}#petri.ters #sira{left:0}#petri.ters #evrim{left:4em}
-#petri.alt{--en:15.4;height:17.1em}#petri.alt #halka{left:.7em}#petri.alt #saat{left:0;top:12.7em}#petri.alt #sira{left:4.75em;top:14.45em}#petri.alt #evrim{left:12em;top:12.2em}
+#petri.alt{--en:15.4;height:17.1em}#petri.alt #halka{left:.7em}#petri.alt #saat{left:0;top:12.7em}#petri.alt #sira{left:4.75em;top:14.45em}#petri.alt #evrim{left:12em;top:12.2em}#petri.iri{--boy:15.4}#petri.dizi #evrim{left:17.9em;top:.7em}#petri.dizi.ters #evrim{left:.1em}
+#petri.yumuk{--git:calc(-12.1em - 8px);left:0;top:calc(var(--y,0)*100% + var(--kay,0px));transform:translate(var(--git),calc(var(--y,0)*-100%))}#petri.yumuk.ters{--git:calc(-100% + 12.1em + 8px);left:100%}
+#halka,#petri.yumuk>:not(#tabak){pointer-events:auto;touch-action:none;cursor:pointer}#mini,#share{transition:opacity .22s,visibility 0s}.yumuk #mini,.yumuk #share{opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+/* the lid: the dish without its map, in the colour of the player, with an arrow on the slice that can be seen */
+#ac{left:.55em;top:.55em;width:12.9em;height:12.9em;border-radius:50%;display:flex;align-items:center;justify-content:flex-end;padding:0 .18em;background:var(--jole);color:#fff;opacity:0;transition:opacity .22s}.yumuk #ac{opacity:1}#ac svg{width:1.25em;height:1.25em;transform:scaleX(1)}.ters #ac{justify-content:flex-start}.ters #ac svg{transform:scaleX(-1)}#ac:focus-visible{opacity:1;background:none;outline:4px solid #fff;outline-offset:-2px}#ac:focus-visible svg{opacity:0}.yumuk #ac:focus-visible{background:var(--jole)}.yumuk #ac:focus-visible svg{opacity:1}.sakin :is(#mini,#share,#ac){transition:none}
 
 #msg{text-wrap:balance;position:absolute;left:50%;top:calc(var(--t) + 16rem);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:.5rem 1.15rem;border-radius:1.6rem 1.35rem 1.55rem 1.3rem/1.4rem 1.6rem 1.35rem 1.5rem;background:var(--inci);font-size:1.1rem;font-weight:600;text-align:center;opacity:0;transition:opacity .25s}
 #msg.on{opacity:1}
