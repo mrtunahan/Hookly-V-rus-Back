@@ -159,14 +159,14 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
 #endS{margin-top:.2rem;color:var(--soluk);text-wrap:balance}
 #endO{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:.55rem 0 .2rem}#endO li{display:flex;align-items:center;gap:.35rem;min-height:2.1rem;padding:0 .85rem;border-radius:1.25rem 1.05rem 1.2rem 1rem/1.05rem 1.25rem 1rem 1.2rem;background:var(--sulu);box-shadow:inset 0 -.14rem 0 var(--yol);font-weight:700;font-size:1.08rem}#endO svg{width:1.25rem;height:1.25rem}#endO .yeni{background:var(--jole);box-shadow:none;color:#fff}
 #endK{display:flex;align-items:center;gap:.8rem;margin:.5rem auto .2rem;text-align:start}#endK b{display:block;font-size:1.35rem;letter-spacing:.06em;user-select:text;-webkit-user-select:text}
-#rank{width:100%;margin:.45rem auto .9rem}
+#rank{position:relative;flex:0 1 auto;width:100%;min-height:4.6rem;margin:.45rem auto .7rem;padding-bottom:.2rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}#rank::-webkit-scrollbar{display:none}#rank.kayan{-webkit-mask:linear-gradient(#0000,#000 1.1rem);mask:linear-gradient(#0000,#000 1.1rem)}
 #rank li{display:grid;grid-template-columns:1.6rem 2.1rem minmax(0,6rem) minmax(2rem,1fr) 3.1rem;gap:.55rem;align-items:center;height:var(--h,2.2rem);padding:0 .7rem 0 .4rem;font-size:1.05rem;font-weight:600;line-height:1.1;text-align:start}
 #rank em{text-align:center;color:var(--soluk);font-weight:700}#rank .face{width:100%;max-width:calc(var(--h,2.2rem) - .1rem)}#rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank strong{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
 #rank .cizgi i{animation:dol .7s .15s ease-out backwards}@keyframes dol{from{width:.6rem}}
 #rank .me{height:calc(var(--h,2.2rem) + .35rem);border-radius:1.4rem 1.2rem 1.35rem 1.15rem/1.2rem 1.4rem 1.15rem 1.35rem;background:linear-gradient(#ffffff80,#ffffff80) 50% .2rem/calc(100% - 2.4rem) .13rem no-repeat,linear-gradient(var(--zemin) 60%,var(--bos));box-shadow:0 .2rem 0 var(--yol);--soluk:var(--d0)}#rank .me *{font-weight:700}#rank .me .cizgi{background:#fff}#rank .me .cizgi i{background:var(--d0)}
 /* three against three: a row for each side, under it its three swarms */
 #rank .takim{grid-template-columns:1.6rem auto minmax(2rem,1fr) 3.1rem}#rank .uye{grid-template-columns:calc(var(--h,2.2rem)*.82) minmax(0,1fr) auto;height:calc(var(--h,2.2rem)*.86);padding-left:2.5rem;padding-right:.8rem;font-size:1rem}#rank .uye strong{font-weight:600;color:var(--soluk)}#rank .uye+.takim{margin-top:.35rem}
-#endO .bulunan{background:linear-gradient(#ffffffb3,#fff0 45%) #b9f4e0;box-shadow:inset 0 -.14rem 0 #80e8c8}
+#endO .bulunan{background:linear-gradient(#ffffffb3,#fff0 45%) var(--m,#b9f4e0);box-shadow:inset 0 -.14rem 0 var(--n,#80e8c8)}#endO .madde{width:1.5rem!important;height:1.5rem!important}
 #end .duz{margin:.45rem auto 0}
 
 @media(min-height:900px) and (max-width:699px){#rank li{--h:2.5rem}}
@@ -174,10 +174,11 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
 /* room beside the map: the clock goes to the middle */
 @media(min-width:560px){#mid{left:50%}#msg{top:calc(var(--t) + 13.4rem)}}
 /* the narrowest phones */
-@media(max-width:350px){#endO{gap:.3rem}#endO li{gap:.25rem;padding:0 .6rem;font-size:1rem}#mini{font-size:calc(.85rem*var(--k,1))}#mid{left:calc(50% + 3.6rem)}#split{right:.9rem;bottom:7.9rem}#evo{bottom:calc(var(--b) + 12.9rem)}#rank li{grid-template-columns:1.4rem 2rem minmax(0,5rem) minmax(1.5rem,1fr) 3rem;gap:.4rem}}
+@media(max-width:350px){#endO{gap:.3rem}#endO .kisa{display:none}#endO li{gap:.25rem;padding:0 .6rem;font-size:1rem}#mini{font-size:calc(.85rem*var(--k,1))}#mid{left:calc(50% + 3.6rem)}#split{right:.9rem;bottom:7.9rem}#evo{bottom:calc(var(--b) + 12.9rem)}#rank li{grid-template-columns:1.4rem 2rem minmax(0,5rem) minmax(1.5rem,1fr) 3rem;gap:.4rem}}
 /* tablets and computers: everything a step bigger */
 @media(min-width:700px) and (min-height:760px){html{font-size:21px}#rank li{--h:2rem}}
 /* small phones */
+@media(max-height:660px) and (max-aspect-ratio:1/1){#end .sf{grid-template-rows:0 auto minmax(6.6rem,1fr) auto}}
 @media(max-height:700px){html{font-size:15px}#rank li{--h:1.75rem}#endT{font-size:1.9rem}#end .go{min-height:3.4rem}#rank{margin:.3rem auto .6rem}#end .duz{margin-top:.25rem;min-height:2.7rem}#endO{margin-top:.35rem}}
 /* wide: the dish on the left, the sheet with a wave down its side on the right */
 @media(min-aspect-ratio:1/1){
@@ -185,6 +186,7 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
   .sf>.kagit{justify-content:center;padding:calc(var(--t) + 1rem) calc(var(--r) + 1.5rem) calc(var(--b) + 1rem) 1.2rem}.sf>.kagit>*{width:100%;max-width:28rem;margin-inline:auto}
   .sf>.kagit::before{content:none}
 }
+@media(orientation:landscape) and (max-height:350px){#endO{gap:.25rem}#endO .kisa{display:none}#endO li{padding:0 .55rem}#end .go{padding-inline:.6rem}}
 @media(min-width:900px) and (max-width:1250px) and (min-height:760px){html{font-size:18px}}
 /* a phone held sideways */
 @media(orientation:landscape) and (max-height:559px){

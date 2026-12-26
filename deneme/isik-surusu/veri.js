@@ -18,7 +18,7 @@ const lookOf = (spirit, skin = 0) => skin ? 5 + skin : spirit < 6 ? spirit : spi
 const apart = (() => { const lab = h => { const [r, g, b] = [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), l = Math.cbrt(.412 * r + .536 * g + .051 * b), m = Math.cbrt(.212 * r + .681 * g + .107 * b), s = Math.cbrt(.088 * r + .282 * g + .63 * b); return [.21 * l + .794 * m - .004 * s, 1.978 * l - 2.429 * m + .451 * s, .026 * l + .783 * m - .809 * s]; }; return (a, b) => { const p = lab(LOOKS[a][1]), q = lab(LOOKS[b][1]); return Math.hypot(...p.map((v, i) => v - q[i])); }; })();
 // name, colour, light of the swarms of this round. Index 0 is the player. LOOK says which row of LOOKS a leader wears, HUE in which one its swarm and its land are painted; dress() fills all three when a round opens.
 const TEAMS = LOOKS.slice(0, 8).map(l => [...l]), LOOK = TEAMS.map((_, i) => i), HUE = TEAMS.map((_, i) => i);
-// skin: what the player wears, 0 the character's own colour, 1 Gece, 2 Çimen (won in the workshop). Then a rival with the same character gets the free colour.
+// skin: what the player wears, 0 the character's own colour, 1 Gece, 2 Çimen (won in the laboratory). Then a rival with the same character gets the free colour.
 // duo: three against three. Each side is painted in one colour: yours in your own, the others in whichever of theirs is easiest to tell from it
 function dress(spirits, skin, duo){ const used = new Set(), twin = [6, 7]; spirits.forEach((s, o) => { LOOK[o] = !o && skin ? twin.splice(skin - 1, 1)[0] : used.has(s) ? twin.shift() : lookOf(s); if (o || !skin) used.add(s); }); LOOK.forEach((l, o) => HUE[o] = l); if (duo){ const best = [3, 4, 5].map(o => LOOK[o]).sort((a, b) => apart(LOOK[0], b) - apart(LOOK[0], a))[0]; for (let o = 0; o < 6; o++) HUE[o] = o < 3 ? LOOK[0] : best; }
   LOOK.forEach((l, o) => { TEAMS[o][0] = o ? LOOKS[l][0] : 'Sen'; TEAMS[o][1] = LOOKS[HUE[o]][1]; TEAMS[o][2] = LOOKS[HUE[o]][2]; }); }
@@ -78,14 +78,15 @@ const MAPS = [
     sleep:['#3d2539', '#6b4a62', '#b898a8'], stone:['#331523', '#ffdcd2'], sky:['#250614', '#8a213b'], rock:['#350d1d', '#913548'] }
 ];
 
-/* ---------- characters: the babies follow in a shape that tells the power, and each has one power. `pic` is the picture in resim/, ids are the ones the rules use ---------- */
+/* ---------- characters: the babies follow in a shape that tells the power, and each has one power. `pic` is the picture in resim/, ids are the ones the rules use.
+   tarif: how many of each of the five substances (MADDE) it takes to make one in the laboratory; gem: the four that are only sold in the shop ---------- */
 const SPIRITS = [
-  { id:'kirlangic', pic:'fisek', name:'Fişek', power:'Kuyruklu yıldız', cd:9, text:'İleri atılırken rakip sürülerden ışık kapar.', trait:'Hızlandıkça daha geniş bir iz bırakır.', bend:.12 },
-  { id:'balina', pic:'sipir', name:'Şıpır', power:'Işık dalgası', cd:12, text:'Işık dalgasıyla rakipleri geriye savurur.', trait:'Geçtiği yeri daha geniş bir alanda boyar.', bend:.1 },
-  { id:'baykus', pic:'puf', name:'Puf', power:'Görünmezlik', cd:14, text:'Görünmez olur ve geride sahte bir sürü bırakır.', trait:'Işıkları daha hızlı toplar.', bend:.1 },
-  { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:10, text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06 },
-  { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:11, text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16 },
-  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:10, text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3 },
+  { id:'kirlangic', pic:'fisek', name:'Fişek', power:'Kuyruklu yıldız', cd:9, text:'İleri atılırken rakip sürülerden ışık kapar.', trait:'Hızlandıkça daha geniş bir iz bırakır.', bend:.12, tarif:[2, 1, 2, 3, 1] },
+  { id:'balina', pic:'sipir', name:'Şıpır', power:'Işık dalgası', cd:12, text:'Işık dalgasıyla rakipleri geriye savurur.', trait:'Geçtiği yeri daha geniş bir alanda boyar.', bend:.1, tarif:[1, 2, 1, 2, 3] },
+  { id:'baykus', pic:'puf', name:'Puf', power:'Görünmezlik', cd:14, text:'Görünmez olur ve geride sahte bir sürü bırakır.', trait:'Işıkları daha hızlı toplar.', bend:.1, tarif:[3, 1, 1, 2, 1] },
+  { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:10, text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06, tarif:[1, 3, 1, 1, 3] },
+  { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:11, text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16, tarif:[2, 2, 4, 1, 2] },
+  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:10, text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3, tarif:[2, 2, 2, 3, 4] },
   // the four of the shop, for gems only. They are as strong as the others, not stronger
   { id:'ayaz', pic:'ayaz', name:'Ayaz', power:'Buz nefesi', cd:12, text:'Çevresindeki rakipleri kısa süre dondurur.', trait:'Boyadığı yer rakipleri biraz yavaşlatır.', bend:.1, gem:500 },
   { id:'diken', pic:'diken', name:'Diken', power:'Diken zırhı', cd:11, text:'Üç saniye boyunca ona dokunan ışık kaybeder.', trait:'Rakipler ondan daha zor ışık alır.', bend:.08, gem:800 },
@@ -119,20 +120,34 @@ const SIDES = { gem:[30, 14], cup:[20, -8] };               // the same for the 
 // rank, cups it takes, gems for reaching it, how skilful the rivals are (0 to 1). Everyone still starts a round with the same strength
 const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 100, .4], ['Koloni', 300, 200, .6], ['Salgın', 700, 400, .8], ['Efsane', 1400, 800, 1]], EVEN = .6; // EVEN: rivals in duels and events
 const WEEKLY = [300, 200, 120, 60, 60, 30, 30, 30, 30];    // gems for the place in the weekly table
-// the workshop, for each character apart. cool: the power fills up this much sooner, for the rivals of the round too. The rest is for the eye
-const LEVELS = [null, { gem:60, cool:.05 }, { gem:90, id:'iz', text:'Peşinde yıldız izi' }, { gem:120, cool:.05 }, { gem:160, id:'gece', text:'Gece rengi' }, { gem:200, cool:.05 }, { gem:240, id:'halka', text:'Işık halkası' }, { gem:300, cool:.05 }, { gem:360, id:'cimen', text:'Çimen rengi' }, { gem:450, id:'tac', text:'Altın taç' }], SKINS = ['Kendi rengi', 'Gece', 'Çimen'];
+// the laboratory. Five substances: the short name of the game, what it is in a real virus, and what it changes on a germ of yours in two steps (UPS: how many that costs). Colour, ring, crown and trail are for the eye;
+// `cool` makes the power fill up sooner, for the rivals of the round too, so that everyone still starts alike. renk: deep, main, light. art: the picture in a box of 40 (path, fill, line, width; 0 the dark line, 1 main, 2 light, 3 deep, 4 white)
+const MADDE = [
+  { id:'sarmal', name:'Sarmal', what:'Genetik çekirdek', does:'Virüsünün rengini değiştirir.', steps:['Gece rengi', 'Çimen rengi'], renk:['#c22a72', '#ff6aa8', '#ffc4dc'],
+    art:[['M14.500 7.400h11M14.500 32.600h11M14.500 17.700h11M14.500 22.300h11', , 0, 2.6], ['M28 5C28 12 12 12 12 20', , 0, 8.4], ['M28 5C28 12 12 12 12 20', , 3, 4], ['M28 20C28 28 12 28 12 35', , 0, 8.4], ['M28 20C28 28 12 28 12 35', , 3, 4], ['M12 5C12 12 28 12 28 20', , 0, 8.4], ['M12 5C12 12 28 12 28 20', , 1, 4], ['M12 20C12 28 28 28 28 35', , 0, 8.4], ['M12 20C12 28 28 28 28 35', , 1, 4], ['M28 20v.01M12 20v.01', , 1, 4], ['M12.300 6.500c.3 1.500 1.200 3 2.500 4.200M12.300 22c.4 1.700 1.300 2.900 2.600 4', , 4, 1.5]] },
+  { id:'kabuk', name:'Kabuk', what:'Protein kılıfı', does:'Çevresinde ışıktan bir halka döner.', steps:['Işık halkası', 'Çift halka'], renk:['#1277b4', '#44bdf6', '#c3ecff'],
+    art:[['M20 3.500l14.400 8.300v16.400L20 36.500 5.600 28.200V11.800z', 1], ['M20 11.500l8.600 14.700H11.400z', 2], ['M34.400 11.800L28.600 26.200 34.400 28.200zM20 36.500l8.600-10.300 5.800 2zM20 36.500l-8.600-10.300-5.800 2z', 3], ['M20 3.500v8M34.400 11.800L20 11.500 5.600 11.800M34.400 11.800l-5.800 14.400 5.800 2M5.600 11.800l5.800 14.400-5.800 2M20 36.500l8.600-10.300H11.400z M28.600 26.200L20 11.500l-8.600 14.700', , 0, 1.7], ['M20 3.500l14.400 8.300v16.400L20 36.500 5.600 28.200V11.800z', , 0, 2.8], ['M9 13.600l3.300-1.900', , 4, 1.8]] },
+  { id:'kanca', name:'Kanca', what:'Yüzey dikenleri', does:'Başında bir taca dönüşür.', steps:['Altın taç', 'Elmas taç'], renk:['#c7560b', '#ff9a33', '#ffe0b3'],
+    art:[['M17 13.700v13.500a7.700 7.700 0 0 0 15.400 0V23.700', , 0, 8.8], ['M27.200 25.300l5.300-8 5.200 8z', 1, 0, 2.6], ['M17 13.700v13.500a7.700 7.700 0 0 0 15.400 0V22.700', , 1, 4], ['M11 14.200a4.700 4.700 0 1 1 1.500-9.200 4.700 4.700 0 0 1 9 0 4.700 4.700 0 1 1 1.500 9.200z', 1, 0, 2.6], ['M9.800 7.900c.4-.5.9-.8 1.500-.9M16 5.700c.5-.5 1.100-.7 1.800-.7M15.900 16.700v8', , 4, 1.6]] },
+  { id:'hapsu', name:'Hapşu', what:'Bulaşma vektörü', does:'Arkasında yıldızlı bir iz bırakır.', steps:['Yıldız izi', 'Uzun yıldız izi'], renk:['#0f8a5c', '#3ad695', '#c5f8e0'],
+    art:[['M10.500 25.500a6.800 6.800 0 0 1-1.300-13.400A9 9 0 0 1 26 9.500a7.300 7.300 0 0 1 2.700 13.600c-1 1.600-2.700 2.400-4.700 2.400z', 1, 0, 2.7], ['M10 23.600c3.600.7 12.600.7 15 0 1.300-.4 2.300-1.300 2.700-2.300 3-1 4.300-4 3.600-6.600-1.600 3.700-4.700 5.500-9.300 5.900-4.300.4-9.300.6-12 3z', 3], ['M12 16.300l3 1.200-3 1.200M22 16.300l-3 1.200 3 1.200', , 0, 1.9], ['M9.800 14.800c.4-.9 1-1.500 1.900-1.800M15 9c.9-1 2-1.500 3.300-1.500', , 4, 1.6], ['M13 29.500c1.700 2.300 2.400 3.500 2.400 4.600a2.500 2.500 0 0 1-5 0c0-1.100.8-2.300 2.600-4.600zM21.500 28.300c1.500 2 2.100 3 2.100 4a2.200 2.200 0 0 1-4.400 0c0-1 .7-2 2.300-4zM30 28.500c2 2.700 2.800 4.100 2.800 5.400a2.900 2.900 0 0 1-5.800 0c0-1.300 1-2.700 3-5.400z', 2, 0, 2]] },
+  { id:'fokur', name:'Fokur', what:'Enzim', does:'Gücünü daha çabuk doldurur, rakiplerininkini de.', steps:['%10 çabuk güç', '%20 çabuk güç'], cool:.1, renk:['#c08a00', '#ffd23a', '#fff1b8'],
+    art:[['M4.500 24c0 7 6.300 12 15.500 12s15.500-5 15.500-12c0-3.600-2.700-6-5.400-5.300-2.700.7-2.900 3.700-5 5.100-2.900 1.900-7.300 1.900-10.200 0-2.100-1.400-2.300-4.400-5-5.100C7.200 18 4.500 20.400 4.500 24z', 1, 0, 2.8], ['M7.300 28.500c5 4.300 20.400 4.300 25.400 0-2 3.900-6.700 6.100-12.700 6.100s-10.700-2.200-12.700-6.100z', 3], ['M14.500 28v.01M25.500 28v.01', , 0, 3], ['M18.200 29.300c.9 1.100 2.700 1.100 3.600 0', , 0, 1.7], ['M7.600 23c.1-1 .5-1.700 1.300-2.100', , 4, 1.8], ['M25 15.300a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM32.800 9.800a3.300 3.300 0 1 1-6.600 0 3.300 3.300 0 0 1 6.600 0zM16.600 5.600a2.600 2.600 0 1 1-5.200 0 2.600 2.600 0 0 1 5.200 0z', 2, 0, 2.2], ['M17.800 14.500c.2-.6.6-1 1.100-1.200', , 4, 1.6]] }
+], UPS = [2, 4], ILK = [0, 1], HEDIYE = [2, 2, 2, 2, 2]; // ILK: the two germs a new player chooses from; HEDIYE: the substances everyone finds in the laboratory on the first visit
+const BULUNUR = { chance:.4, when:[35, 100], stay:30, olay:[3, 2, 2, 1, 1, 1, 1, 1] }; // how often a substance lies in a round, when and for how long; olay: how many an event brings for the place
+const SKINS = ['Kendi rengi', 'Gece', 'Çimen'];
 // one task of each row every day. best: counts the best single round instead of the sum; kinds: counts different ones
 const TASKS = [
   [{ k:'tur', text:'3 tur bitir', n:3, gem:40 }, { k:'karakter', text:'2 farklı karakterle oyna', n:2, gem:40, kinds:true }, { k:'harita', text:'2 farklı haritada oyna', n:2, gem:40, kinds:true }],
   [{ k:'anit', text:'8 anıt uyandır', n:8, gem:50 }, { k:'evrim', text:'15 evrim seç', n:15, gem:50 }, { k:'isik', text:'800 ışık topla', n:800, gem:50 }],
   [{ k:'ilk3', text:'2 turda ilk üçe gir', n:2, gem:70 }, { k:'yut', text:'3 rakip sürüyü yut', n:3, gem:70 }, { k:'alan', text:'Bir turda dünyanın %15’ini uyandır', n:15, gem:70, best:true }]
 ];
-// events: a world with one rule changed, for twice the gems. A new one every Monday, and one with fixed days. The rules read rain, wake and start from the map
+// events: a world with one rule changed, for twice the gems and for substances (madde: the one it is known for). A new one every Monday, and one with fixed days. The rules read rain, wake and start from the map
 const EVENTS = [
-  { id:'yagmur', name:'Sağanak', map:{ ...MAPS[0], rain:11, rule:'Işık yağmuru üç kat sık yağar.' } },
-  { id:'akinti', name:'Deli Akıntı', map:{ ...MAPS[1], flow(x, y, t){ const f = MAPS[1].flow(x, y, t); return f && [f[0] * 1.8, f[1] * 1.8]; }, rule:'Akıntılar neredeyse iki kat hızlı.' } },
-  { id:'kalp', name:'Kristal Avı', map:{ ...MAPS[2], wake:2.5, rule:'Kristal kalpler çok daha çabuk uyanır.' } },
-  { id:'dev', name:'Dev Sürüler', map:{ ...MAPS[3], start:40, rule:'Herkes tura 40 ışıkla başlar.' } },
-  { id:'seker', name:'Şeker Yağması', map:{ ...MAPS[8], refill:9, rule:'Kırılan küp şekerler hemen yerine gelir.' } },
-  { id:'carpinti', name:'Çarpıntı', map:{ ...MAPS[9], flow(x, y, t){ const f = MAPS[9].flow(x, y, t); return f && [f[0] * 1.7, f[1] * 1.7]; }, rule:'Damarlar neredeyse iki kat hızlı akar.' } }
-], NEWYEAR = { id:'yilbasi', name:'Yılbaşı Işıkları', map:{ ...MAPS[4], rain:13, rule:'Mikropolis’e gökten ışık yağar.' }, from:[12, 24], to:[1, 3] };
+  { id:'yagmur', madde:3, name:'Sağanak', map:{ ...MAPS[0], rain:11, rule:'Işık yağmuru üç kat sık yağar.' } },
+  { id:'akinti', madde:2, name:'Deli Akıntı', map:{ ...MAPS[1], flow(x, y, t){ const f = MAPS[1].flow(x, y, t); return f && [f[0] * 1.8, f[1] * 1.8]; }, rule:'Akıntılar neredeyse iki kat hızlı.' } },
+  { id:'kalp', madde:1, name:'Kristal Avı', map:{ ...MAPS[2], wake:2.5, rule:'Kristal kalpler çok daha çabuk uyanır.' } },
+  { id:'dev', madde:0, name:'Dev Sürüler', map:{ ...MAPS[3], start:40, rule:'Herkes tura 40 ışıkla başlar.' } },
+  { id:'seker', madde:4, name:'Şeker Yağması', map:{ ...MAPS[8], refill:9, rule:'Kırılan küp şekerler hemen yerine gelir.' } },
+  { id:'carpinti', madde:2, name:'Çarpıntı', map:{ ...MAPS[9], flow(x, y, t){ const f = MAPS[9].flow(x, y, t); return f && [f[0] * 1.7, f[1] * 1.7]; }, rule:'Damarlar neredeyse iki kat hızlı akar.' } }
+], NEWYEAR = { id:'yilbasi', madde:0, name:'Yılbaşı Işıkları', map:{ ...MAPS[4], rain:13, rule:'Mikropolis’e gökten ışık yağar.' }, from:[12, 24], to:[1, 3] };

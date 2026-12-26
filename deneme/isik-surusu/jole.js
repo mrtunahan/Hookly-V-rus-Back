@@ -51,7 +51,7 @@ function tick(t){ const dt = Math.min(.04, Math.max(0, t - last) / 1000), hush =
   for (const k of skins.values()){ if (!measure(k)) continue; if (hush){ const s = k.w + '|' + k.h + '|' + k.b.disabled; if (k.still !== s){ k.still = s; draw(k, true); } continue; } const wild = ripple(k, dt); move = move || wild; if (wild || rest || !k.svg.children[0].hasAttribute('d')) draw(k, false); }
   if (rest) drawn = t; root.classList.toggle('canli', awake); if (busy || move || awake) requestAnimationFrame(tick); else going = false; }
 let asked = false; const ask = () => { if (asked) return; asked = true; queueMicrotask(() => { asked = false; look(); }); };
-const eye = new MutationObserver(l => { if (l.some(m => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some(n => !n.classList || !['deri', 'akan'].some(c => n.classList.contains(c))))) ask(); }); for (const id of ['ana', 'end', 'ara', 'bakis', 'duzen']) eye.observe(document.getElementById(id), { subtree:true, childList:true, attributes:true, attributeFilter:['hidden', 'aria-checked', 'aria-expanded', 'disabled'] });
+const eye = new MutationObserver(l => { if (l.some(m => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some(n => !n.classList || !['deri', 'akan'].some(c => n.classList.contains(c))))) ask(); }); for (const id of ['ana', 'end', 'ara', 'bakis', 'duzen', 'ilk']) eye.observe(document.getElementById(id), { subtree:true, childList:true, attributes:true, attributeFilter:['hidden', 'aria-checked', 'aria-expanded', 'disabled'] });
 addEventListener('resize', ask); if (document.fonts) document.fonts.ready.then(ask);
 
 // a finger: the skin gives way where it is, everything else is squeezed and swings back

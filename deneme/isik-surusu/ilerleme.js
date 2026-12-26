@@ -1,4 +1,4 @@
-// Germ Gang: what lasts from round to round. Gems, cups and ranks, the weekly table, workshop levels, daily tasks, events and duels by code. No drawing here; the pages are in sekmeler.js, the numbers in veri.js.
+// Germ Gang: what lasts from round to round. Gems, cups and ranks, the weekly table, the laboratory (substances, recipes, upgrades), daily tasks, events and duels by code. No drawing here; the pages are in sekmeler.js, the numbers in veri.js.
 // Everything is counted from rounds that were really played on this phone. There is no server.
 'use strict';
 const Prog = (() => {
@@ -6,13 +6,16 @@ const KEY = 'isik-ilerleme', DAY = 864e5, me = { now:() => new Date() }, whole =
 const today = () => { const d = me.now(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }, weekOf = d => Math.floor((d + 3) / 7); // days since 1970 by the phone's own calendar; weeks begin on Monday
 
 /* ---------- the saved part. Whatever is broken or missing falls back to the start ---------- */
-let s = {}; const noWeek = no => ({ no, tur:0, kim:0, p:list([], LOOKS.length + 1) }), noDay = no => ({ no, n:[0, 0, 0], al:[0, 0, 0], ruh:0, har:0 });
-function read(){ let o; try { o = JSON.parse(store.get(KEY)); } catch (e) {} if (!o || typeof o !== 'object') o = { gem:PURSE }; const w = o.hafta || {}, g = o.gun || {}, k = o.odul;
-  s = { gem:whole(o.gem), kupa:whole(o.kupa), rutbe:whole(o.rutbe, RANKS.length - 1), lv:list(o.lv, SPIRITS.length, LEVELS.length).map(v => Math.max(1, v)), renk:list(o.renk, SPIRITS.length, 2), alinan:whole(o.alinan, 2 ** SPIRITS.length - 1), hafta:{ no:whole(w.no), tur:whole(w.tur), kim:whole(w.kim, 2 ** (LOOKS.length + 1) - 1), p:list(w.p, LOOKS.length + 1) }, odul:k && whole(k.gem) ? { yer:whole(k.yer, LOOKS.length + 1), gem:whole(k.gem, 1000) } : null,
-    gun:{ no:whole(g.no), n:list(g.n, 3), al:list(g.al, 3, 1), ruh:whole(g.ruh), har:whole(g.har) }, duello:(Array.isArray(o.duello) ? o.duello : []).filter(d => d && MAPS[d.map] && d.seed >= 0).slice(0, 12) }; roll(); }
+const s = {}; const noWeek = no => ({ no, tur:0, kim:0, p:list([], LOOKS.length + 1) }), noDay = no => ({ no, n:[0, 0, 0], al:[0, 0, 0], ruh:0, har:0, tek:owned() < 2 ? 1 : 0 }), KINDS = MADDE.length, SIX = 2 ** 6 - 1;
+const bits = v => { let n = 0; for (; v; v >>= 1) n += v & 1; return n; }, owned = () => bits(s.alinan);
+// a game saved before the laboratory was built: its six germs stay, and the levels of the old workshop become upgrades, rounded up
+const fromLevels = lv => [(lv >= 5) + (lv >= 9), +(lv >= 7), +(lv >= 10), +(lv >= 3), (lv >= 2) + (lv >= 6)];
+function read(){ let o; try { o = JSON.parse(store.get(KEY)); } catch (e) {} const old = !!o && typeof o === 'object' && !Array.isArray(o); if (!old) o = { gem:PURSE }; const before = old && !Array.isArray(o.madde), w = o.hafta || {}, g = o.gun || {}, k = o.odul;
+  Object.assign(s, { gem:whole(o.gem), kupa:whole(o.kupa), rutbe:whole(o.rutbe, RANKS.length - 1), madde:Array.isArray(o.madde) ? list(o.madde, KINDS, 9999) : [...HEDIYE], up:before ? list(o.lv, SPIRITS.length, 10).flatMap(fromLevels) : list(o.up, SPIRITS.length * KINDS, UPS.length), renk:list(o.renk, SPIRITS.length, 2), alinan:whole(o.alinan, 2 ** SPIRITS.length - 1) | (before ? SIX : 0), hafta:{ no:whole(w.no), tur:whole(w.tur), kim:whole(w.kim, 2 ** (LOOKS.length + 1) - 1), p:list(w.p, LOOKS.length + 1) }, odul:k && whole(k.gem) ? { yer:whole(k.yer, LOOKS.length + 1), gem:whole(k.gem, 1000) } : null,
+    gun:{ no:whole(g.no), n:list(g.n, 3), al:list(g.al, 3, 1), ruh:whole(g.ruh), har:whole(g.har), tek:whole(g.tek, 1) }, duello:(Array.isArray(o.duello) ? o.duello : []).filter(d => d && MAPS[d.map] && d.seed >= 0).slice(0, 12) }); roll(); }
 const save = () => store.set(KEY, JSON.stringify(s));
 // a new day or a new week. A finished task that was not collected pays by itself, and last week's prize waits until it is taken
-function roll(){ const d = today(), w = weekOf(d); if (s.gun.no !== d){ if (s.gun.no) tasks(s.gun.no).forEach(t => { if (t.done && !t.taken) s.gem += t.gem; }); s.gun = noDay(d); save(); }
+function roll(){ const d = today(), w = weekOf(d); if (s.gun.no !== d){ if (s.gun.no) tasks(s.gun.no).forEach(t => { if (t.done && !t.taken) paid(t); }); s.gun = noDay(d); save(); }
   if (s.hafta.no !== w){ if (s.hafta.tur){ const yer = table().findIndex(r => r.me) + 1; s.odul = { yer, gem:(WEEKLY[yer - 1] || WEEKLY[WEEKLY.length - 1]) + (s.odul ? s.odul.gem : 0) }; } s.hafta = noWeek(w); save(); } }
 
 /* ---------- ranks and the weekly table ---------- */
@@ -20,24 +23,30 @@ function roll(){ const d = today(), w = weekOf(d); if (s.gun.no !== d){ if (s.gu
 function table(){ return s.hafta.p.map((p, i) => ({ me:!i, look:i - 1, p })).filter(r => r.me || s.hafta.kim >> r.look + 1 & 1).sort((a, b) => b.p - a.p || a.look - b.look); }
 function rank(){ const i = s.rutbe, [name, from, , skill] = RANKS[i], next = RANKS[i + 1]; return { i, name, cups:s.kupa, skill, next:next && next[0], left:next ? next[1] - s.kupa : 0, part:next ? (s.kupa - from) / (next[1] - from) : 1 }; }
 
-/* ---------- today's three tasks: the same for the whole day ---------- */
-const bits = v => { let n = 0; for (; v; v >>= 1) n += v & 1; return n; };
-function tasks(day = s.gun.no){ const q = fixed(day * 7919); q(); return TASKS.map((row, i) => { const t = row[q() * row.length | 0], n = t.kinds ? bits(t.k === 'karakter' ? s.gun.ruh : s.gun.har) : s.gun.n[i]; return { ...t, now:Math.min(n, t.n), done:n >= t.n, taken:!!s.gun.al[i] }; }); }
-function collect(i){ roll(); const t = tasks()[i]; if (!t || !t.done || t.taken) return 0; s.gun.al[i] = 1; s.gem += t.gem; save(); return t.gem; }
+/* ---------- today's three tasks: the same for the whole day. Each brings gems and one substance. Whoever has only one germ (tek) is not asked to play with two ---------- */
+function tasks(day = s.gun.no){ const q = fixed(day * 7919), e = fixed(day * 104729); q(); e(); return TASKS.map((row, i) => { let t = row[q() * row.length | 0]; if (t.k === 'karakter' && s.gun.tek) t = row[0]; const n = t.kinds ? bits(t.k === 'karakter' ? s.gun.ruh : s.gun.har) : s.gun.n[i]; return { ...t, madde:e() * KINDS | 0, now:Math.min(n, t.n), done:n >= t.n, taken:!!s.gun.al[i] }; }); }
+const paid = t => { s.gem += t.gem; s.madde[t.madde]++; };
+function collect(i){ roll(); const t = tasks()[i]; if (!t || !t.done || t.taken) return 0; s.gun.al[i] = 1; paid(t); save(); return t.gem; }
 function prize(){ const o = s.odul; if (!o) return 0; s.odul = null; s.gem += o.gem; save(); return o.gem; }
 
 /* ---------- events ---------- */
 function event(){ const d = me.now(), y = d.getFullYear(), at = ([m, k], j) => Date.UTC(j, m - 1, k) / DAY, t = today(); for (const j of [y, y - 1]){ const a = at(NEWYEAR.from, j), b = at(NEWYEAR.to, j + 1); if (t >= a && t <= b) return { ...NEWYEAR, left:b - t + 1 }; } const w = weekOf(t); return { ...EVENTS[w % EVENTS.length], left:7 - (t + 3) % 7 }; }
 
-/* ---------- the workshop ---------- */
-const cool = lv => 1 - LEVELS.slice(0, lv).reduce((a, l) => a + (l && l.cool || 0), 0), has = (spirit, id) => LEVELS.slice(0, s.lv[spirit]).some(l => l && l.id === id);
-function buy(spirit){ const l = LEVELS[s.lv[spirit]]; if (!l || s.gem < l.gem) return null; s.gem -= l.gem; s.lv[spirit]++; if (l.id === 'gece') s.renk[spirit] = 1; if (l.id === 'cimen') s.renk[spirit] = 2; save(); return l; }
-const free = (spirit, skin) => !skin || has(spirit, skin === 1 ? 'gece' : 'cimen');
-function wear(spirit, skin){ if (!free(spirit, skin)) return false; s.renk[spirit] = skin; save(); return true; }
+/* ---------- the laboratory: five substances make a locked germ or change one of yours. The four of the shop are for gems only ---------- */
+const mine = spirit => !!(s.alinan >> spirit & 1), needs = spirit => SPIRITS[spirit].tarif || null, short = spirit => needs(spirit).reduce((a, n, i) => a + Math.max(0, n - s.madde[i]), 0), ripe = spirit => !!needs(spirit) && !mine(spirit) && !short(spirit);
+function brew(spirit){ if (!ripe(spirit) || !s.alinan) return false; needs(spirit).forEach((n, i) => { s.madde[i] -= n; }); s.alinan |= 1 << spirit; save(); return true; }
+// the first germ of a new player, one of two
+const fresh = () => !s.alinan; function begin(spirit){ if (!fresh() || !ILK.includes(spirit)) return false; s.alinan = 1 << spirit; save(); return true; }
+function reset(){ store.set(KEY, ''); read(); }
+const step = (spirit, kind) => s.up[spirit * KINDS + kind], price = (spirit, kind) => UPS[step(spirit, kind)] || 0, of = id => MADDE.findIndex(m => m.id === id), GENE = of('sarmal');
+function upgrade(spirit, kind){ const n = price(spirit, kind); if (!n || !mine(spirit) || s.madde[kind] < n) return false; s.madde[kind] -= n; s.up[spirit * KINDS + kind]++; if (kind === GENE) s.renk[spirit] = step(spirit, kind); save(); return true; }
+const cool = spirit => 1 - step(spirit, of('fokur')) * MADDE[of('fokur')].cool, gear = spirit => ({ iz:step(spirit, of('hapsu')), halka:step(spirit, of('kabuk')), tac:step(spirit, of('kanca')) });
+const free = (spirit, skin) => skin <= step(spirit, GENE); function wear(spirit, skin){ if (!free(spirit, skin)) return false; s.renk[spirit] = skin; save(); return true; }
 const skin = spirit => free(spirit, s.renk[spirit]) ? s.renk[spirit] : 0, look = spirit => lookOf(spirit, skin(spirit));
-// the shop: four characters, for gems only
-const mine = spirit => !SPIRITS[spirit].gem || !!(s.alinan >> spirit & 1);
-function adopt(spirit){ const c = SPIRITS[spirit].gem; if (mine(spirit) || s.gem < c) return false; s.gem -= c; s.alinan |= 1 << spirit; save(); return true; }
+// a substance by chance; the ones you have little of come more often, so that nobody waits long for the last piece
+function draw(){ const w = s.madde.map(n => 1 / (1 + n)); let q = Math.random() * w.reduce((a, b) => a + b, 0); return Math.max(0, w.findIndex(v => (q -= v) < 0)); }
+// the shop
+function adopt(spirit){ const c = SPIRITS[spirit].gem; if (!c || mine(spirit) || s.gem < c) return false; s.gem -= c; s.alinan |= 1 << spirit; save(); return true; }
 
 /* ---------- duels: eight signs carry the world's number, its map, a character and a share. Whoever types them in plays the same world from the same start.
    Codes for the first five worlds and six characters keep their first form; everything newer lies above OLD ---------- */
@@ -56,11 +65,12 @@ const code = d => encode({ seed:d.seed, map:d.map, ...d.ben }), verdict = d => !
 
 /* ---------- the end of a round. kind: '' a normal round, 'etkinlik' an event, 'duello' a duel. Only normal rounds move the cups. Longer rounds bring more, shorter ones less; three minutes is the measure ---------- */
 function round(W, kind, duel){ roll(); const t = W.teams[0], duo = W.duo, land = W.teams.map(q => W.land[W.own(q.o)]), places = duo ? land.map((v, o) => o < 3 === land[0] >= land[3] ? 0 : 1) : land.map((v, o) => land.filter((x, i) => x > v || (x === v && i < o)).length), place = places[0], share = W.share(0), long = clamp((W.goal ? W.ran : W.len) / ROUND, .5, 2), worth = (a, i) => Math.round(a[i] * long), CUP = duo ? SIDES.cup : CUPS;
-  const out = { place:place + 1, duo, kind, cups:0, gems:worth(duo ? SIDES.gem : GEMS, place) * (kind === 'etkinlik' ? 2 : 1), loot:t.gems * LOOT.worth, up:null, duel:null };
+  const out = { place:place + 1, duo, kind, cups:0, gems:worth(duo ? SIDES.gem : GEMS, place) * (kind === 'etkinlik' ? 2 : 1), loot:t.gems * LOOT.worth, madde:Array(KINDS).fill(0), found:t.madde.length, up:null, duel:null };
+  for (const k of t.madde){ out.madde[k]++; s.madde[k]++; } if (kind === 'etkinlik') for (let i = 0; i < BULUNUR.olay[place]; i++){ const k = i ? draw() : event().madde; out.madde[k]++; s.madde[k]++; } // what lay in the round, and what the event brings: first the one it is known for
   if (!kind){ const was = s.kupa; s.kupa = Math.max(RANKS[s.rutbe][1], was + worth(CUP, place)); out.cups = s.kupa - was; while (RANKS[s.rutbe + 1] && s.kupa >= RANKS[s.rutbe + 1][1]){ s.rutbe++; out.up = { name:RANKS[s.rutbe][0], gem:RANKS[s.rutbe][2] }; s.gem += RANKS[s.rutbe][2]; }
     s.hafta.tur++; W.teams.forEach((q, o) => { const i = o ? LOOK[o] + 1 : 0; s.hafta.kim |= 1 << i; s.hafta.p[i] += Math.max(0, worth(CUP, places[o])); }); }
   const g = s.gun, n = { tur:1, anit:t.woke, evrim:t.lvl - t.choices, isik:Math.floor(t.xp), ilk3:place < (duo ? 1 : 3) ? 1 : 0, yut:t.joined, alan:Math.floor(share) }, before = tasks(); g.ruh |= 1 << t.spirit; g.har |= 1 << MAPS.findIndex(m => m.id === W.map.id); before.forEach((q, i) => { if (!q.kinds) g.n[i] = q.best ? Math.max(g.n[i], n[q.k]) : g.n[i] + n[q.k]; }); out.tasks = tasks().filter((q, i) => q.done && !before[i].done).length;
   if (duel){ duel.ben = { spirit:t.spirit, share:Math.min(1000, Math.round(share * 10)) }; keep(duel); out.duel = duel; } s.gem += out.gems + out.loot; save(); return out; }
 
-read(); return Object.assign(me, { read, roll:() => roll(), table, rank, tasks, collect, prize, event, cool, has, buy, free, wear, skin, look, mine, adopt, encode, decode, invite, accept, code, verdict, round, day:() => 7 - (today() + 3) % 7, waiting:() => (roll(), { siralama:!!s.odul, etkinlikler:tasks().some(t => t.done && !t.taken) }), get s(){ return s; } });
+read(); return Object.assign(me, { read, roll:() => roll(), table, rank, tasks, collect, prize, event, cool, gear, step, price, upgrade, needs, short, ripe, brew, fresh, begin, reset, draw, free, wear, skin, look, mine, adopt, encode, decode, invite, accept, code, verdict, round, day:() => 7 - (today() + 3) % 7, waiting:() => (roll(), { siralama:!!s.odul, atolye:SPIRITS.some((_, i) => ripe(i)), etkinlikler:tasks().some(t => t.done && !t.taken) }), s });
 })();
