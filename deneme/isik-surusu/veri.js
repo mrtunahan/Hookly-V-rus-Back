@@ -119,6 +119,9 @@ const CUPS = [30, 20, 12, 6, 0, -4, -8, -12];              // cups for the place
 const SIDES = { gem:[30, 14], cup:[20, -8] };               // the same for the winning and the losing side of three against three
 // rank, cups it takes, gems for reaching it, how skilful the rivals are (0 to 1). Everyone still starts a round with the same strength
 const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 100, .4], ['Koloni', 300, 200, .6], ['Salgın', 700, 400, .8], ['Efsane', 1400, 800, 1]], EVEN = .6; // EVEN: rivals in duels and events
+// the road of the ranks: three steps in every rank, one for the legend. A step can be lost again, a rank only when a season ends. r: the rank, adim: the step, kupa: where it lies, gem and madde: what it brings the first time it is reached in a season
+const ARA = [[30, 20, 60, 1], [165, 40, 230, 1], [420, 80, 560, 2], [930, 150, 1160, 2]], YOL = RANKS.flatMap(([, from, gem], r) => [{ r, adim:0, kupa:from, gem, madde:r && r + 1 }, ...(ARA[r] ? [{ r, adim:1, kupa:ARA[r][0], gem:ARA[r][1], madde:0 }, { r, adim:2, kupa:ARA[r][2], gem:0, madde:ARA[r][3] }] : [])]);
+const SEZON = [50, 100, 200, 300, 500], AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']; // a season is a month: gems for the rank it ends with, then everybody goes on one rank lower
 const WEEKLY = [300, 200, 120, 60, 60, 30, 30, 30, 30];    // gems for the place in the weekly table
 // the laboratory. Five substances: the short name of the game, what it is in a real virus, and what it changes on a germ of yours in two steps (UPS: how many that costs). Colour, ring, crown and trail are for the eye;
 // `cool` makes the power fill up sooner, for the rivals of the round too, so that everyone still starts alike. renk: deep, main, light. art: the picture in a box of 40 (path, fill, line, width; 0 the dark line, 1 main, 2 light, 3 deep, 4 white)

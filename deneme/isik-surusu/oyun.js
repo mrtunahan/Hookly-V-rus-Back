@@ -35,9 +35,9 @@ function stage(){ const r = $('kur').querySelector('.kagit').getBoundingClientRe
 function arrange(){ living(); badge(); mode = 'duzen'; hudT = 0; $('hud').hidden = false; Keys.edit(() => { mode = 'menu'; $('hud').hidden = true; Home.open(); Home.settings(); }); }
 // the end: the camera flies up to the whole world, then the paper comes with a picture of it (sonuc.js)
 function finish(){ mode = 'end'; stick = null; Keys.release(); $('hud').hidden = $('evo').hidden = true; offer = null; fanfare(); Result.prepare(W); const out = Prog.round(W, kind, duel); setTimeout(() => { if (mode === 'end') Sivi.pour(() => { if (mode !== 'end') return; still = true; Result.open(W, out); if (out.up) fanfare(); }, true); }, 1300); }
-function home(){ const t = duel ? 'cevrimici' : null; mode = 'menu'; paused = still = false; count = 0; stick = null; offer = null; Keys.release(); $('say').className = ''; $('ara').hidden = $('hud').hidden = $('evo').hidden = true; $('hud').inert = $('evo').inert = false; Result.close(); Home.open(t); }
+function home(to){ const t = to || (duel ? 'cevrimici' : null); mode = 'menu'; paused = still = false; count = 0; stick = null; offer = null; Keys.release(); $('say').className = ''; $('ara').hidden = $('hud').hidden = $('evo').hidden = true; $('hud').inert = $('evo').inert = false; Result.close(); Home.open(t); }
 let leaving = false; function begin(k = '', d = null){ if (leaving) return; leaving = true; kind = k; duel = d; wake(); Sivi.pour(() => { play(); leaving = false; }); }
-$('again').onclick = () => duel ? Pages.share(duel, $('again')) : begin(kind); $('change').onclick = () => { if (!leaving) home(); }; $('cik').onclick = () => { if (leaving) return; leaving = true; Sivi.pour(() => { leaving = false; home(); }); };
+$('again').onclick = () => duel ? Pages.share(duel, $('again')) : begin(kind); $('change').onclick = () => { if (!leaving) home(); }; $('endO').onclick = e => { if (!leaving && e.target.closest('[data-rutbe]')) home('siralama'); }; $('cik').onclick = () => { if (leaving) return; leaving = true; Sivi.pour(() => { leaving = false; home(); }); };
 
 /* ---------- pause: the world stands still and nothing is drawn. Starting and going on count down from three, so nobody gets a head start ---------- */
 let paused = false, still = false, count = 0, since = 0; const BEAT = .6;
