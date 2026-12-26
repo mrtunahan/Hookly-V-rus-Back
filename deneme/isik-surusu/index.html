@@ -64,13 +64,13 @@
 </svg>
 
 <div id="hud" hidden>
-  <canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas>
   <div id="alan">
-    <canvas id="mini" role="img" aria-label="Dünya haritası"></canvas>
-    <div id="mid">
-      <div id="saat"><svg viewBox="0 0 120 120" aria-hidden="true"><g id="topuz"></g><circle class="govde" cx="60" cy="60" r="44"/><clipPath id="kabi"><circle cx="60" cy="60" r="39"/></clipPath><g clip-path="url(#kabi)"><path id="seviye"/></g></svg><b id="clock">3:00</b></div>
+    <div id="petri">
+      <canvas id="tabak" aria-hidden="true"></canvas>
+      <div id="halka"><canvas id="mini" role="img" aria-label="Dünya haritası"></canvas><canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas></div>
+      <div id="saat"><svg viewBox="0 0 88 88" aria-hidden="true"><clipPath id="kabi"><circle cx="44" cy="44" r="39"/></clipPath><circle class="govde" cx="44" cy="44" r="39"/><path id="seviye" clip-path="url(#kabi)"/></svg><b id="clock">3:00</b></div>
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
-      <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><b id="kac">0</b><i><u id="xp"></u></i></p>
+      <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><i></i><b id="kac">0</b></p>
     </div>
     <button id="dur" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.200" d="M8.200 5.500v13M15.800 5.500v13"/></svg></button>
     <div id="pad" role="img" aria-label="Yön kolu"></div>

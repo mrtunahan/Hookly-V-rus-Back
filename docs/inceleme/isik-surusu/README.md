@@ -78,7 +78,7 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 | Rütbe yolu (DNA sarmalı), rütbe işaretleri | `rutbe.js` (`HUES`, `sign`, `draw`), `lobi.css` (`.yol`, `.rutbem`); basamaklar `veri.js` (`RANKS`, `YOL`, `SEZON`) |
 | Beş sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
 | Tabak, beyaz sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
-| Yarış çubuğu, mini harita, saat | `gosterge.js` |
+| Petri kabı: harita, yarış halkası, saat, sıra, evrim | `gosterge.js` (damlaların yeri: `stil.css`, `#petri`) |
 | Kamera açıları | `oyun.js` (`ANGLE`, `HIGH`, `camera`), `cizim.js` (`aim`), seçim kartı `index.html` ve `stil.css` (`#bakis`) |
 | Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |
 | Tur sonu sayfası ve resmi | `sonuc.js`, `stil.css` |
