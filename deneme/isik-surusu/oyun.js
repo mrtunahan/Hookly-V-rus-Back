@@ -98,7 +98,7 @@ function settings(){ for (const b of document.querySelectorAll('[data-set]')) b.
 $('ara').querySelector('[data-set]').onclick = () => change('ses');
 // the opening film: the home screen under it waits, and both share the sound setting
 Intro.heard = on => { if (set.ses !== on) change('ses'); }; Intro.after = () => { $('ana').inert = false; }; $('ana').inert = Intro.on; if (!Draw) Intro.end();
-Home.start({ icon:ICON, play:begin, preview, cheer(){ wake(); loud = true; fanfare(); setTimeout(() => { loud = false; }, 700); }, sound(k, id){ if (!k) return wake(); loud = true; if (k === 'tipa'){ tone(150, .2, .13, 'sine', 900); tone(90, .16, .2, 'triangle', 45); } else whoosh(id); loud = false; }, change, arrange, look, angle:() => ANGLES[angle].textContent.trim(), show:settings, film(){ Intro.play(); $('ana').inert = true; $('skip').focus({ preventScroll:true }); } });
+Home.start({ icon:ICON, play:begin, preview, cheer(){ wake(); loud = true; fanfare(); setTimeout(() => { loud = false; }, 700); }, sound(k, id){ if (!k) return wake(); loud = true; if (k === 'tipa'){ tone(150, .2, .13, 'sine', 900); tone(90, .16, .2, 'triangle', 45); } else if (k === 'boya'){ tone(196, .1, .75, 'triangle', 588); tone(98, .09, .75, 'sine', 247); } else whoosh(id); loud = false; }, change, arrange, look, angle:() => ANGLES[angle].textContent.trim(), show:settings, film(){ Intro.play(); $('ana').inert = true; $('skip').focus({ preventScroll:true }); } });
 
 /* ---------- input: drag anywhere, the thumb stick (tuslar.js), or arrow keys / WASD, space for the power, E for the split and Esc or P for a pause ---------- */
 const input = { x:0, y:0 }, keys = {}; let stick = null; const cv = $('cv');

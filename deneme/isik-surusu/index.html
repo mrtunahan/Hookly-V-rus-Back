@@ -38,6 +38,7 @@
   <symbol id="y-tek" viewBox="0 0 40 40"><g stroke-width="2.400"><path stroke-width="3" d="M20 9V5M31.500 20.500H36M20 32v4M8.500 20.500H4M28 12.500l3-3M12 12.500l-3-3M28 28.500l3 3M12 28.500l-3 3"/><circle cx="20" cy="20.500" r="11.500" fill="var(--m1)"/><path d="M15.500 23.500c1.800 3.300 7.200 3.300 9 0"/><circle cx="16" cy="18" r="1.300" fill="currentColor" stroke-width="1"/><circle cx="24" cy="18" r="1.300" fill="currentColor" stroke-width="1"/></g></symbol>
   <symbol id="y-uclu" viewBox="0 0 62 40"><g stroke-width="2.200"><g fill="var(--m1)"><circle cx="12" cy="10" r="6.200"/><circle cx="7.500" cy="26" r="6.200"/><circle cx="20" cy="22" r="7.200"/></g><g fill="var(--m2)"><circle cx="50" cy="10" r="6.200"/><circle cx="54.500" cy="26" r="6.200"/><circle cx="42" cy="22" r="7.200"/></g></g><g fill="currentColor" stroke="none"><circle cx="10" cy="9.500" r="1.200"/><circle cx="14" cy="9.500" r="1.200"/><circle cx="5.500" cy="25.500" r="1.200"/><circle cx="9.500" cy="25.500" r="1.200"/><circle cx="17.800" cy="21.300" r="1.300"/><circle cx="22.300" cy="21.300" r="1.300"/><circle cx="48" cy="9.500" r="1.200"/><circle cx="52" cy="9.500" r="1.200"/><circle cx="52.500" cy="25.500" r="1.200"/><circle cx="56.500" cy="25.500" r="1.200"/><circle cx="39.700" cy="21.300" r="1.300"/><circle cx="44.200" cy="21.300" r="1.300"/></g></symbol>
   <!-- the neck of a flask that lies on its side, and its cork -->
+  <symbol id="y-iksir" viewBox="0 0 46 48"><path fill="#eafdf6" stroke="none" d="M17 14h12v4.600C36.500 21 41.500 26.600 41.500 33c0 7.600-5 12-11 12h-15c-6 0-11-4.400-11-12C4.500 26.600 9.500 21 17 18.600z"/><path fill="#62dd9f" stroke="none" d="M5.300 28.500c5.500-2.400 11 1.600 17.700 1.200s11.700-3.700 17-1.700c1 1.700 1.500 3.300 1.500 5 0 7.600-5 12-11 12h-15c-6 0-11-4.400-11-12 0-1.600.3-3.100.8-4.500z"/><path fill="#2fa877" stroke="none" d="M4.700 35.500c6 3.400 12.300 2.200 18.300 2.600s13 1 18.300-1.800C40.500 41.800 36 45 30.500 45h-15c-5.600 0-10-3.500-10.800-9.500z"/><path fill="#d3ffe8" stroke="#1d8a63" stroke-width="1.300" d="M23 28l5.200 3v6L23 40l-5.200-3v-6z"/><path fill="#fff" stroke="none" d="M23 29.200l3.900 2.200L23 33.700l-3.900-2.300z"/><path stroke-width="3" d="M17 14v4.600C9.500 21 4.500 26.600 4.500 33c0 7.600 5 12 11 12h15c6 0 11-4.400 11-12 0-6.400-5-12-12.500-14.400V14"/><path fill="#ffb93d" stroke-width="2.600" d="M16.500 3h13c1 0 1.500.6 1.400 1.500l-.6 6H15.700l-.6-6C15 3.600 15.500 3 16.500 3z"/><path fill="#c8ecff" stroke-width="2.600" d="M14.300 10h17.400c1.200 0 2 .8 2 2.100s-.8 2.300-2 2.300H14.300c-1.200 0-2-1-2-2.300s.8-2.100 2-2.100z"/><path stroke="#fff" stroke-width="2.400" d="M9 30.500c.6-2.600 2.200-4.700 4.700-6.200"/></symbol>
   <symbol id="i-ileri" viewBox="0 0 24 24"><path d="M9.500 6l6 6-6 6"/></symbol>
   <symbol id="i-geri" viewBox="0 0 24 24"><path d="M14.500 6l-6 6 6 6"/></symbol>
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
@@ -90,16 +91,16 @@
 <canvas id="akinti" aria-hidden="true"></canvas>
 <main id="menu" class="sf">
   <div class="tepe">
-    <button id="prof"><span class="kap"></span><b id="ad">Oyuncu</b></button>
-    <button id="gem" class="elmas"><svg aria-hidden="true"><use href="#i-gem"/></svg><b></b></button>
-    <button id="cark" aria-label="Ayarlar"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#y-ayar"/></svg></button>
+    <button id="prof"><span class="kap"></span><span class="hap"><i class="su"></i><b id="ad">Oyuncu</b></span></button>
+    <button id="gem" class="elmas hap"><i class="su"></i><svg aria-hidden="true"><use href="#y-iksir"/></svg><b></b></button>
+    <button id="cark" aria-label="Ayarlar"><i class="su"></i><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#y-ayar"/></svg></button>
   </div>
   <h1 id="logo"><svg viewBox="0 0 1091 631" role="img" aria-label="Germ Gang"><use href="#i-logo"/></svg></h1>
   <div class="sahne sise"><button id="buyuk"><img class="kar" width="512" height="512" alt="" draggable="false"></button></div>
   <div id="vitrin" role="radiogroup" aria-label="Karakter" aria-orientation="vertical"></div>
   <div class="etk"><h2 id="etiket"></h2><button id="guc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-simsek"/></svg><span></span></button></div>
   <div class="alt">
-    <button id="go" class="go dolu"><span class="sen"></span><span class="ne"></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button>
+    <button id="go"><canvas id="rulo" aria-hidden="true"></canvas><span class="ne"></span></button>
   </div>
 </main>
 
@@ -151,7 +152,7 @@
   </div>
 </div></section>
 
-<canvas id="sel" hidden aria-hidden="true"></canvas>
+<canvas id="sel" hidden aria-hidden="true"></canvas><canvas id="boya" hidden aria-hidden="true"></canvas>
 <div id="fade" aria-hidden="true"></div>
 
 <p id="nogl" hidden>Bu cihazın tarayıcısı oyunun çizim motorunu (WebGL 2) açamadı. Güncel bir tarayıcıyla dene.</p>
@@ -165,6 +166,7 @@
 <script src="jole.js"></script>
 <script src="logo.js"></script>
 <script src="taban.js"></script>
+<script src="rulo.js"></script>
 <script src="sise.js"></script>
 <script src="guc.js"></script>
 <script src="ana.js"></script>
