@@ -13,7 +13,7 @@ Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü gö
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | `on-harita`: on haritanın oyundaki resimleri yan yana. Ayrıca her harita için iki kuşbakışı resim: `-harita` (tur sonuna doğru) ve `-uykuda` (sürü geçmemiş hâli) |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi`, `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda beliren madde, alınması ve tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi`, `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu, `sekme-5-etkinlikler-adimlar` Işık Sarmalı'nda görevin bitmesi ve ödülün alınması), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda beliren madde, alınması ve tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | SVG ikonlar: `guc-*` (10 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `magaza-karakterleri`: mağazadaki dört karakter ve renkleri. `karakterler-tumu`: ilk 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -23,20 +23,20 @@ Kuşbakışı uyanık ve uyuyan resimler aynı açıdandır, ama ağaç ve ev gi
 
 Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Hiçbir turda iki sürü aynı renkte olmaz. Beş ton: derin gölge, gölge, ana renk, ışık, ikinci renk (`sanat.js`, `TONE`).
 
-| Karakter | Kodda | Güç | Yavruların dizilişi | Derin | Gölge | Ana | Işık | İkinci |
-|---|---|---|---|---|---|---|---|---|
-| Fişek | `kirlangic` | Kuyruklu yıldız | Kuyruklu yıldız | `#4a0d28` | `#b3222c` | `#f5483a` | `#ffc49c` | `#ffe07a` |
-| Şıpır | `balina` | Işık dalgası | Üç dalga | `#171862` | `#1f62cc` | `#2cb0f0` | `#c4f7ff` | `#ffa6dc` |
-| Puf | `baykus` | Görünmezlik | Etekli hayalet | `#2b0a56` | `#6826b6` | `#a058f0` | `#efccff` | `#ffcf6e` |
-| Lümen | `kaplumbaga` | Fener | Lamba ve ışınları | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
-| Çekçek | `deniz` | Çekim | Mıknatıs | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
-| Kıvıl | `ejder` | Çember | Halka | `#430e50` | `#b01f78` | `#f552a4` | `#ffc8e2` | `#fff39a` |
-| Ayaz (500 elmas) | `ayaz` | Buz nefesi | Kar tanesi | `#123a63` | `#4f94c9` | `#bdeaff` | `#f4fdff` | `#c9b8ff` |
-| Diken (800 elmas) | `diken` | Diken zırhı | Dikenli top | `#3a1608` | `#74401c` | `#a2643a` | `#ffd9a8` | `#e879e0` |
-| Pıtır (1200 elmas) | `pitir` | Spor yağmuru | Mantar | `#3a0420` | `#74123a` | `#a81f50` | `#ffd3cf` | `#ffe2a0` |
-| Volt (1800 elmas) | `volt` | Zincir şimşek | Şimşek | `#2b1650` | `#7d9208` | `#e3f22a` | `#fbffc2` | `#59f0ff` |
-| Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
-| Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
+| Karakter | Kodda | Güç | Yavruların dizilişi | Hız, Yayılım, Mıknatıs, Direnç | Derin | Gölge | Ana | Işık | İkinci |
+|---|---|---|---|---|---|---|---|---|---|
+| Fişek | `kirlangic` | Kuyruklu yıldız | Kuyruklu yıldız | 4, 3, 2, 3 | `#4a0d28` | `#b3222c` | `#f5483a` | `#ffc49c` | `#ffe07a` |
+| Şıpır | `balina` | Işık dalgası | Üç dalga | 2, 5, 3, 2 | `#171862` | `#1f62cc` | `#2cb0f0` | `#c4f7ff` | `#ffa6dc` |
+| Puf | `baykus` | Görünmezlik | Etekli hayalet | 4, 2, 4, 2 | `#2b0a56` | `#6826b6` | `#a058f0` | `#efccff` | `#ffcf6e` |
+| Lümen | `kaplumbaga` | Fener | Lamba ve ışınları | 2, 4, 2, 4 | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
+| Çekçek | `deniz` | Çekim | Mıknatıs | 2, 2, 5, 3 | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
+| Kıvıl | `ejder` | Çember | Halka | 3, 3, 3, 3 | `#430e50` | `#b01f78` | `#f552a4` | `#ffc8e2` | `#fff39a` |
+| Ayaz (500 elmas) | `ayaz` | Buz nefesi | Kar tanesi | 2, 3, 3, 4 | `#123a63` | `#4f94c9` | `#bdeaff` | `#f4fdff` | `#c9b8ff` |
+| Diken (800 elmas) | `diken` | Diken zırhı | Dikenli top | 2, 2, 3, 5 | `#3a1608` | `#74401c` | `#a2643a` | `#ffd9a8` | `#e879e0` |
+| Pıtır (1200 elmas) | `pitir` | Spor yağmuru | Mantar | 3, 4, 4, 1 | `#3a0420` | `#74123a` | `#a81f50` | `#ffd3cf` | `#ffe2a0` |
+| Volt (1800 elmas) | `volt` | Zincir şimşek | Şimşek | 5, 2, 3, 2 | `#2b1650` | `#7d9208` | `#e3f22a` | `#fbffc2` | `#59f0ff` |
+| Gece (ikiz) | | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
+| Çimen (ikiz) | | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
 Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile üç küçük cam kap onun içinde durur (oyuncu kapsülü, tıpalı şişeli elmas kapsülü, kendi kabında dişli), karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi sıvısının rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır. Ana ekrandaki düğme karakterin renginde bir boya rulosudur; basılınca rulo ekranı virüslü boyayla kaplar ve boya mikrop biçimli deliklerle mod ve haritaya açılır. Oradaki düğme altın sıvılı bir tüptür ve sayfa açılırken dolar. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
@@ -47,6 +47,8 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 ![Harita, dokunulan yerden açılan bir sıvıyla değişir](arayuz/harita-gecisi.webp)
 
 ![Mağaza: karakter şişeden çıkar, gücünü gösterir, sonra alınır](arayuz/sekme-4-magaza-adimlar.webp)
+
+![Işık Sarmalı: bağlar görevle renklenir, biten görev yeşile döner, elmaslar bakiyeye uçar](arayuz/sekme-5-etkinlikler-adimlar.webp)
 
 ![Güç düğmesi alttan sıvıyla doluyor](arayuz/sivi-guc.webp)
 

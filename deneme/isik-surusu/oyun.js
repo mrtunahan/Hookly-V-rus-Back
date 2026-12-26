@@ -47,7 +47,7 @@ function resume(){ if (!paused || leaving) return; paused = still = false; const
 $('dur').onclick = pause; $('devam').onclick = resume; document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 // the phone was turned while the round stands still: one new picture in the new size
 addEventListener('resize', () => { if (paused) requestAnimationFrame(() => { if (!paused) return; if (!Draw.lost()) Draw.frame(0, { air:true, labels:true, stick:false }); for (let i = 0; i < 4; i++) Hud.draw(Draw.view, input); }); });
-function counting(dt){ const was = Math.ceil(count / BEAT); count -= dt; const n = Math.ceil(count / BEAT), s = $('say'); if (n <= 0){ count = 0; s.className = ''; tone(784, .08, .35, 'triangle'); if (!W.time && W.goal) say(`Hedef: ${W.duo ? 'takımca ' : ''}dünyanın %${W.goal}’${Result.ending(W.goal)}`, 3.5); else if (tip === 9 && !W.time) say(W.map.rule, 5); } else if (n !== was || !s.className){ s.textContent = n; s.className = ''; void s.offsetWidth; s.className = 'on'; tone(392, .06, .16, 'triangle'); } }
+function counting(dt){ const was = Math.ceil(count / BEAT); count -= dt; const n = Math.ceil(count / BEAT), s = $('say'); if (n <= 0){ count = 0; s.className = ''; tone(784, .08, .35, 'triangle'); if (!W.time && W.goal) say(`Hedef: ${W.duo ? 'takımca ' : ''}dünyanın %${W.goal}’${Result.ending(W.goal)}`, 3.5); else if ((tip === 9 || kind === 'etkinlik') && !W.time) say(kind === 'etkinlik' ? `${Prog.event().name}: ${W.map.rule}` : W.map.rule, 5); } else if (n !== was || !s.className){ s.textContent = n; s.className = ''; void s.offsetWidth; s.className = 'on'; tone(392, .06, .16, 'triangle'); } }
 
 /* ---------- camera ---------- */
 let shake = 0; const calm = matchMedia('(prefers-reduced-motion: reduce)');

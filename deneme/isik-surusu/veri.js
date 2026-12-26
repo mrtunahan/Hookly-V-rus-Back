@@ -78,20 +78,29 @@ const MAPS = [
     sleep:['#3d2539', '#6b4a62', '#b898a8'], stone:['#331523', '#ffdcd2'], sky:['#250614', '#8a213b'], rock:['#350d1d', '#913548'] }
 ];
 
+/* ---------- what a character is good at: four qualities of 1 to 5 points. The points of every character add up to the same number, so nobody starts stronger, only different.
+   per: what one point above or below the middle (MID) changes. The sizes are measured with rounds between rivals, so that a point is worth about the same in each of the four ---------- */
+const OZ = [
+  { id:'hiz', name:'Hız', text:'Ne kadar hızlı uçar', per:.03 },
+  { id:'yayilim', name:'Yayılım', text:'Boyası ne kadar geniş yayılır', per:.05 },
+  { id:'miknatis', name:'Mıknatıs', text:'Işığı ne kadar uzaktan çeker', per:.25 },
+  { id:'direnc', name:'Direnç', text:'Işığını ne kadar iyi korur', per:.25 }
+], MID = 3, POINTS = 12;
+
 /* ---------- characters: the babies follow in a shape that tells the power, and each has one power. `pic` is the picture in resim/, ids are the ones the rules use.
    tarif: how many of each of the five substances (MADDE) it takes to make one in the laboratory; gem: the four that are only sold in the shop ---------- */
 const SPIRITS = [
-  { id:'kirlangic', pic:'fisek', name:'Fişek', power:'Kuyruklu yıldız', cd:9, text:'İleri atılırken rakip sürülerden ışık kapar.', trait:'Hızlandıkça daha geniş bir iz bırakır.', bend:.12, tarif:[2, 1, 2, 3, 1] },
-  { id:'balina', pic:'sipir', name:'Şıpır', power:'Işık dalgası', cd:12, text:'Işık dalgasıyla rakipleri geriye savurur.', trait:'Geçtiği yeri daha geniş bir alanda boyar.', bend:.1, tarif:[1, 2, 1, 2, 3] },
-  { id:'baykus', pic:'puf', name:'Puf', power:'Görünmezlik', cd:14, text:'Görünmez olur ve geride sahte bir sürü bırakır.', trait:'Işıkları daha hızlı toplar.', bend:.1, tarif:[3, 1, 1, 2, 1] },
-  { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:10, text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06, tarif:[1, 3, 1, 1, 3] },
-  { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:11, text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16, tarif:[2, 2, 4, 1, 2] },
-  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:10, text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3, tarif:[2, 2, 2, 3, 4] },
+  { id:'kirlangic', pic:'fisek', name:'Fişek', power:'Kuyruklu yıldız', cd:11, oz:[4, 3, 2, 3], text:'İleri atılırken rakip sürülerden ışık kapar.', trait:'Hızlandıkça daha geniş bir iz bırakır.', bend:.12, tarif:[2, 1, 2, 3, 1] },
+  { id:'balina', pic:'sipir', name:'Şıpır', power:'Işık dalgası', cd:13, oz:[2, 5, 3, 2], text:'Işık dalgasıyla rakipleri geriye savurur.', trait:'Geçtiği yeri daha geniş bir alanda boyar.', bend:.1, tarif:[1, 2, 1, 2, 3] },
+  { id:'baykus', pic:'puf', name:'Puf', power:'Görünmezlik', cd:14, oz:[4, 2, 4, 2], text:'Görünmez olur ve geride sahte bir sürü bırakır.', trait:'Işıkları daha hızlı toplar.', bend:.1, tarif:[3, 1, 1, 2, 1] },
+  { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:12, oz:[2, 4, 2, 4], text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06, tarif:[1, 3, 1, 1, 3] },
+  { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:12, oz:[2, 2, 5, 3], text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16, tarif:[2, 2, 4, 1, 2] },
+  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:9, oz:[3, 3, 3, 3], text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3, tarif:[2, 2, 2, 3, 4] },
   // the four of the shop, for gems only. They are as strong as the others, not stronger
-  { id:'ayaz', pic:'ayaz', name:'Ayaz', power:'Buz nefesi', cd:12, text:'Çevresindeki rakipleri kısa süre dondurur.', trait:'Boyadığı yer rakipleri biraz yavaşlatır.', bend:.1, gem:500 },
-  { id:'diken', pic:'diken', name:'Diken', power:'Diken zırhı', cd:11, text:'Üç saniye boyunca ona dokunan ışık kaybeder.', trait:'Rakipler ondan daha zor ışık alır.', bend:.08, gem:800 },
-  { id:'pitir', pic:'pitir', name:'Pıtır', power:'Spor yağmuru', cd:12, text:'Uzağa spor atar, düştükleri yerde ışık açar.', trait:'Boyadığı yerler ona ışık doğurur.', bend:.12, gem:1200 },
-  { id:'volt', pic:'volt', name:'Volt', power:'Zincir şimşek', cd:11, text:'Yakındaki üç rakipten şimşekle ışık çeker.', trait:'Herkesten biraz daha hızlı uçar.', bend:.2, gem:1800 }
+  { id:'ayaz', pic:'ayaz', name:'Ayaz', power:'Buz nefesi', cd:10, oz:[2, 3, 3, 4], text:'Çevresindeki rakipleri kısa süre dondurur.', trait:'Boyadığı yer rakipleri biraz yavaşlatır.', bend:.1, gem:500 },
+  { id:'diken', pic:'diken', name:'Diken', power:'Diken zırhı', cd:9, oz:[2, 2, 3, 5], text:'Üç saniye boyunca ona dokunan ışık kaybeder.', trait:'Rakipler ondan daha zor ışık alır.', bend:.08, gem:800 },
+  { id:'pitir', pic:'pitir', name:'Pıtır', power:'Spor yağmuru', cd:12, oz:[3, 4, 4, 1], text:'Uzağa spor atar, düştükleri yerde ışık açar.', trait:'Boyadığı yerler ona ışık doğurur.', bend:.12, gem:1200 },
+  { id:'volt', pic:'volt', name:'Volt', power:'Zincir şimşek', cd:10, oz:[5, 2, 3, 2], text:'Yakındaki üç rakipten şimşekle ışık çeker.', trait:'Herkesten biraz daha hızlı uçar.', bend:.2, gem:1800 }
 ];
 
 /* ---------- evolutions: chosen during the round, one of three each time ---------- */
@@ -111,7 +120,7 @@ const SPOTS = { cayir:'#4fb4cf', deniz:'#ecd9a4', magara:'#5fe0ff', bulut:'#ff9f
 
 /* ---------- modes: alone against seven, or three against three. A round runs for a time, or until somebody owns a share of the world ---------- */
 const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }], TIMES = [120, 180, 300];
-const LOOT = { first:[40, 100], next:[75, 140], stay:26, worth:5 }; // the rare gem of a round: when the first and the next ones appear, how long one lies there, what it is worth
+const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem of a round, one at most: how often there is one, when it appears, how long it lies there, what it is worth
 
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
 const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // VirusGem at the very start, and for the place in a round
@@ -143,7 +152,7 @@ const SKINS = ['Kendi rengi', 'Gece', 'Çimen'];
 const TASKS = [
   [{ k:'tur', text:'3 tur bitir', n:3, gem:40 }, { k:'karakter', text:'2 farklı karakterle oyna', n:2, gem:40, kinds:true }, { k:'harita', text:'2 farklı haritada oyna', n:2, gem:40, kinds:true }],
   [{ k:'anit', text:'8 anıt uyandır', n:8, gem:50 }, { k:'evrim', text:'15 evrim seç', n:15, gem:50 }, { k:'isik', text:'800 ışık topla', n:800, gem:50 }],
-  [{ k:'ilk3', text:'2 turda ilk üçe gir', n:2, gem:70 }, { k:'yut', text:'3 rakip sürüyü yut', n:3, gem:70 }, { k:'alan', text:'Bir turda dünyanın %15’ini uyandır', n:15, gem:70, best:true }]
+  [{ k:'ilk3', text:'2 turda ilk üçe gir', n:2, gem:70 }, { k:'yut', text:'3 rakip sürüyü yut', n:3, gem:70 }, { k:'alan', text:'Tek turda %15 uyandır', n:15, gem:70, best:true }]
 ];
 // events: a world with one rule changed, for twice the gems and for substances (madde: the one it is known for). A new one every Monday, and one with fixed days. The rules read rain, wake and start from the map
 const EVENTS = [
