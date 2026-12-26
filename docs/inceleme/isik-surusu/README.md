@@ -13,7 +13,7 @@ Karakterler ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz pake
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-cete` (seçince çetenin yer değiştirmesi), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sivi-gecisler`, `sivi-toprak`, `sivi-parcalar` ve `sivi-guc` (sıvı virüs teması), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (altı güç gösterisi), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sivi-gecisler`, `sivi-toprak`, `sivi-parcalar` ve `sivi-guc` (sıvı virüs teması), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | 11 ikon, SVG: `guc-*` (6 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -34,9 +34,11 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Her karakterin ekranı bu yüzden başka renktedir ama kalıp aynıdır: üstte tabak, altta beyaz sayfa, tek koyu düğme. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Öteki sayfaların zemini karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Kalıp hep aynıdır: üstte tabak, altta beyaz sayfa, tek büyük düğme. Oyuna götüren düğmeler altın, dört sekme turuncu, mavi, mor ve pembe sıvıyla doludur; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
-![Seçilen karakter öne geçer, ötekiler yer değiştirir](arayuz/ana-ekran-cete.webp)
+![Tıpa fırlar, karakter şişeden çıkar, kolonisi sayfaya yayılır](arayuz/ana-ekran-sise.webp)
+
+![Şişeden çıkan karakter süper gücünü gösterir](arayuz/ana-ekran-gucler.webp)
 
 ![Aynı kalıp, her karakterin kendi rengi](arayuz/ana-ekran-renkler.webp)
 
@@ -57,7 +59,9 @@ Arayüz, "Kendi Rengin": sayfanın zemini seçilen karakterin ana rengi, yazıla
 | Sayfa renkleri | `ana.js` (`Tema`), tonlar `sanat.js` (`TONE`) |
 | Sıvı düğme, akan seçim | `jole.js`; malzemeler `stil.css` (`--jole`, `--inci`, `--sulu`, `--isik`) |
 | Sıvı zemin, topuzlar, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
-| Ana ekran, mod ve harita, profil, ayarlar | `index.html`, `ana.js`, `lobi.css` |
+| Şişe, tıpa, koloni, göz kırpma | `sise.js` (`NET`, `plan`, `blow`) |
+| Ana ekrandaki güç gösterileri | `guc.js` |
+| Ana ekran, mod ve harita, profil, ayarlar, sekmelerin renkleri | `index.html`, `ana.js`, `lobi.css` |
 | Dört sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
 | Tabak, beyaz sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
 | Yarış çubuğu, mini harita, saat | `gosterge.js` |
@@ -81,6 +85,6 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 - İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
 - 3v3 ve müzik henüz yok, yerleri "Yakında" der.
 - Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi.
-- Liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz ve yüzü değişmez.
+- Turdaki liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz. Ana ekranda göz kırpar ve parçaları oynar, yüz ifadesi orada da değişmez.
 - Gerçek telefonda akıcılık ölçülmedi.
 - Metinler yalnızca Türkçe. Ana oyuna alınırsa `AGENTS.md` içindeki 6 dil, kayıt ve akıcılık kuralları uygulanmalı.

@@ -1,6 +1,6 @@
 # Germ Gang: logo ve giriş ekranı önerileri
 
-Proje sahibi 2 numarayı, **Ortak G**'yi seçti. Seçilen logo ve yeni giriş ekranı `deneme/isik-surusu` içinde çalışıyor; bu klasör önerilerin kaydıdır.
+Proje sahibi 2 numarayı, **Ortak G**'yi seçti. Seçilen logo ve yeni giriş ekranı `deneme/isik-surusu` içinde çalışıyor; bu klasör önerilerin kaydıdır. Aşağıdaki çeteli giriş ekranının yerini sonra şişeli giriş aldı (`docs/inceleme/isik-surusu/arayuz/ana-ekran-sise.webp`); logo aynı kaldı.
 
 ![Üç logo ve uygulama simgesi](1-logo-onerileri.webp)
 
