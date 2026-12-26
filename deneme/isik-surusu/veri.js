@@ -147,6 +147,7 @@ const MADDE = [
     art:[['M4.500 24c0 7 6.300 12 15.500 12s15.500-5 15.500-12c0-3.600-2.700-6-5.400-5.300-2.700.7-2.900 3.700-5 5.100-2.900 1.900-7.300 1.900-10.200 0-2.100-1.400-2.300-4.400-5-5.100C7.200 18 4.500 20.400 4.500 24z', 1, 0, 2.8], ['M7.300 28.500c5 4.300 20.400 4.300 25.400 0-2 3.900-6.700 6.100-12.700 6.100s-10.700-2.200-12.700-6.100z', 3], ['M14.500 28v.01M25.500 28v.01', , 0, 3], ['M18.200 29.300c.9 1.100 2.700 1.100 3.600 0', , 0, 1.7], ['M7.600 23c.1-1 .5-1.700 1.300-2.100', , 4, 1.8], ['M25 15.300a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM32.800 9.800a3.300 3.300 0 1 1-6.600 0 3.300 3.300 0 0 1 6.600 0zM16.600 5.600a2.600 2.600 0 1 1-5.200 0 2.600 2.600 0 0 1 5.200 0z', 2, 0, 2.2], ['M17.800 14.500c.2-.6.6-1 1.100-1.200', , 4, 1.6]] }
 ], UPS = [2, 4], ILK = [0, 1], HEDIYE = [2, 2, 2, 2, 2]; // ILK: the two germs a new player chooses from; HEDIYE: the substances everyone finds in the laboratory on the first visit
 const BULUNUR = { chance:.4, when:[35, 100], stay:30, olay:[3, 2, 2, 1, 1, 1, 1, 1] }; // how often a substance lies in a round, when and for how long; olay: how many an event brings for the place
+const CAN = { top:5, ms:15 * 6e4, reklam:10 }; // lives: how many can be saved up, how long one takes to come back, how many a day an ad may bring
 const SKINS = ['Kendi rengi', 'Gece', 'Çimen'];
 // one task of each row every day. best: counts the best single round instead of the sum; kinds: counts different ones
 const TASKS = [

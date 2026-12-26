@@ -13,7 +13,7 @@ Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü gö
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | `on-harita`: on haritanın oyundaki resimleri yan yana. Ayrıca her harita için iki kuşbakışı resim: `-harita` (tur sonuna doğru) ve `-uykuda` (sürü geçmemiş hâli) |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi`, `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu, `sekme-5-etkinlikler-adimlar` Işık Sarmalı'nda görevin bitmesi ve ödülün alınması), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda beliren madde, alınması ve tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi`, `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu, `sekme-5-etkinlikler-adimlar` Işık Sarmalı'nda görevin bitmesi ve ödülün alınması), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `canlar` (tepedeki kalp, canlar penceresi, reklamın yeri), `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda beliren madde, alınması ve tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | SVG ikonlar: `guc-*` (10 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `magaza-karakterleri`: mağazadaki dört karakter ve renkleri. `karakterler-tumu`: ilk 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -38,7 +38,7 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Hiçbir turda 
 | Gece (ikiz) | | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden karakterin koyu tonunda bir sıvı sarkar; canlı logo ile üç küçük cam kap onun içinde durur (oyuncu kapsülü, tıpalı şişeli iksir kapsülü, kendi kabında dişli), karakterin gösterisi hep altında kalır. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi sıvısının rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır. Ana ekrandaki düğme karakterin renginde bir boya rulosudur; basılınca rulo ekranı virüslü boyayla kaplar ve boya mikrop biçimli deliklerle mod ve haritaya açılır. Oradaki düğme altın sıvılı bir tüptür ve sayfa açılırken dolar. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Tepeden bir sıvı sarkar; ana ekranda, beş sekmede ve Karakterler'de aynı yüksekliktedir ve üç açık katmanla incelerek kâğıda karışır. Ana ekranda karakterin koyu tonundadır; canlı logo ile üst simgeler onun içinde durur (oyuncu kapsülü, canların kalbi, tıpalı şişeli iksir kapsülü, kendi kabında dişli), karakterin gösterisi hep altında kalır. Sekmelerde kendi sıvısının, Karakterler ve tur sayfalarında karakterin rengidir; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte sıvı, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Akış karakter, mod ve harita, "Salgını Başlat" sırasındadır. Ana ekrandaki düğme karakterin renginde bir boya rulosudur; basılınca rulo ekranı virüslü boyayla kaplar ve boya mikrop biçimli deliklerle mod ve haritaya açılır. Oradaki düğme altın sıvılı bir tüptür ve sayfa açılırken dolar. Beş sekme ekranın dibinde yan yana akan turuncu, mavi, mor, yeşil ve pembe sıvılardır; bu renkler karakterle değişmez. Sekmelerin simgeleri krem kenarlı çıkartmalardır, içlerindeki sıvı da çalkalanır. Yeni renk dokunulan sekmeden yayılır; tura girerken sıvı ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ![Tıpa fırlar, karakter şişeden çıkar, kolonisi sayfaya yayılır](arayuz/ana-ekran-sise.webp)
 
@@ -47,6 +47,8 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 ![Harita, dokunulan yerden açılan bir sıvıyla değişir](arayuz/harita-gecisi.webp)
 
 ![Mağaza: karakter şişeden çıkar, gücünü gösterir, sonra alınır](arayuz/sekme-4-magaza-adimlar.webp)
+
+![Canlar: tepedeki kalp, "Canların" penceresi, örnek reklam yeri, gelen can](arayuz/canlar.webp)
 
 ![Işık Sarmalı: bağlar görevle renklenir, biten görev yeşile döner, iksirler bakiyeye uçar](arayuz/sekme-5-etkinlikler-adimlar.webp)
 
@@ -64,11 +66,12 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 |---|---|
 | Sayfa renkleri | `ana.js` (`Tema`), tonlar `sanat.js` (`TONE`) |
 | Sıvı düğme, dolan tüp, akan seçim | `jole.js`; malzemeler `stil.css` (`--jole`, `--inci`, `--sulu`, `--isik`) |
-| Sıvı zemin, topuzlar, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
-| Tepeden sarkan koyu sıvı, canlı logo | `logo.js`; üst simgelerin yeri ve rengi `lobi.css` (`.akintili`) |
+| Mod ve harita ile tur sonunun sıvısı, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
+| Bütün sayfaların tepesindeki sıvı, canlı logo | `logo.js` (`BODY`, `FILMS`); yüksekliği `lobi.css` (`--ust`, `--sis`, `.tavan`) |
+| Canlar, reklamın yeri | `can.js`; sayıları `veri.js` (`CAN`), görünümü `lobi.css` (`#can`, `.canlar`) |
 | Boya rulosu ve ekranı boyayan geçiş | `rulo.js`; yazısı ve yeri `lobi.css` (`#go`) |
 | Oyuncu ve iksir kapsülü, dişlinin kabı | `lobi.css` (`.hap`, `#prof`, `.elmas`, `#cark`); küçük şişe `index.html` (`y-iksir`) |
-| Alttaki beş sıvı sekme | `taban.js` (`SEA`); yazı ve simgeleri `lobi.css` (`#sekme`) |
+| Alttaki beş sıvı sekme | `taban.js` (`SEA`); simgeleri `index.html` (`y-kupa`, `y-cevrim`, `y-atolye`, `y-magaza`, `y-etkin`), yazıları `lobi.css` (`#sekme`) |
 | Şişe, tıpa, koloni, göz kırpma | `sise.js` (`NET`, `plan`, `blow`) |
 | Ana ekrandaki güç gösterileri | `guc.js` |
 | Ana ekran, mod ve harita, profil, ayarlar, sekmelerin renkleri | `index.html`, `ana.js`, `lobi.css` |
@@ -95,6 +98,7 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 - Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
 - Sıralamadaki rakipler bilgisayardır. Gerçek oyuncuların tablosu ve aynı anda birlikte oynamak için sunucu gerekir; bugün arkadaşla yalnızca kodla düello yapılır.
 - İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
+- Reklam ağı bağlı değildir; "Reklam izle" 5 saniyelik bir örnek pencere açar. Canlar telefonda sayılır.
 - Müzik henüz yok, yeri "Yakında" der.
 - 3v3'te takım arkadaşlarını da bilgisayar yönetir.
 - Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi. Mağazadaki dört karakter bu oyun için kodla modellenip çizildi, paketten gelmez.
