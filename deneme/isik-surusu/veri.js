@@ -3,48 +3,79 @@
 // every chance in the rules goes through dice(): a duel sets it to a fixed row of numbers while the world is built, so that both friends get the same one
 let dice = Math.random; const fixed = s => { s = s % 2147483646 + 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 const TAU = Math.PI * 2, rnd = (a, b) => a + dice() * (b - a), clamp = (v, a, b) => v < a ? a : v > b ? b : v, pick = a => a[dice() * a.length | 0];
-const ROUND = 180, R = 1500, CELL = 52, STRAYS = 300;      // seconds, world radius, land cell, free lights on the ground
+const ROUND = 180, LIMIT = 480, R = 1500, CELL = 52, STRAYS = 300;      // seconds, longest round that runs for a target, world radius, land cell, free lights on the ground
 const START_N = 14, CLUMP = .5, EDGE = 1.08;               // first swarm size, strength gained by gathering, lead needed to win lights over
 const BIRTHS = 9, SOFT_N = 80, SHED = .045;               // new lights a second, size where a swarm starts shedding and how fast
 const NEAR = [95, 120, 145, 170, 195, 220, 245, 270, 295, 320]; // a fair start: how far the first lights lie from every swarm
 const speedOf = n => 178 * Math.pow(START_N / Math.max(START_N, n), .16), radiusOf = n => 7.8 * Math.sqrt(n) + 9;
 
-// Colours belong to characters: the first six rows are the six characters, the last two are for twins (eight swarms, six characters).
-const LOOKS = [['Fişek', '#f5483a', '#ffcdb8'], ['Şıpır', '#2cb0f0', '#cdf3ff'], ['Puf', '#a058f0', '#ecd6ff'], ['Lümen', '#ffb01c', '#fff0b0'], ['Çekçek', '#1fcb98', '#c4ffe8'], ['Kıvıl', '#f552a4', '#ffd0ea'], ['Gece', '#5566f2', '#d3d9ff'], ['Çimen', '#8ccf2b', '#ecffbd']];
-// name, colour, light of the eight swarms of this round. Index 0 is the player. LOOK says which row of LOOKS each one wears; dress() fills both when a round opens.
-const TEAMS = LOOKS.map(l => [...l]), LOOK = LOOKS.map((_, i) => i);
-// skin: what the player wears, 0 the character's own colour, 1 Gece, 2 Çimen (won in the workshop). Then a rival with the same character gets the free colour
-function dress(spirits, skin){ const used = new Set(), twin = [6, 7]; spirits.forEach((s, o) => { LOOK[o] = !o && skin ? twin.splice(skin - 1, 1)[0] : used.has(s) ? twin.shift() : s; if (o || !skin) used.add(s); }); LOOK.forEach((l, o) => { TEAMS[o][0] = o ? LOOKS[l][0] : 'Sen'; TEAMS[o][1] = LOOKS[l][1]; TEAMS[o][2] = LOOKS[l][2]; }); }
+// Colours belong to characters: the first six rows are the six characters, then two for twins (eight swarms may meet with the same character), then the four characters of the shop.
+const LOOKS = [['Fişek', '#f5483a', '#ffcdb8'], ['Şıpır', '#2cb0f0', '#cdf3ff'], ['Puf', '#a058f0', '#ecd6ff'], ['Lümen', '#ffb01c', '#fff0b0'], ['Çekçek', '#1fcb98', '#c4ffe8'], ['Kıvıl', '#f552a4', '#ffd0ea'], ['Gece', '#5566f2', '#d3d9ff'], ['Çimen', '#8ccf2b', '#ecffbd'],
+  ['Ayaz', '#bdeaff', '#ffffff'], ['Diken', '#a2643a', '#ffd9a8'], ['Pıtır', '#a81f50', '#ffd3cf'], ['Volt', '#e3f22a', '#ffffd0']];
+// the row of a character in its own colour or in Gece (1) and Çimen (2), and which of its three pictures a row asks for
+const lookOf = (spirit, skin = 0) => skin ? 5 + skin : spirit < 6 ? spirit : spirit + 2, skinOf = look => look === 6 ? 1 : look === 7 ? 2 : 0;
+// how far apart two colours look (OKLab)
+const apart = (() => { const lab = h => { const [r, g, b] = [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2), l = Math.cbrt(.412 * r + .536 * g + .051 * b), m = Math.cbrt(.212 * r + .681 * g + .107 * b), s = Math.cbrt(.088 * r + .282 * g + .63 * b); return [.21 * l + .794 * m - .004 * s, 1.978 * l - 2.429 * m + .451 * s, .026 * l + .783 * m - .809 * s]; }; return (a, b) => { const p = lab(LOOKS[a][1]), q = lab(LOOKS[b][1]); return Math.hypot(...p.map((v, i) => v - q[i])); }; })();
+// name, colour, light of the swarms of this round. Index 0 is the player. LOOK says which row of LOOKS a leader wears, HUE in which one its swarm and its land are painted; dress() fills all three when a round opens.
+const TEAMS = LOOKS.slice(0, 8).map(l => [...l]), LOOK = TEAMS.map((_, i) => i), HUE = TEAMS.map((_, i) => i);
+// skin: what the player wears, 0 the character's own colour, 1 Gece, 2 Çimen (won in the workshop). Then a rival with the same character gets the free colour.
+// duo: three against three. Each side is painted in one colour: yours in your own, the others in whichever of theirs is easiest to tell from it
+function dress(spirits, skin, duo){ const used = new Set(), twin = [6, 7]; spirits.forEach((s, o) => { LOOK[o] = !o && skin ? twin.splice(skin - 1, 1)[0] : used.has(s) ? twin.shift() : lookOf(s); if (o || !skin) used.add(s); }); LOOK.forEach((l, o) => HUE[o] = l); if (duo){ const best = [3, 4, 5].map(o => LOOK[o]).sort((a, b) => apart(LOOK[0], b) - apart(LOOK[0], a))[0]; for (let o = 0; o < 6; o++) HUE[o] = o < 3 ? LOOK[0] : best; }
+  LOOK.forEach((l, o) => { TEAMS[o][0] = o ? LOOKS[l][0] : 'Sen'; TEAMS[o][1] = LOOKS[HUE[o]][1]; TEAMS[o][2] = LOOKS[HUE[o]][2]; }); }
 
-/* ---------- worlds. edge(x, y) is the distance to the rim, positive on land ---------- */
+/* ---------- worlds. edge(x, y) is the distance to the rim, positive on land. zone(x, y) the same for the second kind of ground of a world: pond, ice, lava, mist, syrup ---------- */
 const wobble = (a, s, k) => Math.sin(a * 3 + s) * k + Math.sin(a * 5 - s * 2) * k * .6 + Math.sin(a * 9 + s * 3) * k * .3;
 const round = (s, k) => (x, y) => R - 45 - Math.hypot(x, y) + wobble(Math.atan2(y, x), s, k);
 const at = (deg, d) => { const a = deg * Math.PI / 180; return { x:Math.cos(a) * d, y:Math.sin(a) * d }; };
 const ISLES = [{ x:0, y:0, r:520 }, ...[0, 1, 2, 3, 4, 5].map(i => ({ ...at(i * 60 - 90, 1080), r:i % 2 ? 345 : 390 }))];
 const seg = (x, y, b) => { const t = clamp((x * b.x + y * b.y) / (b.x * b.x + b.y * b.y), 0, 1); return Math.hypot(x - b.x * t, y - b.y * t); };
+const pools = (list, k = 12) => (x, y) => { let e = -1e9; for (const p of list) e = Math.max(e, p.r - Math.hypot(x - p.x, y - p.y) + wobble(Math.atan2(y - p.y, x - p.x), p.r + p.x, k)); return e; };
+const fogs = list => Object.assign(pools(list, 16), { list });
 const hex = (x, y) => Math.max(Math.abs(x), Math.abs(x * .5 + y * .866), Math.abs(x * .5 - y * .866));
+// drops of syrup beside the river; the lava runs in three arms with fords in them
+pools.dabs = pools([{ ...at(100, 380), r:78 }, { ...at(250, 1130), r:86 }, { ...at(20, 1180), r:80 }], 9);
+const LAVA = (x, y) => { const d = Math.hypot(x, y), a = Math.atan2(y, x); let e = -1e9; for (let k = 0; k < 3; k++){ let q = a - k * TAU / 3 - d * .0017; q = Math.atan2(Math.sin(q), Math.cos(q)); e = Math.max(e, Math.min(46 + 13 * Math.sin(d * .013 + k) - Math.abs(q) * d, d - 230, 1290 - d, Math.abs((d + k * 110) % 330 - 165) - 52)); } return e; };
+const BEAT = t => (Math.floor(t / 10) % 2 ? -1 : 1) * (.55 + .75 * Math.pow(Math.abs(Math.sin(t * 2.4)), 3)) * clamp((t % 10) * 2, 0, 1); // how hard and which way the veins of the pulse river push
 const MAPS = [
-  { id:'cayir', name:'Uyanan Çayır', rule:'Ara ara gökten ışık yağar. Yağmura ilk varan hızla büyür.', mark:'Ulu ağaç', cliff:120, edge:round(1, 22), rain:true,
+  { id:'cayir', name:'Petri Çayırı', rule:'Ara ara gökten ışık yağar. Yağmura ilk varan hızla büyür.', mark:'Ulu ağaç', cliff:120, edge:round(1, 14), rain:true, zone:pools([{ ...at(0, 520), r:150 }, { ...at(90, 560), r:125 }, { ...at(180, 520), r:155 }, { ...at(270, 560), r:120 }, { ...at(22, 1190), r:95 }, { ...at(202, 1190), r:105 }]),
     marks:[{ x:0, y:0 }, at(45, 850), at(135, 850), at(225, 850), at(315, 850)],
     sleep:['#28325a', '#46568a', '#8b9ccc'], stone:['#33262c', '#f2dfc4'], sky:['#141b45', '#7f8fd6'], rock:['#1d1f45', '#6a6796'] },
-  { id:'deniz', name:'Mercan Derinliği', rule:'Halka akıntılara gir, hiç yorulmadan hızla sürüklen.', mark:'Dev inci', cliff:100, edge:round(4, 34),
+  { id:'deniz', name:'Damla Resifi', rule:'Halka akıntılara gir, hiç yorulmadan hızla sürüklen.', mark:'Dev inci', cliff:100, edge:round(4, 34), zone:pools([{ ...at(45, 720), r:150 }, { ...at(135, 740), r:130 }, { ...at(225, 720), r:155 }, { ...at(315, 740), r:135 }, { ...at(10, 1290), r:120 }, { ...at(190, 1290), r:120 }], 22),
     flow(x, y){ const d = Math.hypot(x, y) || 1, f = 175 * Math.exp(-(((d - 1020) / 95) ** 2)) - 150 * Math.exp(-(((d - 470) / 80) ** 2)); return Math.abs(f) < 8 ? null : [-y / d * f, x / d * f]; },
     marks:[{ x:0, y:0 }, at(0, 745), at(90, 745), at(180, 745), at(270, 745)],
     sleep:['#12324c', '#2a5f78', '#8cc6cc'], stone:['#22303f', '#f6e6d2'], sky:['#03182a', '#0d5a70'], rock:['#062639', '#1f6072'] },
-  { id:'magara', name:'Kristal Mağara', rule:'Kristal duvarların arkasına saklan, geçitlerden karşıya ışınlan.', mark:'Kristal kalp', cliff:80, edge:round(2, 40),
+  { id:'magara', name:'Kristal Hücre', rule:'Kristal duvarların arkasına saklan, geçitlerden karşıya ışınlan.', mark:'Kristal kalp', cliff:80, edge:round(2, 40), zone:pools([{ ...at(65, 330), r:105 }, { ...at(245, 330), r:115 }, { ...at(0, 880), r:120 }, { ...at(180, 880), r:125 }, { ...at(60, 1270), r:100 }, { ...at(300, 1270), r:95 }], 18),
     walls:[...[20, 110, 200, 290].flatMap(a => [0, 1, 2, 3, 4, 5].map(i => ({ ...at(a + i * 9.5, 600), r:56 }))), ...[0, 72, 144, 216, 288].flatMap(a => [0, 1, 2, 3, 4].map(i => ({ ...at(a + 12 + i * 5.6, 1090), r:58 })))],
     gates:[at(0, 1290), at(180, 1290), at(90, 1290), at(270, 1290)], marks:[{ x:0, y:0 }, at(45, 850), at(135, 850), at(225, 850), at(315, 850)],
     sleep:['#291f3c', '#47376a', '#8f7bc0'], stone:['#1d1629', '#cdbce4'], sky:['#05050d', '#0f4c58'], rock:['#130f20', '#43345f'] },
-  { id:'bulut', name:'Bulut Adaları', rule:'Rüzgâr seni adadan adaya taşır. Boşlukta uçarken ışık kaybedersin.', mark:'Gök feneri', cliff:170, abyss:true,
+  { id:'bulut', name:'Hapşırık Adaları', rule:'Hapşırık rüzgârı seni adadan adaya uçurur. Boşlukta ışık kaybedersin.', mark:'Gök feneri', cliff:170, abyss:true, zone:pools([{ x:-250, y:190, r:150 }, { x:270, y:-210, r:130 }, ...[1, 3, 5].map(i => ({ x:ISLES[i].x * 1.02, y:ISLES[i].y * 1.02, r:170 }))], 20),
     edge(x, y){ let e = -1e9; for (const i of ISLES) e = Math.max(e, i.r - Math.hypot(x - i.x, y - i.y) + wobble(Math.atan2(y - i.y, x - i.x), i.r, 9)); for (const k of [1, 3, 5]) e = Math.max(e, 62 - seg(x, y, ISLES[k])); return e; },
     flow(x, y){ const d = Math.hypot(x, y) || 1; if (Math.abs(d - 1080) > 105 || MAPS[3].edge(x, y) > 10) return null; return [-y / d * 230 - x / d * (d - 1080) * .8, x / d * 230 - y / d * (d - 1080) * .8]; },
     marks:[{ x:0, y:0 }, ...[1, 2, 3, 4, 5, 6].filter(i => i % 2 === 0).map(i => ({ x:ISLES[i].x, y:ISLES[i].y }))],
     sleep:['#7f86b8', '#a9b0da', '#eceefc'], stone:['#6b5876', '#fff8ee'], sky:['#5b4696', '#f0a9c6'], rock:['#6f6aa8', '#d9c3d8'] },
-  { id:'sehir', name:'Uyuyan Şehir', rule:'Caddelerde %30 daha hızlısın. Kuleler ise yolunu keser.', mark:'Enerji kulesi', cliff:70, edge:(x, y) => Math.min(1400 - hex(x, y), 1505 - Math.hypot(x, y)), // the corners are rounded: the ground picture ends at 1570
+  { id:'sehir', name:'Mikropolis', rule:'Caddelerde %30 daha hızlısın. Kuleler ise yolunu keser.', mark:'Enerji kulesi', cliff:70, edge:(x, y) => Math.min(1400 - hex(x, y), 1505 - Math.hypot(x, y)), // the corners are rounded: the ground picture ends at 1570
     road(x, y){ const h = hex(x, y); if (Math.abs(h - 480) < 42 || Math.abs(h - 960) < 42) return true; if (h < 150) return true; const a = ((Math.atan2(y, x) * 180 / Math.PI + 360) % 60) - 30; return Math.abs(Math.sin(a * Math.PI / 180) * Math.hypot(x, y)) < 42; },
+    zone:pools([30, 90, 150, 210, 270, 330].map((a, i) => ({ ...at(a, i % 2 ? 700 : 720), r:i % 2 ? 118 : 130 })), 6), // parks between the avenues
     walls:[0, 60, 120, 180, 240, 300].flatMap(a => [{ ...at(a - 13, 735), r:62 }, { ...at(a + 13, 735), r:62 }, { ...at(a, 300), r:44 }, { ...at(a - 16, 1215), r:66 }, { ...at(a, 1190), r:70 }, { ...at(a + 16, 1215), r:66 }]),
     marks:[{ x:0, y:0 }, at(30, 1108), at(150, 1108), at(270, 1108)],
-    sleep:['#1a2c40', '#30495f', '#7698ad'], stone:['#1a2740', '#d5e6f2'], sky:['#041322', '#125068'], rock:['#0a1a2a', '#3c5a70'] }
+    sleep:['#1a2c40', '#30495f', '#7698ad'], stone:['#1a2740', '#d5e6f2'], sky:['#041322', '#125068'], rock:['#0a1a2a', '#3c5a70'] },
+  { id:'volkan', name:'Humma Volkanı', rule:'Bacaya bas, lavın üstünden uç. Lavda ise ışık kaybedersin.', mark:'Ateş ocağı', cliff:130, edge:round(3, 34), lava:true, zone:LAVA,
+    vents:[0, 60, 120, 180, 240, 300].map((a, i) => at(a + 12, i % 2 ? 900 : 560)), marks:[{ x:0, y:0 }, at(38, 1130), at(158, 1130), at(278, 1130)],
+    sleep:['#33222e', '#564049', '#a5868a'], stone:['#211318', '#efcfae'], sky:['#1b0711', '#7c2c22'], rock:['#1d0d13', '#693431'] },
+  { id:'buz', name:'Donmuş Numune', rule:'Buz göllerinde hızla kayarsın ama dönmek zordur.', mark:'Donmuş çekirdek', cliff:140, edge:round(5, 44), ice:true, zone:pools([{ ...at(30, 450), r:170 }, { ...at(150, 450), r:180 }, { ...at(270, 450), r:165 }, { ...at(90, 1010), r:215 }, { ...at(210, 1010), r:205 }, { ...at(330, 1010), r:220 }], 20),
+    walls:[0, 120, 240].flatMap(a => [{ ...at(a + 26, 740), r:50 }, { ...at(a + 34, 742), r:58 }, { ...at(a - 27, 720), r:52 }, { ...at(a + 6, 1230), r:56 }]), marks:[{ x:0, y:0 }, at(0, 830), at(120, 830), at(240, 830)],
+    sleep:['#44607f', '#7793b0', '#c9dcea'], stone:['#28445f', '#f3faff'], sky:['#0d2b4c', '#77b8da'], rock:['#2c577f', '#aad6ec'] },
+  { id:'kuf', name:'Küf Ormanı', rule:'Spor sisine giren sürü görünmez olur. Pusu kur ya da kaç.', mark:'Koca mantar', cliff:110, edge:round(6, 34), mist:true, zone:fogs([...[60, 180, 300].map(a => ({ ...at(a, 440), r:150 })), ...[0, 60, 120, 180, 240, 300].map((a, i) => ({ ...at(a + 8, i % 2 ? 1080 : 940), r:i % 2 ? 170 : 150 }))]),
+    marks:[{ x:0, y:0 }, at(30, 780), at(120, 780), at(210, 780), at(300, 780)],
+    sleep:['#27302f', '#48574f', '#95a893'], stone:['#251f1d', '#e2d6b6'], sky:['#0b1613', '#3f6150'], rock:['#131c19', '#4a5a4b'] },
+  { id:'seker', name:'Şeker Kolonisi', rule:'Küp şekerlere çarp, içlerinden ışık saçılsın. Şurup yavaşlatır.', mark:'Şeker kulesi', cliff:120, edge:(x, y) => R - 66 - Math.hypot(x, y) + 34 * Math.abs(Math.sin(Math.atan2(y, x) * 7)), syrup:true, zone:(x, y) => { const d = Math.hypot(x, y), a = Math.atan2(y, x); return Math.max(58 + 14 * Math.sin(a * 7) - Math.abs(d - 690 - 70 * Math.sin(a * 3)), pools.dabs(x, y)); },
+    piles:[...[0, 72, 144, 216, 288].map(a => at(a + 20, 400)), ...[0, 51, 103, 154, 206, 257, 309].map(a => at(a, 1060))], marks:[{ x:0, y:0 }, at(60, 1240), at(180, 1240), at(300, 1240)],
+    sleep:['#86607c', '#b890a8', '#f0d6dd'], stone:['#6a3d53', '#fff5e8'], sky:['#f08fb2', '#ffd3a6'], rock:['#8f5238', '#e6ae78'] },
+  { id:'nabiz', name:'Nabız Nehri', rule:'Damarlar seni taşır. Her on saniyede akış yön değiştirir.', mark:'Kalp pompası', cliff:90, edge:round(7, 30), pulse:true,
+    flow(x, y, t){ const d = Math.hypot(x, y) || 1, a = Math.atan2(y, x), beat = t === undefined ? 1 : BEAT(t); let fx = 0, fy = 0; const ring = Math.exp(-(((d - 800 - 40 * Math.sin(a * 3)) / 72) ** 2)); fx -= y / d * ring * 210; fy += x / d * ring * 210;
+      for (const k of [0, 1, 2]){ const q = a - (k * 120 + 30) * Math.PI / 180 - .16 * Math.sin(d * .006 + k), w = Math.sin(q) * d; if (Math.cos(q) < 0 || d < 250 || d > 1290) continue; const f = Math.exp(-((w / 58) ** 2)) * 210 * (1 - ring) * clamp((d - 250) / 70, 0, 1) * clamp((1290 - d) / 70, 0, 1); fx += x / d * f; fy += y / d * f; } const l = Math.hypot(fx, fy); return l < 14 ? null : [fx * beat, fy * beat]; },
+    zone:pools([{ ...at(90, 420), r:105 }, { ...at(210, 430), r:115 }, { ...at(330, 420), r:110 }, { ...at(0, 1130), r:120 }, { ...at(120, 1130), r:110 }, { ...at(240, 1130), r:125 }], 14), marks:[{ x:0, y:0 }, at(90, 1050), at(210, 1050), at(330, 1050)],
+    sleep:['#3d2539', '#6b4a62', '#b898a8'], stone:['#331523', '#ffdcd2'], sky:['#250614', '#8a213b'], rock:['#350d1d', '#913548'] }
 ];
 
 /* ---------- characters: the babies follow in a shape that tells the power, and each has one power. `pic` is the picture in resim/, ids are the ones the rules use ---------- */
@@ -54,7 +85,12 @@ const SPIRITS = [
   { id:'baykus', pic:'puf', name:'Puf', power:'Görünmezlik', cd:14, text:'Görünmez olur ve geride sahte bir sürü bırakır.', trait:'Işıkları daha hızlı toplar.', bend:.1 },
   { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:10, text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06 },
   { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:11, text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16 },
-  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:10, text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3 }
+  { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:10, text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3 },
+  // the four of the shop, for gems only. They are as strong as the others, not stronger
+  { id:'ayaz', pic:'ayaz', name:'Ayaz', power:'Buz nefesi', cd:12, text:'Çevresindeki rakipleri kısa süre dondurur.', trait:'Boyadığı yer rakipleri biraz yavaşlatır.', bend:.1, gem:500 },
+  { id:'diken', pic:'diken', name:'Diken', power:'Diken zırhı', cd:11, text:'Üç saniye boyunca ona dokunan ışık kaybeder.', trait:'Rakipler ondan daha zor ışık alır.', bend:.08, gem:800 },
+  { id:'pitir', pic:'pitir', name:'Pıtır', power:'Spor yağmuru', cd:12, text:'Uzağa spor atar, düştükleri yerde ışık açar.', trait:'Boyadığı yerler ona ışık doğurur.', bend:.12, gem:1200 },
+  { id:'volt', pic:'volt', name:'Volt', power:'Zincir şimşek', cd:11, text:'Yakındaki üç rakipten şimşekle ışık çeker.', trait:'Herkesten biraz daha hızlı uçar.', bend:.2, gem:1800 }
 ];
 
 /* ---------- evolutions: chosen during the round, one of three each time ---------- */
@@ -69,9 +105,17 @@ const EVOS = [
 ];
 
 
+// the second ground of each world on the small map and on the picture at the end
+const SPOTS = { cayir:'#4fb4cf', deniz:'#ecd9a4', magara:'#5fe0ff', bulut:'#ff9fc4', sehir:'#58d3a2', volkan:'#ff7a26', buz:'#d9f4ff', kuf:'#e3f0c8', seker:'#ffae3b', nabiz:'#ffb3c4' };
+
+/* ---------- modes: alone against seven, or three against three. A round runs for a time, or until somebody owns a share of the world ---------- */
+const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }], TIMES = [120, 180, 300];
+const LOOT = { first:[40, 100], next:[75, 140], stay:26, worth:5 }; // the rare gem of a round: when the first and the next ones appear, how long one lies there, what it is worth
+
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
 const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // VirusGem at the very start, and for the place in a round
 const CUPS = [30, 20, 12, 6, 0, -4, -8, -12];              // cups for the place; nobody falls out of a rank once reached
+const SIDES = { gem:[30, 14], cup:[20, -8] };               // the same for the winning and the losing side of three against three
 // rank, cups it takes, gems for reaching it, how skilful the rivals are (0 to 1). Everyone still starts a round with the same strength
 const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 100, .4], ['Koloni', 300, 200, .6], ['Salgın', 700, 400, .8], ['Efsane', 1400, 800, 1]], EVEN = .6; // EVEN: rivals in duels and events
 const WEEKLY = [300, 200, 120, 60, 60, 30, 30, 30, 30];    // gems for the place in the weekly table
@@ -86,7 +130,9 @@ const TASKS = [
 // events: a world with one rule changed, for twice the gems. A new one every Monday, and one with fixed days. The rules read rain, wake and start from the map
 const EVENTS = [
   { id:'yagmur', name:'Sağanak', map:{ ...MAPS[0], rain:11, rule:'Işık yağmuru üç kat sık yağar.' } },
-  { id:'akinti', name:'Deli Akıntı', map:{ ...MAPS[1], flow(x, y){ const f = MAPS[1].flow(x, y); return f && [f[0] * 1.8, f[1] * 1.8]; }, rule:'Akıntılar neredeyse iki kat hızlı.' } },
+  { id:'akinti', name:'Deli Akıntı', map:{ ...MAPS[1], flow(x, y, t){ const f = MAPS[1].flow(x, y, t); return f && [f[0] * 1.8, f[1] * 1.8]; }, rule:'Akıntılar neredeyse iki kat hızlı.' } },
   { id:'kalp', name:'Kristal Avı', map:{ ...MAPS[2], wake:2.5, rule:'Kristal kalpler çok daha çabuk uyanır.' } },
-  { id:'dev', name:'Dev Sürüler', map:{ ...MAPS[3], start:40, rule:'Herkes tura 40 ışıkla başlar.' } }
-], NEWYEAR = { id:'yilbasi', name:'Yılbaşı Işıkları', map:{ ...MAPS[4], rain:13, rule:'Şehre gökten ışık yağar.' }, from:[12, 24], to:[1, 3] };
+  { id:'dev', name:'Dev Sürüler', map:{ ...MAPS[3], start:40, rule:'Herkes tura 40 ışıkla başlar.' } },
+  { id:'seker', name:'Şeker Yağması', map:{ ...MAPS[8], refill:9, rule:'Kırılan küp şekerler hemen yerine gelir.' } },
+  { id:'carpinti', name:'Çarpıntı', map:{ ...MAPS[9], flow(x, y, t){ const f = MAPS[9].flow(x, y, t); return f && [f[0] * 1.7, f[1] * 1.7]; }, rule:'Damarlar neredeyse iki kat hızlı akar.' } }
+], NEWYEAR = { id:'yilbasi', name:'Yılbaşı Işıkları', map:{ ...MAPS[4], rain:13, rule:'Mikropolis’e gökten ışık yağar.' }, from:[12, 24], to:[1, 3] };

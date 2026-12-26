@@ -4,7 +4,7 @@ Oyunun eski adı Işık Sürüsü. Klasör adları aynı kaldı.
 
 Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü görünümünü gösterir. Sürü Avı'nın kendi ekranları değildir.
 
-Karakterler ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz paketinden gelir (`deneme/isik-surusu/resim/`). Logo (Ortak G) bu oyun için çizilmiş bir vektördür, önerileri `docs/inceleme/logo-ve-giris/` içindedir. Haritalar, bitkiler, yavru mikroplar ve ışık kodla çizilir. Buradaki dosyalar bakmak içindir, oyun bunları yüklemez.
+İlk altı karakter ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz paketinden gelir (`deneme/isik-surusu/resim/`). Logo (Ortak G) bu oyun için çizilmiş bir vektördür, önerileri `docs/inceleme/logo-ve-giris/` içindedir. Haritalar, bitkiler, yavru mikroplar ve ışık kodla çizilir. Buradaki dosyalar bakmak içindir, oyun bunları yüklemez.
 
 ![Karakterler ve ikiz renkleri](karakterler/karakterler-tumu.webp)
 
@@ -12,16 +12,16 @@ Karakterler ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz pake
 
 | Klasör | İçinde |
 |---|---|
-| `haritalar/` | 5 harita, her biri 4 resim: `-harita` (kuşbakışı) ve `-yakin`, aynısının sürü geçmemiş hâli `-uykuda-harita` ve `-uykuda-yakin` |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (altı güç gösterisi), `ana-ekran-renkler` (altı karakter, Gece ve Çimen renkleri), `sivi-gecisler`, `sivi-toprak`, `sivi-parcalar` ve `sivi-guc` (sıvı virüs teması), `sekme-1..4` (sıralama, çevrimiçi, atölye, etkinlikler), `duello-dort-adim` (kod gönderme, bekleme, arkadaşın telefonu, sonuç), `oyun-*` (beş harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
-| `arayuz/ikonlar/` | 11 ikon, SVG: `guc-*` (6 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
-| `karakterler/` | `karakterler-tumu`: 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
+| `haritalar/` | `on-harita`: on haritanın oyundaki resimleri yan yana. Ayrıca her harita için iki kuşbakışı resim: `-harita` (tur sonuna doğru) ve `-uykuda` (sürü geçmemiş hâli) |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `harita-gecisi`, `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/ikonlar/` | SVG ikonlar: `guc-*` (10 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
+| `karakterler/` | `magaza-karakterleri`: mağazadaki dört karakter ve renkleri. `karakterler-tumu`: ilk 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
 Kuşbakışı uyanık ve uyuyan resimler aynı açıdandır, ama ağaç ve ev gibi süsler her turda yeniden dağıldığı için birebir örtüşmez.
 
 ## Karakterler, güçleri ve renkleri
 
-Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü olduğu için iki karakter iki kez çıkar, ikincisi Gece ya da Çimen rengini alır. Beş ton: derin gölge, gölge, ana renk, ışık, ikinci renk (`sanat.js`, `TONE`).
+Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Hiçbir turda iki sürü aynı renkte olmaz. Beş ton: derin gölge, gölge, ana renk, ışık, ikinci renk (`sanat.js`, `TONE`).
 
 | Karakter | Kodda | Güç | Yavruların dizilişi | Derin | Gölge | Ana | Işık | İkinci |
 |---|---|---|---|---|---|---|---|---|
@@ -31,26 +31,30 @@ Renk karaktere aittir; oyuncu seçtiği karakterin rengini giyer. Turda 8 sürü
 | Lümen | `kaplumbaga` | Fener | Lamba ve ışınları | `#4a1a40` | `#c9631c` | `#ffb824` | `#fff2a6` | `#ff7da8` |
 | Çekçek | `deniz` | Çekim | Mıknatıs | `#0a2550` | `#0b7c84` | `#1fcb98` | `#c0ffcd` | `#fff08a` |
 | Kıvıl | `ejder` | Çember | Halka | `#430e50` | `#b01f78` | `#f552a4` | `#ffc8e2` | `#fff39a` |
+| Ayaz (500 elmas) | `ayaz` | Buz nefesi | Kar tanesi | `#123a63` | `#4f94c9` | `#bdeaff` | `#f4fdff` | `#c9b8ff` |
+| Diken (800 elmas) | `diken` | Diken zırhı | Dikenli top | `#3a1608` | `#74401c` | `#a2643a` | `#ffd9a8` | `#e879e0` |
+| Pıtır (1200 elmas) | `pitir` | Spor yağmuru | Mantar | `#3a0420` | `#74123a` | `#a81f50` | `#ffd3cf` | `#ffe2a0` |
+| Volt (1800 elmas) | `volt` | Zincir şimşek | Şimşek | `#2b1650` | `#7d9208` | `#e3f22a` | `#fbffc2` | `#59f0ff` |
 | Gece (ikiz) | | | | `#1b0c4e` | `#3832b8` | `#5566f2` | `#c0ceff` | `#7ff5ff` |
 | Çimen (ikiz) | | | | `#0d3246` | `#2c833c` | `#8ccf2b` | `#f4ffa2` | `#ff9a6b` |
 
-Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Öteki sayfaların zemini karakterin ana rengi, yazılar ve büyük düğme onun derin tonu, kartlar beyaz, satırlar ana rengin %14'ü. Kalıp hep aynıdır: üstte tabak, altta beyaz sayfa, tek büyük düğme. Oyuna götüren düğmeler altın, dört sekme turuncu, mavi, mor ve pembe sıvıyla doludur; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
+Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesinde ve sayfaya yayılan kolonisindedir. Karakterler ve tur sayfalarının zemini karakterin ana rengi, sekmelerinki kendi kavanozunun sıvısıdır; yazılar ve büyük düğme o rengin derin tonu, satırlar %14'ü. Kalıp hep aynıdır: üstte tabak, altta krem kâğıt, tek büyük düğme, sağ üstte mantar tıpa biçiminde geri düğmesi. Basılan parçalar giriş ekranındaki şişe gibi mürekkep çizgili camdır. Oyuna götüren düğmeler altın, beş sekme turuncu, mavi, mor, yeşil ve pembe sıvıyla doludur; bu renkler karakterle değişmez. Zemin canlı bir sıvıdır: topuzlu kenarı beyaz sayfaya sarkar, yeni renk karakterden yayılır, tura girerken ekranı kaplayıp ortadan açılır. Düğmeler, satırlar, çubuklar ve seçim işareti de aynı sıvıdandır: ana düğme parmağın altında esner ve damlar, seçim bir damla gibi akar, güç düğmesi alttan sıvıyla dolar. Yazı tipi Fredoka, eksik Türkçe harfleri eklenmiş hâliyle (`yazi.css`, lisansı `deneme/isik-surusu/OFL.txt`).
 
 ![Tıpa fırlar, karakter şişeden çıkar, kolonisi sayfaya yayılır](arayuz/ana-ekran-sise.webp)
 
 ![Şişeden çıkan karakter süper gücünü gösterir](arayuz/ana-ekran-gucler.webp)
 
-![Aynı kalıp, her karakterin kendi rengi](arayuz/ana-ekran-renkler.webp)
+![Harita, dokunulan yerden açılan bir sıvıyla değişir](arayuz/harita-gecisi.webp)
 
-![Sıvı parçalar: seçim akıyor, düğme parmağın altında esniyor](arayuz/sivi-parcalar.webp)
+![Mağaza: karakter şişeden çıkar, gücünü gösterir, sonra alınır](arayuz/sekme-4-magaza-adimlar.webp)
 
 ![Güç düğmesi alttan sıvıyla doluyor](arayuz/sivi-guc.webp)
 
-![Sıvı: renk karakterden yayılıyor, tura girerken ekranı kaplıyor ve açılıyor](arayuz/sivi-gecisler.webp)
-
 ![Turda uyanan toprak sıvı gibi yayılıyor](arayuz/sivi-toprak.webp)
 
-`haritalar/` ve `karakterler/` içindeki resimler sıvı kenardan önce çekildi; oradaki toprağın kenarı daha düzdür.
+![On harita](haritalar/on-harita.webp)
+
+`karakterler/` içindeki `suru-*` ve `guc-*` resimleri ile `sivi-guc`, `kamera-*` ve `tuslari-yerlestir` haritalar yenilenmeden önce çekildi; anlattıkları şey değişmedi.
 
 ## Görünümü değiştirmek için nereye bakmalı
 
@@ -62,13 +66,14 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 | Şişe, tıpa, koloni, göz kırpma | `sise.js` (`NET`, `plan`, `blow`) |
 | Ana ekrandaki güç gösterileri | `guc.js` |
 | Ana ekran, mod ve harita, profil, ayarlar, sekmelerin renkleri | `index.html`, `ana.js`, `lobi.css` |
-| Dört sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
+| Beş sekme ve Karakterler | `sekmeler.js`, `lobi.css`; sayıları `ilerleme.js` ve `veri.js` |
 | Tabak, beyaz sayfa, düğmeler, tur ekranı, kartlar | `index.html`, `stil.css` |
 | Yarış çubuğu, mini harita, saat | `gosterge.js` |
 | Kamera açıları | `oyun.js` (`ANGLE`, `HIGH`, `camera`), `cizim.js` (`aim`), seçim kartı `index.html` ve `stil.css` (`#bakis`) |
 | Yön kolu, tuşların yeri | `tuslar.js` (kolun çizimi: `cizim.js`, `stick`) |
 | Tur sonu sayfası ve resmi | `sonuc.js`, `stil.css` |
 | Duraklatma sayfası | `index.html`, `stil.css` (`#ara`) |
+| Mod ve harita sayfasının canlı dünyası | `oyun.js` (`preview`, `stage`), kıyısı `sivi.js` (`land`) |
 | Güç ikonları | `oyun.js`, `ICON` |
 | Evrim resimleri | `resim/evrimler.webp` (12 kare, `EVOS` sırasıyla), `stil.css` (`#cards i`) |
 | Karakter resimleri ve renkleri, logo | `resim/` |
@@ -83,8 +88,9 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 - Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
 - Sıralamadaki rakipler bilgisayardır. Gerçek oyuncuların tablosu ve aynı anda birlikte oynamak için sunucu gerekir; bugün arkadaşla yalnızca kodla düello yapılır.
 - İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
-- 3v3 ve müzik henüz yok, yerleri "Yakında" der.
-- Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi.
+- Müzik henüz yok, yeri "Yakında" der.
+- 3v3'te takım arkadaşlarını da bilgisayar yönetir.
+- Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi. Mağazadaki dört karakter bu oyun için kodla modellenip çizildi, paketten gelmez.
 - Turdaki liderler tek pozlu resimdir: sallanır, esner, eğilir, ama göz kırpmaz. Ana ekranda göz kırpar ve parçaları oynar, yüz ifadesi orada da değişmez.
 - Gerçek telefonda akıcılık ölçülmedi.
 - Metinler yalnızca Türkçe. Ana oyuna alınırsa `AGENTS.md` içindeki 6 dil, kayıt ve akıcılık kuralları uygulanmalı.

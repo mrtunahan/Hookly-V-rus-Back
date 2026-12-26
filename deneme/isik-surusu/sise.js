@@ -1,4 +1,4 @@
-// Germ Gang: the stage of the home screen. A germ swims in a corked flask. When it is chosen the cork flies, its virus divides and spreads germ by germ over the whole page,
+// Germ Gang: the stage of the home screen and of the shop. A germ swims in a corked flask. When it is chosen the cork flies, its virus divides and spreads germ by germ over the whole page,
 // the germ squeezes out through the neck, and once it is out it shows its own power (guc.js). One WebGL 2 canvas lies under the buttons and holds all of it.
 // The picture of a germ is alive: it lies on a net whose points move (wings, fins, hair, tentacles), and its lids close. Where nothing may move, the open flask with the germ beside it is drawn once.
 'use strict';
@@ -15,7 +15,11 @@ const NET = [
   { eyes:[.403, .43, .1, .1, 0, 0, 0, 0], parts:[[.56, .1, .19, .55, .27, 1, 1.5], [.5, .92, .32, .5, .6, 2, 1]] },
   { eyes:[.39, .486, .09, .088, .657, .436, .069, .08], parts:[[.7, .15, .27, .46, .27, 1, .9]] },
   { eyes:[.43, .456, .089, .096, .667, .42, .07, .084], parts:[[.46, .13, .25, .5, .29, 1, .7], [.5, .95, .34, .5, .7, 2, 1.3], [.72, .1, .1, .6, .2, 1, 1.4]] },
-  { eyes:[.42, .432, .09, .086, .704, .395, .067, .082], parts:[[.1, .33, .17, .25, .37, 0, 1], [.89, .32, .17, .79, .35, 0, -1], [.5, .72, .1, .5, .7, 1, .1]] }];
+  { eyes:[.42, .432, .09, .086, .704, .395, .067, .082], parts:[[.1, .33, .17, .25, .37, 0, 1], [.89, .32, .17, .79, .35, 0, -1], [.5, .72, .1, .5, .7, 1, .1]] },
+  { eyes:[.43, .506, .088, .092, .654, .5, .065, .084], parts:[[.5, .17, .27, .5, .33, 1, .4], [.63, .9, .18, .6, .74, 1, -1.7], [.1, .6, .14, .23, .6, 0, .45], [.9, .6, .13, .77, .6, 0, -.45], [.83, .37, .1, .74, .42, 0, -.3], [.15, .37, .1, .25, .42, 0, .3]] },
+  { eyes:[.436, .535, .088, .09, .664, .525, .068, .082], parts:[[.52, .1, .19, .51, .21, 1, 1.7], [.1, .52, .18, .27, .52, 0, .32], [.92, .52, .18, .75, .52, 0, -.32]] },
+  { eyes:[.424, .525, .09, .094, .652, .512, .068, .088], parts:[[.52, .24, .4, .5, .48, 1, .45], [.1, .63, .14, .24, .62, 0, .5], [.9, .63, .14, .76, .6, 0, -.5]] },
+  { eyes:[.424, .526, .1, .1, .65, .518, .068, .084], parts:[[.31, .14, .18, .37, .32, 1, 1.7], [.71, .14, .18, .64, .32, 1, -1.7], [.09, .42, .14, .22, .47, 0, .7], [.91, .4, .14, .78, .44, 0, -.7]] }];
 
 /* ---------- drawing: small shapes by the hundred, the germ on its net, and the glass with its liquid ---------- */
 const V0 = `#version 300 es
@@ -37,6 +41,7 @@ void main(){ float r=length(q), w=1.1/min(H.x,H.y), a=0.; vec3 col=C.rgb; int k=
   else if(k==7){ float x=q.x*.5+.5; a=smoothstep(1.,.7,abs(q.y)/max(.02,pow(x,.7)*sqrt(max(0.,1.-pow(max(0.,x-.86)/.14,2.)))))*smoothstep(0.,.55,x); col=mix(col,E.rgb,x*x); }  // tail: thin behind, round in front
   else if(k==8){ float g=atan(q.y,q.x)+K.z; a=smoothstep(.1,.5,cos(g*K.y))*pow(max(0.,1.-r),1.3)*smoothstep(.12,.3,r); } // rays
   else if(k==9){ float t=max(.09,1.4*w); a=smoothstep(w,-w,abs(r-.88)-t*.5)*.9+smoothstep(w,-w,length(q+vec2(.36,.36))-.17)+smoothstep(1.,.2,r)*.12; } // bubble
+  else if(k==11){ float x=q.x, y=abs(q.y), m=x<.25?mix(K.y,1.,(x+1.)/1.25):(1.-x)/.75; a=smoothstep(w,-w,(y-m*.96)*.8)*smoothstep(-1.,-1.+w*2.,x); col=mix(col,E.rgb,smoothstep(-w,w,q.y)*E.a); col=mix(col,vec3(1.),smoothstep(w*2.,-w*2.,abs(q.y+m*.5)-.07)*step(abs(x-.05),.45)*K.z); } // shard: a crystal or a thorn, its tip to the right
   else { float d=r-.95; a=smoothstep(w,-w,d); col=mix(col,E.rgb,smoothstep(-.1,.9,q.y*.7+q.x*.25)*.5); col=mix(col,vec3(1.),smoothstep(w,-w,length((q+vec2(.34,.4))*vec2(1.,1.35))-.2)*.85); } // drop
   a=min(a,1.)*C.a; o=vec4(col*a,a); }`;
 const V1 = `#version 300 es
@@ -132,7 +137,7 @@ const REST = () => ({ x:U.x, y:U.y - U.h + U.g * .53, size:U.g }); // where the 
 const SMALL = .64; // the open flask
 
 /* ---------- what happens: closed, change, pop, power, free ---------- */
-let who = { spirit:0, skin:0, url:'', look:0 }, next = null, C = null, mode = 'closed', clock = 0, born = 9, T = 7, show = null, popped = false;
+let soon = 0, who = { spirit:0, skin:0, url:'', look:0 }, next = null, C = null, mode = 'closed', clock = 0, born = 9, T = 7, show = null, popped = false;
 const tones = look => { const [d0, d1, d2, hi, lamp] = TONE[look].map(rgb); return { ink:d0, deep:blend(d2, d1, .55), main:d2, mid:blend(d2, W3, .42), pale:blend(d2, W3, .7), light:hi, glow:lamp }; };
 const file = (s, skin) => `resim/${SPIRITS[s].pic}${['', '-gece', '-cimen'][skin]}.webp`;
 function be(w){ who = w; C = tones(w.look); if (ok){ blow(C); pic(w.url); } }
@@ -142,7 +147,7 @@ function swim(){ const [x, y] = inside(9 * Math.sin(T * .8), 146 + 5 * Math.sin(
 const stood = k => Object.assign(F, { x:U.x, y:U.y, k, turn:-.05, see:1, tip:0, swell:2.6, level:k < 1 ? 168 : 92 });
 let fizz = 0; function bubbles(dt, f){ if ((fizz -= dt * f) > 0) return; fizz = rand(.5, .2); const k = U.b * F.k, [x, y] = inside(rand(66, -66), rand(214, 190)), [, top] = inside(0, F.level + 6); if (y < top) return; bit(9, x, y, rand(8, -8), -rand(70, 40) * k, rand(5.5, 2) * k, (y - top) / (55 * k), W3, { al:.85, glass:true }); }
 function step(dt){ clock += dt; if ((blink -= dt) < 0) blink = rand(4.6, 1.8); shut = blink < .16 ? Math.sin(blink / .16 * Math.PI) : 0; field.al = 1; field.pull = 0;
-  if (mode === 'closed'){ stood(1); const w = clock % 4.5; if (w > 3.7){ const a = Math.sin((w - 3.7) / .8 * Math.PI); F.turn += Math.sin(clock * 34) * .035 * a; F.tip = Math.sin(clock * 17) * .05 * a; F.lift = 3 * a * Math.abs(Math.sin(clock * 21)); } else F.lift = 0; swim(); bubbles(dt, 1); }
+  if (mode === 'closed'){ if (soon > 0 && (soon -= dt) <= 0){ if (pic(who.url)){ mode = 'pop'; clock = 0; } else soon = .1; } stood(1); const w = clock % 4.5; if (w > 3.7){ const a = Math.sin((w - 3.7) / .8 * Math.PI); F.turn += Math.sin(clock * 34) * .035 * a; F.tip = Math.sin(clock * 17) * .05 * a; F.lift = 3 * a * Math.abs(Math.sin(clock * 21)); } else F.lift = 0; swim(); bubbles(dt, 1); }
   else if (mode === 'change'){ // the old one steps back, the flask of the chosen one takes its place
     if (next){ const q = seg(clock, 0, .2), out_ = popped; if (out_){ stood(SMALL); rest(); G.size *= 1 - .92 * q ** 2; const [x, y] = mouth(0); G.x = mix(G.x, x, q); G.y = mix(G.y, y, q ** 2); } else { stood(1); swim(); G.size *= 1 - q; } F.k *= 1 - q ** 2 * .995; if (q >= 1){ be(next); next = null; popped = false; clock = 0; F.cork = null; bits = bits.filter(b => !b.glass); } }
     if (!next){ stood(1); const q = back(cap(clock / .34), 2.2); F.k = Math.max(.01, q); F.lift = 0; F.swell = 2.6 + 6 * (1 - seg(clock, .2, .8)); swim(); if (clock > .3 && (pic(who.url) || clock > 4)){ mode = 'pop'; clock = 0; } } }
@@ -157,7 +162,7 @@ function pop(dt){ const t = clock, a = seg(t, 0, .42), o = t - .46; stood(1); F.
   const e = seg(o, .06, .46), r = REST(), k = U.b * F.k; if (e < 1){ const y = mix(146, -62, e ** 1.7), n = Math.exp(-(((y - 22) / 62) ** 2)), [x, Y] = inside(0, y); Object.assign(G, { x, y:Y, size:166 * k, turn:F.turn, sx:mix(1, .36, n), sy:mix(1.04, 1.42, n), lean:0, bend:0, flap:2.4, sway:2, wob:.02, lids:n > .4 ? 1 : 0, gone:0, see:1, tint:0 }); if (n > .3) splash(...mouth(0), 1, 420 * U.u, [C.mid, C.pale], { size:0 }); }
   else { const q = seg(o, .46, 1.02), b = back(q, 1.9), [x, Y] = inside(0, -62), w = Math.exp(-q * 4) * Math.sin(q * 15); rest(1 - q); G.x = mix(x, r.x, soft(q)); G.y = mix(Y, G.y, out(q)) - Math.sin(q * Math.PI) * 34 * U.u; G.size = mix(166 * U.b * mix(1, SMALL, soft(seg(.46, .08, .62))), r.size, b); G.sx *= 1 + .16 * w; G.sy *= 1 - .16 * w; G.flap = 1 + 2 * (1 - q); G.sway = 1 + 2 * (1 - q); G.lids = q < .25 ? 1 - q * 4 : 0; }
   G.front = e >= .82; if (o > 1.12){ mode = 'free'; clock = 0; power(); } }
-function power(){ if (!ok || quiet() || mode !== 'free' || show || typeof Guc === 'undefined') return; show = { t:0, act:Guc[who.spirit], s:{} }; me.power(); me.sound('guc'); wake(); }
+function power(){ if (!ok || quiet() || mode !== 'free' || show || typeof Guc === 'undefined') return; show = { t:0, act:Guc[who.spirit], s:{} }; me.power(); me.sound('guc', SPIRITS[who.spirit].id); wake(); }
 
 function render(){ gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(...PAPER, 1); gl.clear(gl.COLOR_BUFFER_BIT); if (show && show.deep){ show.deep(); flush(); } colony(); if (show && show.under) show.under(); const at = seat(), k = at[2], in_ = mode === 'closed' || mode === 'change' && !popped || mode === 'pop' && !G.front;
   if (F.k > .02){ put(0, F.x, F.y + 3 * k, 108 * k, 13 * k, 0, .8, 0, C.ink, .2, C.ink, 1); if (F.cork && F.cork.lies) put(0, F.cork.x, F.cork.floor + 31 * SMALL * U.b, 40 * SMALL * U.b, 7 * SMALL * U.b, 0, .8, 0, C.ink, .2, C.ink, 1); flush(); liquid(false, at); small3(at); for (const b of bits) if (b.glass) put(9, b.x, b.y, b.size, b.size, 0, 1, 0, W3, b.al * (1 - seg(b.t / b.life, .9, 1)), W3, 1); if (in_) germ(); flush(); liquid(true, at); pane(glass.front, BOX, at); if (!popped){ const s = Math.sin(at[3]), c = Math.cos(at[3]), l = (F.lift || 0) * k; pane(glass.cork, CORK, [at[0] + l * s, at[1] - l * c, k, at[3]]); } if (F.cork) pane(glass.cork, CORK.map((v, i) => i === 1 ? -27 : v), [F.cork.x, F.cork.y, U.b * F.k, F.cork.turn]); }
@@ -166,12 +171,13 @@ const drawBits = front => { const keep = bits; bits = keep.filter(b => !b.glass)
 // three little ones share the flask
 function small3(){ const k = U.b * F.k, low = popped ? 212 : 200; for (const [x, y, z, p] of [[-44, 0, 13, 0], [2, 10, 16, 2], [44, -2, 11, 4]]){ const [a, b] = inside(x + 4 * Math.sin(T * .9 + p), low + y + 3 * Math.sin(T * 1.4 + p)); put(3, a, b, z * 1.25 * k, z * 1.25 * k, 0, 8, T * .3 + p, C.pale, 1, C.ink, 1); } }
 
-/* ---------- places, clock and who asks ---------- */
+/* ---------- places, clock and who asks. In the shop (sekmeler.js) the stage stands on that page ---------- */
+const inShop = () => !$('sayfa').hidden && $('sayfa').dataset.sayfa === 'magaza' && !!$('dukkan');
 let going = false, last = 0, drawn = 0, touched = 0, still = '', slow = 0, seen = 0;
-function measure(){ const box = $('buyuk').getBoundingClientRect(); if (!box.width || !box.height) return false; const w = innerWidth, h = innerHeight, s = Math.min(devicePixelRatio || 1, 2) * fit, key = [w, h, s, box.left, box.top, box.width, box.height].map(Math.round).join(); if (key === U.key) return true; vw = w; vh = h; S = s; const W = Math.round(w * s), H = Math.round(h * s); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+function measure(){ const shop = inShop(), box = $(shop ? 'dukkan' : 'buyuk').getBoundingClientRect(); if (!box.width || !box.height) return false; const w = innerWidth, h = innerHeight, s = Math.min(devicePixelRatio || 1, 2) * fit, key = shop + [w, h, s, box.left, box.top, box.width, box.height].map(Math.round).join(); if (key === U.key) return true; vw = w; vh = h; S = s; const W = Math.round(w * s), H = Math.round(h * s); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
   Object.assign(U, { key, x:box.left + box.width / 2, y:box.bottom - 8, w:box.width, h:box.height, u:cap(Math.min(w, h) / 390, .8, 1.7), b:Math.min(box.width / 214, (box.height - 10) / 274) }); U.g = Math.min(box.width * .98, (box.height - 8) * .74); if (C) blow(C); F.cork = null;
-  const hold = [...document.querySelectorAll('#ad,#logo svg,#etiket')].map(e => { const r = e.getBoundingClientRect(), c = document.createRange(); let q = r; if (e.id === 'etiket'){ c.selectNodeContents(e); q = c.getBoundingClientRect(); const k = Math.max(q.width, 9 * 16) / 2, m = q.left + q.width / 2; return [m - k - 6, q.top - 5, m + k + 6, q.bottom + 5]; } return [q.left + 2, q.top + 2, q.right - 2, q.bottom - 2]; }); stood(popped ? SMALL : 1); homes = plan(hold); olds = []; nodes = popped ? homes.map((o, i) => seed(o, i, true)) : []; born = popped ? 9 : 0; still = ''; return true; }
-const seenHome = () => !$('ana').hidden && $('sayfa').hidden && $('kur').hidden;
+  const hold = [...document.querySelectorAll(shop ? '#sayfa .tut' : '#ad,#logo svg,#etiket')].map(e => { const r = e.getBoundingClientRect(), c = document.createRange(); let q = r; if (e.id === 'etiket' || e.classList.contains('satilan')){ c.selectNodeContents(e); q = c.getBoundingClientRect(); const k = Math.max(q.width, 9 * 16) / 2, m = q.left + q.width / 2; return [m - k - 6, q.top - 5, m + k + 6, q.bottom + 5]; } return [q.left + 2, q.top + 2, q.right - 2, q.bottom - 2]; }); stood(popped ? SMALL : 1); homes = plan(hold); olds = []; nodes = popped ? homes.map((o, i) => seed(o, i, true)) : []; born = popped ? 9 : 0; still = ''; return true; }
+const seenHome = () => !$('ana').hidden && $('kur').hidden && ($('sayfa').hidden || inShop());
 function wake(){ touched = performance.now(); if (going || !ok || !who.url) return; going = true; last = touched; requestAnimationFrame(tick); }
 function tick(t){ const on = ok && seenHome(); cv.hidden = !on; if (!on || document.hidden){ going = false; return; } if (!measure()){ going = false; return; } root.classList.add('siseli'); const real = Math.max(0, t - last) / 1000, dt = Math.min(.034, real); last = t;
   if (quiet()){ settle(); const key = U.key + who.url + !!pic(who.url) + mode; if (key !== still){ still = key; render(); } going = false; return; } requestAnimationFrame(tick); const busy = mode === 'change' || mode === 'pop' || show || born < 2.6 || bits.length > 12 || F.cork && !F.cork.lies;
@@ -181,15 +187,17 @@ function pace(real){ slow += Math.min(real, .1); if (++seen < 40) return; const 
 function settle(){ bits = []; show = null; next = null; F.cork = null; F.lift = 0; if (mode !== 'closed'){ mode = 'free'; popped = true; } stood(popped ? SMALL : 1); if (popped){ rest(1); olds = []; nodes = homes.map((o, i) => seed(o, i, true)); born = 9; } else swim(); G.lids = shut = 0; field.al = 1; field.pull = 0; }
 function fresh(){ U.key = ''; still = ''; if (who.url && ok) be(who); wake(); }
 addEventListener('resize', () => { still = ''; wake(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); if (document.fonts) document.fonts.ready.then(() => { U.key = ''; still = ''; wake(); });
-addEventListener('pointerdown', () => { if (going) touched = performance.now(); else wake(); }, true); new MutationObserver(wake).observe($('ana'), { subtree:true, attributes:true, attributeFilter:['hidden'] }); calm.addEventListener('change', () => { still = ''; wake(); });
+addEventListener('pointerdown', () => { if (going) touched = performance.now(); else wake(); }, true); new MutationObserver(wake).observe($('ana'), { subtree:true, attributes:true, attributeFilter:['hidden', 'data-sayfa'] }); calm.addEventListener('change', () => { still = ''; wake(); });
 
 const me = { sound(){}, power(){}, wake,
   // the germ of the player as it is, without a story (page opened, new colour in the workshop, chosen on another page)
-  dress(spirit, skin, look){ const w = make(spirit, skin, look); if (next || w.url !== who.url || !C){ const other = who.url && w.spirit !== who.spirit; next = null; show = null; be(w); if (other || mode === 'change'){ mode = popped || other ? 'free' : 'closed'; popped = mode === 'free'; F.cork = null; } if (popped){ olds = []; nodes = homes.map((o, i) => seed(o, i, true)); born = 9; } } still = ''; wake(); },
+  dress(spirit, skin, look){ soon = 0; const w = make(spirit, skin, look); if (next || w.url !== who.url || !C){ const other = who.url && w.spirit !== who.spirit; next = null; show = null; be(w); if (other || mode === 'change'){ mode = popped || other ? 'free' : 'closed'; popped = mode === 'free'; F.cork = null; } if (popped){ olds = []; nodes = homes.map((o, i) => seed(o, i, true)); born = 9; } } still = ''; wake(); },
   // chosen: its flask comes and is opened
-  choose(spirit, skin, look){ const w = make(spirit, skin, look); if (ok) pic(w.url); show = null; field.pull = 0; field.hot = null; for (const n of nodes) n.lit = 0; if (!ok || quiet()){ be(w); mode = 'free'; popped = true; still = ''; return wake(); } next = w; mode = 'change'; clock = 0; wake(); },
+  choose(spirit, skin, look){ soon = 0; const w = make(spirit, skin, look); if (ok) pic(w.url); show = null; field.pull = 0; field.hot = null; for (const n of nodes) n.lit = 0; if (!ok || quiet()){ be(w); mode = 'free'; popped = true; still = ''; return wake(); } next = w; mode = 'change'; clock = 0; wake(); },
+  // a page with a stage of its own is opened: the flask stands there corked, and opens by itself a moment later
+  enter(spirit, skin, look){ const w = make(spirit, skin, look); next = null; show = null; field.pull = 0; field.hot = null; F.cork = null; bits = []; olds = []; nodes = []; mode = 'closed'; popped = false; clock = 0; soon = .75; be(w); if (quiet()){ mode = 'free'; popped = true; } still = ''; wake(); },
   // the flask or the germ itself is touched
-  touch(){ if (mode === 'closed'){ if (quiet()){ mode = 'free'; popped = true; still = ''; } else { mode = 'pop'; clock = 0; } wake(); } else power(); },
+  touch(){ soon = 0; if (mode === 'closed'){ if (quiet()){ mode = 'free'; popped = true; still = ''; } else { mode = 'pop'; clock = 0; } wake(); } else power(); },
   get open(){ return popped || mode !== 'closed'; }, get mode(){ return show ? 'power' : mode; }, get ok(){ return ok; }, get time(){ return show ? show.t : clock; },
   // for guc.js
   G, F, U, field, put, flush, bit, splash, push, spot, rest, REST, inside, nodes:() => nodes, colours:() => C, size:() => [vw, vh], now:() => T, me:() => show, tools:{ cap, mix, seg, soft, out, back, rand, blend, W3 } };
