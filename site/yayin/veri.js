@@ -131,6 +131,7 @@ const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 100, .4], ['Koloni', 300, 200
 // the road of the ranks: three steps in every rank, one for the legend. A step can be lost again, a rank only when a season ends. r: the rank, adim: the step, kupa: where it lies, gem and madde: what it brings the first time it is reached in a season
 const ARA = [[30, 20, 60, 1], [165, 40, 230, 1], [420, 80, 560, 2], [930, 150, 1160, 2]], YOL = RANKS.flatMap(([, from, gem], r) => [{ r, adim:0, kupa:from, gem, madde:r && r + 1 }, ...(ARA[r] ? [{ r, adim:1, kupa:ARA[r][0], gem:ARA[r][1], madde:0 }, { r, adim:2, kupa:ARA[r][2], gem:0, madde:ARA[r][3] }] : [])]);
 const ACAR = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4]; // the rank that wakes a world, in the order of MAPS. A world once awake stays awake
+const YILDIZ = { kupa:200, gem:50 }; // beyond the legend: a star for every so many cups, without end. A star is never lost again within its season, and pays its gems when the season ends
 const SEZON = [50, 100, 200, 300, 500], AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']; // a season is a month: gems for the rank it ends with, then everybody goes on one rank lower
 const WEEKLY = [300, 200, 120, 60, 60, 30, 30, 30, 30];    // gems for the place in the weekly table
 // the laboratory. Five substances: the short name of the game and what it is in a real virus. renk: deep, main, light. art: the picture in a box of 40 (path, fill, line, width; 0 the dark line, 1 main, 2 light, 3 deep, 4 white)
