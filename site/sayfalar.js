@@ -14,7 +14,7 @@ ${dizi('Karakterlerin, iksirin, maddelerin, kupaların, canların ve görevlerin
 <h2>Sitenin sunucusu</h2>
 <p>Sayfa açılırken tarayıcın, her sitede olduğu gibi, IP adresini ve tarayıcı türünü sitenin barındırıldığı sunucuya iletir. Barındırma şirketi bunları güvenlik için kısa süreli kayıtlarda tutabilir. Biz bu kayıtları oyuncuları tanımak ya da reklam için kullanmayız.</p>
 <h2>Reklam ve satın alma</h2>
-<p>Bu sürümde reklam ağı ve ödeme yoktur. Oyundaki fiyatlar örnektir, para alınmaz. İleride eklenirse önce bu sayfa yenilenir.</p>
+<p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>
 <h2>Düello kodları</h2>
 <p>Arkadaşına gönderdiğin kodda harita, karakter ve turun sonucu vardır. Adın yoktur. Kodu yalnızca sen gönderirsen başkasına gider.</p>
 <h2>Çocuklar</h2>
@@ -36,7 +36,7 @@ ${dizi('Your characters, elixir, substances, cups, lives and tasks', 'The player
 <h2>The web server</h2>
 <p>As on any website, your browser sends its IP address and browser type to the server that hosts the page. The hosting company may keep these in short-term logs for security. We do not use them to identify players or for advertising.</p>
 <h2>Ads and purchases</h2>
-<p>This version has no ad network and no payments. Prices shown in the game are examples and no money is taken. If this changes, this page will be updated first.</p>
+<p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>
 <h2>Duel codes</h2>
 <p>A code you send to a friend contains the map, the character and the result of the round. It does not contain your name. It only reaches someone else if you send it.</p>
 <h2>Children</h2>
@@ -67,7 +67,7 @@ ${dizi('Your characters, elixir, substances, cups, lives and tasks', 'The player
 <h2>Bilgisayarda nasıl oynanır?</h2>
 <p>Ok tuşları ya da WASD ile yürü. Boşluk gücünü kullanır, E sürüyü böler, 1, 2 ve 3 evrim seçer, M haritayı kapatır, P duraklatır.</p>
 <h2>Satın alma ve reklam</h2>
-<p>Bu sürümde para alınmaz. Fiyatlar örnektir.</p>` },
+<p>Bu sürümde para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor.</p>` },
 
   support:{ dil:'en', es:'destek', renk:'lumen', resim:'lumen', baslik:'Support', tanim:'Common questions about Germ Gang and how to reach us.', govde:`
 <p class="kisa">If your question is not answered below, write to us. Tell us your phone model, your browser and what happened, and we can find it faster.</p>
@@ -90,7 +90,7 @@ ${dizi('Your characters, elixir, substances, cups, lives and tasks', 'The player
 <h2>How do I play on a computer?</h2>
 <p>Move with the arrow keys or WASD. Space uses your power, E splits the swarm, 1, 2 and 3 choose an evolution, M closes the map, P pauses.</p>
 <h2>Purchases and ads</h2>
-<p>No money is taken in this version. Prices are examples.</p>` },
+<p>No money is taken in this version. Items marked “Yakında” (coming soon) are not on sale yet.</p>` },
 
   yok:{ dil:'tr', renk:'sipir', resim:'sipir', baslik:'Burada bir şey yok', tanim:'Aradığın sayfa bulunamadı.', govde:`
 <p class="kisa">Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p>

@@ -29,9 +29,11 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `jole.js` | Sıvı parçalar: parmağın altında esneyen ve damlayan ana düğme, oyunu başlatan canlı virüs düğmesi, bir seçenekten ötekine akan seçim damlası, basılınca jöle gibi sallanan düğmeler |
 | `logo.js` | Ana ekranın ve bütün sekmelerin tepesinden eşit derinlikte sarkan sıvı, ana ekranda içindeki canlı logo |
 | `can.js` | Tepedeki kalp ve "Canların" penceresi |
-| `kasa.js` | Yayınlanan oyunda reklamın ve ödemenin bağlanacağı iki yer (`Kasa.ad`, `Kasa.pay`); bu denemede örnek pencereler |
-| `raflar.js` | Mağazanın desen, madde ve iksir rafları |
-| `desen.js` | Beş desenin tek çizimi: mağazada, turda ve tur sonunda aynı desen |
+| `kasa.js` | Reklamın, ödemenin, mağaza fiyatlarının, geri yüklemenin ve ölçümün bağlandığı yerler; bu denemede örnek pencereler |
+| `kopru.js` | Uygulamanın içinde `kasa.js`'i AdMob'a ve RevenueCat'e bağlayan köprü. Kimlikler boşken hiçbir şey yapmaz |
+| `premium.js` | Premium: hediyenin başı ve sonu, simgeleri |
+| `raflar.js` | Mağazanın desen, madde ve paket rafları (iksir, Premium, Başlangıç paketi, Reklamsız) |
+| `desen.js` | On altı desenin tek çizimi: mağazada, turda ve tur sonunda aynı desen |
 | `sezon.js` | Sıralama sekmesindeki sezon yolu: iki yanlı DNA sarmalı, uçan ödüller, Sezon Kartı |
 | `rulo.js` | Ana ekrandaki boya rulosu düğmesi ve onunla başlayan geçiş: büyük rulo ekranı virüslü boyayla kaplar, boya mikrop biçimli deliklerle açılır |
 | `taban.js` | Alttaki beş sekmenin yan yana akan beş sıvısı ve simgelerin içindeki sıvı |
@@ -83,9 +85,12 @@ Sahne tek bir WebGL 2 tuvalidir (`#koloni`, `sise.js`): sayfanın öğeleri kıp
 **Mağaza:** Dört rafı vardır, tepedeki dört simgeyle değişir; iksir sayısı sağ üsttedir.
 
 - **Karakterler:** Dört karakter yalnızca iksirle satılır. Sayfa giriş ekranının aynısıdır: karakter şişede gelir, tıpa kendiliğinden fırlar, karakter çıkar ve gücünü gösterir. Adın altında dört özelliğin tüpleri durur; birine dokununca ne işe yaradığı yazar. Alınan karakter ana ekrana, Atölye'ye ve profil resimlerine eklenir.
-- **Desenler** (`DESENLER`): Puantiye (400), Yıldız tozu (600), Kabarcık (600), Zebra (900). Boyadığın her yer bu desenle kaplanır; turda, tur sonundaki dünyada ve bütün karakterlerinde aynıdır. Beşincisi Petek satılmaz, Sezon Kartı'nın son ödülüdür. Turda desen zeminin çizimine tek bir doku olarak girer, ölçülebilir bir yavaşlama yapmaz.
+- **Desenler** (`DESENLER`): Puantiye (400), Yıldız tozu (600), Kabarcık (600), Zebra (900). Boyadığın her yer bu desenle kaplanır; turda, tur sonundaki dünyada ve bütün karakterlerinde aynıdır. Kalan on ikisi satılmaz: her biri bir ayın Sezon Kartı'na aittir (`AYDESEN`). Turda desen zeminin çizimine tek bir doku olarak girer, ölçülebilir bir yavaşlama yapmaz.
 - **Maddeler:** Biri 60 iksir (`GRAM`). En az olan madde önde durur. Altında günün hediyesi vardır: reklam izleyince en az olan maddeden bir tane, günde bir kez.
-- **İksir:** Üç şişe (`PAKET`: 500, 1.500, 4.000 iksir); ilk alınan iki kat doludur (`ILKKAT`). Altında Reklamsız: ödüller reklam izlemeden gelir. Fiyatlar örnektir.
+- **İksir ve paketler:** Üç şişe (`PAKET`: 500, 1.500, 4.000 iksir); yalnızca küçük şişe, o da ilk alımda iki kat doludur (`ILKKAT`). Yanında üç paket durur:
+  - *Premium* (`PREMIUM`): 30 gün sınırsız can, turlar arasında reklamsız oyun ve izlemeden gelen ödüller. Kendiliğinden yenilenmez; süresi dolmadan alınan yenisi üstüne eklenir.
+  - *Başlangıç paketi* (`BASLA`): Diken, Yıldız tozu deseni ve 24 saat sınırsız can. Bir kez alınır, sonra raftan kalkar; Diken'i zaten olan oyuncuya gösterilmez. Desen önceden alınmışsa yerine iksir gelir (`YERINE`).
+  - *Reklamsız:* yalnızca turlar arasındaki zorunlu reklamı kalıcı olarak kaldırır.
 
 Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, parayla alınan hiçbir şey güç vermez.
 
@@ -98,7 +103,7 @@ Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, 
 - **Sezon:** Her ayın birinde yeni sezon başlar. O ay oynadıysan rütbenin ödülünü alır (`SEZON`: 50, 100, 200, 300, 500 iksir), yola bir rütbe aşağıdan devam edersin. Hiç oynanmayan ay bir şey değiştirmez.
 - **Haber:** Tur sonunda yeni rütbe ya da basamak bir düğmedir, dokununca yolu açar. Görülmemiş rütbe ve alınmamış sezon ödülü sekmede kırmızı nokta yakar.
 
-**Sezon:** Sıralama'nın ikinci sayfası, her ay yeniden başlayan 30 bağlık bir DNA sarmalıdır (`sezon.js`, ödülleri `veri.js`, `BAG`). Etkinliklerde biten her iki görev bir bağ açar. Sol yan herkesindir, sağ yan Sezon Kartı'nındır (2,99 $, örnek). Açılan ödül yeşil halkalıdır, dokununca Mağaza ya da Atölye sekmesine uçar. Kart ay ortasında alınırsa geçilen bağların ödülleri de açılır. Ay bitince alınmamış ödüller kendiliğinden gelir. Karakter rengi ya da desen zaten varsa yerine iksir verilir (`YERINE`). Kart iksir, madde, renk ve desen getirir; güç ya da kupa getirmez.
+**Sezon:** Sıralama'nın ikinci sayfası, her ay yeniden başlayan 30 bağlık bir DNA sarmalıdır (`sezon.js`, ödülleri `veri.js`, `BAG`). Etkinliklerde biten her iki görev bir bağ açar. Sol yan herkesindir, sağ yan Sezon Kartı'nındır (2,99 $, örnek). Kartın son bağında o aya özel bir desen vardır: Ocak Kar kristali, Şubat Kalp atışı, Mart Filiz, Nisan Çisenti, Mayıs Papatya, Haziran Güneş, Temmuz Karpuz dilimi, Ağustos Petek, Eylül Zikzak, Ekim Yaprak, Kasım Basil, Aralık Işık zinciri. Ayın son 10 gününde kart satılmaz (`KART`); daha önce de yolun sonuna yetişilemeyecekse düğmenin üstünde en çok kaçıncı bağa ulaşılabileceği yazar. Açılan ödül yeşil halkalıdır, dokununca Mağaza ya da Atölye sekmesine uçar. Kart ay ortasında alınırsa geçilen bağların ödülleri de açılır. Ay bitince alınmamış ödüller kendiliğinden gelir. Karakter rengi ya da desen zaten varsa yerine iksir verilir (`YERINE`). Kart iksir, madde, renk ve desen getirir; güç ya da kupa getirmez.
 - Rütbe giriş ekranında görünmez. Rakipler bilgisayardır; gerçek oyuncular arasında rütbe için sunucu gerekir.
 
 **Çevrimiçi:** Sunucusuz arkadaş düellosu. Harita seçilir, tur oynanır, sonunda 8 harflik kod çıkar. Kodda harita, dünyanın tohumu, karakter ve pay vardır. Arkadaş kodu yazınca aynı haritada, aynı yerleşimle ve aynı başlangıçla oynar; daha çok yer uyandıran kazanır. Onun kodu da sonucu geri getirir. Aynı anda birlikte oynamak için sunucu gerekir, o yoktur.
@@ -114,10 +119,21 @@ Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, 
 
 Her gün üç görev (`TASKS`), her hafta bir kuralı değişik bir harita (`EVENTS`), yılbaşında Yılbaşı Işıkları. Etkinlik turu iki kat iksir ve sıraya göre madde verir (birinciye 3), kupayı değiştirmez. Her görev iksirin yanında bir madde kazandırır.
 
-**Canlar** (`can.js`, kuralı `ilerleme.js`: `lives`, `spend`, `gift`): Tepedeki kalbe basınca "Canların" penceresi açılır; can bitmişken tur başlatılmak istenirse aynı pencere kendiliğinden gelir ve can alınınca "Salgını Başlat" oradan sürer. Telefonun saati geri alınırsa çeyrek saat baştan sayılır. "Baştan başla" canları doldurmaz; parayla alınan Reklamsız ve Sezon Kartı da kalır. Eski kayıtlar 5 canla başlar.
+**Canlar** (`can.js`, kuralı `ilerleme.js`: `lives`, `spend`, `gift`): Tepedeki kalbe basınca "Canların" penceresi açılır; can bitmişken tur başlatılmak istenirse aynı pencere kendiliğinden gelir ve can alınınca "Salgını Başlat" oradan sürer. Telefonun saati geri alınırsa çeyrek saat baştan sayılır. "Baştan başla" canları doldurmaz; parayla alınan Reklamsız ve Sezon Kartı da kalır. Eski kayıtlar 5 canla başlar. "Canın bitti" ekranında üç sınırsız can paketi durur (`UZUN`: 1 saat 100 iksir, 24 saat, 7 gün); can varken pencerede tek satırlık "Sınırsız can" düğmesinin arkasındadır. Süre boyunca tepedeki kalpte ∞ yazar, altında kalan süre işler.
+
+**Premium hediyesi** (`premium.js`): Her oyuncuya bir kez, canı ilk bittiğinde ya da ilk günden sonraki bir gün oyuna döndüğünde verilir; kart bilgisi istenmez. Oyuncuların yarısına 24 saat, yarısına 3 gün düşer (`PREMIUM.hediye`, kurayı kayıt tutar). Süre bitince kaç turda can harcanmadığı, kaç ödülün izlemeden alındığı ve fazladan gelen iksir özetlenir, Premium önerilir; "Ücretsiz devam et" ile oyun olduğu gibi sürer.
+
 *Web sitesi*: `node tools/site.js` oyunu gizlilik ve destek sayfalarıyla birlikte sunucuya konacak hâle getirir, ayrıntısı [`site/README.md`](../../site/README.md) içindedir.
 
-*Reklam ve ödeme* (`kasa.js`): Bu denemede reklam ağı ve mağaza bağlantısı yoktur. Reklamın yerinde 5 saniyelik bir örnek pencere açılır, erken kapatılırsa ödül gelmez; satın almada "Ödeme yeri" yazar ve para alınmaz. Yayınlanan oyunda ikisi buradan bağlanır: `Kasa.ad = ne => odulluReklam()` reklam sonuna kadar izlendiyse, `Kasa.pay = id => magazaOdemesi(id)` ödeme tamamlandıysa `true` verir (`id`: `sise1`, `sise2`, `sise3`, `kart`, `reklamsiz`). Reklamla gelenler: can (günde 10), turun iksirinin iki katı, günün hediyesi. Hiçbir reklam kendiliğinden başlamaz. Sayaçlar `ilerleme.js` içindedir; kayıt telefonda durduğu için sunucusuz sürümde sınırlar kesin değildir.
+*Reklam ve ödeme* (`kasa.js`): Bu denemede reklam ağı ve mağaza bağlantısı yoktur. Ödüllü reklamın yerinde 5 saniyelik bir örnek pencere açılır, erken kapatılırsa ödül gelmez; satın almada "Ödeme yeri" yazar ve para alınmaz. Web sitesinde fiyatların yerinde "Yakında" yazar. Reklamla gelenler: can (günde 10), turun iksirinin iki katı, günün hediyesi.
+
+- **Zorunlu reklam** (`REKLAM`, `Prog.due`): Yalnızca sonuç ekranından çıkarken, ilk üç turdan sonra ve en çok iki turda bir. Oyun açılırken, tur başlarken ve yarıda bırakılan turdan sonra çıkmaz. Premium'da ve Reklamsız'da hiç çıkmaz.
+- **Bağlantı yerleri:** `Kasa.ad(ne)` ödüllü reklam sonuna kadar izlendiyse `true`, gösterilecek reklam yoksa `'yok'`; `Kasa.ara()` tur arası reklam gösterilip kapandıysa `true`; `Kasa.pay(id)` ödendiyse işlem numarası; `Kasa.geri()` hesapta kayıtlı ödemeler; `Kasa.came(liste)` sonradan gelen ödemeler; `Kasa.fiyat` mağazanın yerel para birimiyle yazdığı fiyatlar. Mağaza bağlıysa ekranda yalnızca onun fiyatı durur, gelene kadar "Fiyat geliyor" yazar. `FIYAT` yalnızca bu denemenin örnekleridir.
+- **Köprü** (`kopru.js`): Uygulamada `KIMLIK` doldurulunca çalışır: iki sistemin tur arası ve ödüllü reklam birimleri, RevenueCat'in genel anahtarları. Ürünlerin adı iki mağazada da `germ_` ve `id`'dir: `germ_sise1`, `germ_sise2`, `germ_sise3`, `germ_can24`, `germ_can168`, `germ_premium`, `germ_baslangic`, `germ_reklamsiz`, `germ_kart`. Hepsi tek seferliktir, abonelik yoktur. `cocuk:true` iken reklamlar ailelere uygun ve çocuklara yönelik işaretlenir; kişiselleştirilmiş reklam hiçbir durumda istenmez. Köprü yalnızca taklit bir telefonla denendi, gerçek hesaplarla denenmedi. Reklam ağının ekranı oyunun değildir: tur arası reklamın 5 saniyede kapanması ağın panelinden seçilir.
+- **Satın alımları geri yükle** (Ayarlar): Reklamsız, Başlangıç paketi, süren Premium ve sınırsız can, içinde bulunulan ayın Sezon Kartı geri gelir. İksir şişeleri ve iksirle alınanlar geri gelmez, çünkü ilerleme telefondadır.
+- **Ölçüm** (`Kasa.olcum`): Boştur; hiçbir şey saklanmaz ve gönderilmez. Bir işlev verilirse şu olayları alır: `tur`, `can-bitti`, `reklam` (`odul` ya da `ara`), `hediye`, `hediye-bitti`, `satin` (ilk satın alma işaretli). Her birinde oyuncunun kaçıncı günü olduğu ve hediyesinin süresi vardır. Bağlanmadan önce gizlilik metni (`site/sayfalar.js`) değişmelidir.
+
+Sayaçlar `ilerleme.js` içindedir; kayıt telefonda durduğu için sunucusuz sürümde sınırlar kesin değildir. Satılmayanlar: hız, direnç, kupa, daha güçlü evrim, harita, mod ve rastgele ödül.
 
 **Kayıt:** `isik-ruh`, `isik-harita`, `isik-mod`, `isik-ad`, `isik-yuz`, `isik-harita-kapali` ve ilerlemenin tamamı tek anahtarda: `isik-ilerleme`. Kayıt telefondadır; tarayıcı verisi silinirse gider.
 
