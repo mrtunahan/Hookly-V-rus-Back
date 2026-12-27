@@ -37,7 +37,7 @@ const drop = (x, y, a, b) => `M${n1(x - a * .88)} ${n1(y + a * .47)}a${n1(a)} ${
 
 /* ---------- the mark of a choice: a drop that lets go of the old place, stretches and runs together at the new one ---------- */
 const ROWS = '.raf,.iki,.renkler,.yuzler,#acilar', marks = new Map(); // by name, because the pages are written anew after a tap
-const name = e => { const f = e.closest('#kur,#sayfa,#menu,#perde,#bakis'); return (f ? f.id + (f.dataset.sayfa || '') : '') + '|' + (e.getAttribute('aria-label') || e.id || e.classList[0]); };
+const name = e => { const f = e.closest('#kur,#sayfa,#menu,#perde,#bakis'); return (f ? f.id + (f.dataset.sayfa || '').replace('-raf', '') : '') + '|' + (e.getAttribute('aria-label') || e.id || e.classList[0]); };
 function spot(box){ const b = box.querySelector('[aria-checked=true],[aria-expanded=true]'); if (!b) return null; const o = box.getBoundingClientRect(), r = b.getBoundingClientRect(), rem = parseFloat(getComputedStyle(root).fontSize) || 16; let w = b.offsetWidth, h = b.offsetHeight, R; const x = r.left + r.width / 2 - o.left, y = r.top + r.height / 2 - o.top;
   if (box.matches('.renkler')) w = h = rem * 2 + 12; else if (box.matches('.raf,.yuzler')) w = h = w + 13; else if (box.id === 'acilar') R = rem * 1.2; return { x, y, w, h, r:R || Math.min(w, h) / 2 }; }
 const same = (a, b) => a && b && Math.abs(a.x - b.x) < .6 && Math.abs(a.y - b.y) < .6 && Math.abs(a.w - b.w) < .6 && Math.abs(a.h - b.h) < .6;
@@ -59,7 +59,7 @@ function tick(t){ const dt = Math.min(.04, Math.max(0, t - last) / 1000), hush =
   for (const k of skins.values()){ if (!measure(k)) continue; if (hush){ const s = k.w + '|' + k.h + '|' + k.b.disabled; if (k.still !== s){ k.still = s; draw(k, true); } continue; } const wild = ripple(k, dt); move = move || wild; if (wild || rest || !k.svg.children[0].hasAttribute('d')) draw(k, false); }
   if (rest) drawn = t; root.classList.toggle('canli', awake); if (busy || move || awake) requestAnimationFrame(tick); else going = false; }
 let asked = false; const ask = () => { if (asked) return; asked = true; queueMicrotask(() => { asked = false; look(); }); };
-const eye = new MutationObserver(l => { if (l.some(m => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some(n => !n.classList || !['deri', 'akan'].some(c => n.classList.contains(c))))) ask(); }); for (const id of ['ana', 'end', 'ara', 'bakis', 'duzen', 'ilk']) eye.observe(document.getElementById(id), { subtree:true, childList:true, attributes:true, attributeFilter:['hidden', 'aria-checked', 'aria-expanded', 'disabled'] });
+const eye = new MutationObserver(l => { if (l.some(m => m.type === 'attributes' || [...m.addedNodes, ...m.removedNodes].some(n => !n.classList || !['deri', 'akan'].some(c => n.classList.contains(c))))) ask(); }); for (const id of ['ana', 'perde', 'end', 'ara', 'bakis', 'duzen', 'ilk']) eye.observe(document.getElementById(id), { subtree:true, childList:true, attributes:true, attributeFilter:['hidden', 'aria-checked', 'aria-expanded', 'disabled'] });
 addEventListener('resize', ask); if (document.fonts) document.fonts.ready.then(ask);
 
 // a finger: the skin gives way where it is, everything else is squeezed and swings back

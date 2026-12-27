@@ -57,6 +57,8 @@
   <symbol id="i-kapat" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
   <symbol id="i-ev" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2.500L2 11.500h3V21h5.200v-6h3.600v6H19v-9.500h3z"/></symbol>
   <symbol id="i-onay" viewBox="0 0 24 24"><path stroke-width="3.200" d="M5 12.500l4.800 4.800L19 7.500"/></symbol>
+  <symbol id="i-izle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.500 4.600c0-1.100 1.200-1.800 2.200-1.200l10.400 7.300c.9.600.9 1.900 0 2.500L9.700 20.500c-1 .6-2.200-.1-2.200-1.200z"/></symbol>
+  <symbol id="i-harita" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="#fff"/><path fill="currentColor" stroke="none" d="M4 9c2.500-1 4-3.500 7-3.500S14 8 12.500 9.500 9.500 12 10.500 14 9 18 7 17.500 3 11 4 9zM15 12.500c1.500-1.500 4.500-1.500 5.200.3s-2.200 5.700-4.200 5.700-2.700-4.300-1-6z"/></symbol>
   <symbol id="i-kilit" viewBox="0 0 24 24"><rect x="5" y="10.500" width="14" height="10" rx="3" fill="currentColor"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></symbol>
   <symbol id="i-paylas" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 7.500L12 3l4.500 4.500M5 12.500V18a2.500 2.500 0 0 0 2.500 2.500h9A2.500 2.500 0 0 0 19 18v-5.500"/></symbol>
   <symbol id="i-cark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3h3.400l.5 2.500 1.900 1.100 2.400-.9 1.700 2.900-1.900 1.700v2.400l1.900 1.700-1.700 2.900-2.400-.9-1.900 1.100-.5 2.500h-3.400l-.5-2.500-1.900-1.100-2.400.9-1.700-2.900 1.900-1.700v-2.400L3.800 8.600l1.700-2.900 2.400.9 1.900-1.100z"/></symbol>
@@ -142,8 +144,8 @@
   </div>
 </section>
 
-<section id="perde" hidden role="dialog" aria-modal="true" aria-labelledby="perdeT"><div class="kagit box"></div></section>
 </div>
+<section id="perde" hidden role="dialog" aria-modal="true" aria-labelledby="perdeT"><div class="kagit box"></div></section>
 
 <section id="ara" hidden role="dialog" aria-modal="true" aria-labelledby="araT" aria-describedby="araM"><div class="kagit levha">
   <div class="kap har" id="araP" aria-hidden="true"></div>
@@ -158,9 +160,10 @@
 </div></section>
 
 <section id="end" hidden aria-labelledby="endT"><div class="sf">
-  <div class="sahne"><canvas id="endC" role="img" aria-label="Turun sonunda dünya"></canvas></div>
+  <div class="sahne"><canvas id="endC" role="img" aria-label="Turun sonunda dünya"></canvas><img id="dans" hidden width="512" height="512" alt="" draggable="false"></div>
   <div class="kagit">
     <h2 id="endT"></h2><p id="endS"></p><ul id="endO"></ul>
+    <button class="go dolu" id="katla" hidden><span></span></button>
     <div id="endK" class="satir" hidden></div>
     <ol id="rank"></ol>
     <div class="ayak"><button class="go" id="again"></button><button class="duz" id="change"></button></div>
@@ -175,6 +178,7 @@
 <script src="veri.js"></script>
 <script src="dunya.js"></script>
 <script src="sanat.js"></script>
+<script src="desen.js"></script>
 <script src="cizim.js"></script>
 <script src="gosterge.js"></script>
 <script src="sivi.js"></script>
@@ -187,11 +191,14 @@
 <script src="damar.js"></script>
 <script src="ana.js"></script>
 <script src="ilerleme.js"></script>
+<script src="kasa.js"></script>
 <script src="can.js"></script>
 <script src="lab.js"></script>
 <script src="rutbe.js"></script>
 <script src="etkin.js"></script>
 <script src="ilk.js"></script>
+<script src="raflar.js"></script>
+<script src="sezon.js"></script>
 <script src="sekmeler.js"></script>
 <script src="tuslar.js"></script>
 <script src="sonuc.js"></script>

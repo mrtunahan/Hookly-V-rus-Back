@@ -12,7 +12,7 @@ let deep = 0, thick = 1; const lv = { x:0, v:0 }; // how deep it hangs, where it
 const BODY = [0, 5, .35, .4, [[.04, 9.5, 40, 0], [.125, 6, 17, 2], [.215, 5, 8, 4], [.79, 5, 7, 1], [.9, 7, 15, 3]]], FILMS = [[15, 6, .31, 2.3, [[.085, 7.5, 30, 1], [.3, 5.5, 8, 3], [.71, 6, 11, 5], [.955, 8.5, 26, 2]]], [32, 7, .26, 4.4, [[.16, 8, 19, 2], [.4, 6, 7, 0], [.845, 8, 17, 4]]], [52, 8, .21, 6, [[.06, 9, 15, 5], [.255, 7, 9, 1], [.62, 7, 8, 3], [.915, 9.5, 16, 0]]]];
 
 /* ---------- where it is ---------- */
-const DARK = ['magaza', 'atolye'], room = () => $('#sayfa').hidden ? '' : $('#sayfa').dataset.sayfa || '', dark = () => !room() || DARK.includes(room()), seen = () => !$('#ana').hidden && $('#kur').hidden;
+const DARK = ['magaza', 'magaza-raf', 'atolye'], room = () => $('#sayfa').hidden ? '' : $('#sayfa').dataset.sayfa || '', dark = () => !room() || DARK.includes(room()), seen = () => !$('#ana').hidden && $('#kur').hidden;
 // measures the page; sise.js asks too, before it places the flask and the colony
 function place(){ const was = home; home = !room(); if (!was && home) came = T + .1; const q = home ? '#menu' : '#sayfa', top = $(q + ' .tavan'), row = $(q + ' .tepe'); if (!top || !row) return false; const a = top.getBoundingClientRect(), b = a.width ? a : row.getBoundingClientRect() /* on its side the row alone is the top */, r = $('#logo svg').getBoundingClientRect(); if (!b.width || !r.width) return false; const k = [home, innerWidth, innerHeight, devicePixelRatio, b.bottom, r.left, r.top, r.width].join(); if (k === key) return true;
   const w = innerWidth, first = !key || W !== w || H < 1; key = k; thick = cap(innerHeight / 844, .5, 1.25); deep = b.bottom;

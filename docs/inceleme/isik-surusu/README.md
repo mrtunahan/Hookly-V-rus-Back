@@ -13,7 +13,7 @@ Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü gö
 | Klasör | İçinde |
 |---|---|
 | `haritalar/` | `on-harita`: on haritanın oyundaki resimleri yan yana. Ayrıca her harita için iki kuşbakışı resim: `-harita` (tur sonuna doğru) ve `-uykuda` (sürü geçmemiş hâli) |
-| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi` ve `mod-gecisi` (damardan yeni kaba akan, sonra dünyaya koloni koloni yayılan virüs), `harita-kapali` ve `yatay-844x390-harita-kapali` (turda kapanan harita), `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu, `sekme-5-etkinlikler-adimlar` Işık Sarmalı'nda görevin bitmesi ve ödülün alınması), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `canlar` (tepedeki kalp, canlar penceresi, reklamın yeri), `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda bulunan iksir ve madde, ikisinin tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
+| `arayuz/` | Telefon ekranları (390×844): `ana-ekran-1..5` (açılış, mod ve harita, profil, ayarlar, karakterler), `ana-ekran-sise` (şişenin açılması ve koloninin yayılması), `ana-ekran-gucler` (on karakter ve güç gösterileri), `rulo-gecisi` ("Mod ve harita"ya basınca ekranın boyanması ve açılması), `harita-gecisi` ve `mod-gecisi` (damardan yeni kaba akan, sonra dünyaya koloni koloni yayılan virüs), `harita-kapali` ve `yatay-844x390-harita-kapali` (turda kapanan harita), `sivi-toprak` ve `sivi-guc` (sıvı virüs teması), `sekme-1..5` (sıralama, çevrimiçi, atölye, mağaza, etkinlikler; `sekme-1-siralama-rutben` rütbe yolu, `sekme-1-siralama-sezon` sezon yolu, `sekme-5-etkinlikler-adimlar` Işık Sarmalı'nda görevin bitmesi ve ödülün alınması), `rutbe-yolu` (tur sonunda yeni rütbe, sıvının yükselmesi, sarmalın dönmesi, son hâli ve en üstteki Efsane), `canlar` (tepedeki kalp, canlar penceresi, reklamın yeri), `magaza-raflari` (dört raf), `desenler` (beş desen turda), `sezon-karti` (sezon yolunda ödül almak), `buyume` (karakterin on basamağı), `ana-ekran-2-uyuyan-harita`, `ilk-virus` (ilk açılışta iki virüsten birini seçmek), `laboratuvar-adimlari` (atölyede maddelerin konması, karıştırma, virüsün yayılması ve kilidin açılması), `nadir-madde` (turda bulunan iksir ve madde, ikisinin tur sonunda görünüşü), `oyun-*` (on harita), `evrim-secimi`, `duraklatma`, `tur-sonu`, `tur-sonu-3v3`, `tuslari-yerlestir`, `kamera-secimi`, `kamera-acilari` (dört açı yan yana), `giris-1`, `giris-2`, `giris-3`, `giris-yatay` (giriş filmi). Diğer boyutlar: `kucuk-360x640-*`, `yatay-844x390-*`, `tablet-768x1024-*`, `genis-1280x800-tur-sonu` |
 | `arayuz/ikonlar/` | SVG ikonlar: `guc-*` (10 güç), `dugme-*` (5 düğme). Oyunda rengi `currentColor` belirler |
 | `karakterler/` | `magaza-karakterleri`: mağazadaki dört karakter ve renkleri. `karakterler-tumu`: ilk 6 karakter, altta Gece ve Çimen renkli ikizleri. `suru-*-ucarken`, `suru-*-toplanmis`: sürünün dizilişi. `guc-*`: güç kullanılırken |
 
@@ -50,7 +50,15 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 
 ![Turda harita sola kaydırılınca kapanır, saat, sıra ve evrim kenarda kalır](arayuz/harita-kapali.webp)
 
-![Mağaza: karakter şişeden çıkar, gücünü gösterir, sonra alınır](arayuz/sekme-4-magaza-adimlar.webp)
+![Mağaza'nın dört rafı: karakterler, desenler, maddeler ve günün hediyesi, iksir şişeleri](arayuz/magaza-raflari.webp)
+
+![Beş desen turda: Puantiye, Yıldız tozu, Kabarcık, Zebra ve Sezon Kartı'nın sonundaki Petek](arayuz/desenler.webp)
+
+![Sezon yolu: kartsız, kartlı, ödül uçarken, alındıktan sonra](arayuz/sezon-karti.webp)
+
+![Karakter büyür: yeni doğmuş, beşinci ve onuncu basamak; Atölye'de bir basamak](arayuz/buyume.webp)
+
+![Uyuyan harita: hangi rütbede açılacağı ve kaç kupa kaldığı yazar](arayuz/ana-ekran-2-uyuyan-harita.webp)
 
 ![Canlar: tepedeki kalp, "Canların" penceresi, örnek reklam yeri, gelen can](arayuz/canlar.webp)
 
@@ -74,7 +82,11 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 | Sıvı düğme, dolan tüp, akan seçim | `jole.js`; malzemeler `stil.css` (`--jole`, `--inci`, `--sulu`, `--isik`) |
 | Mod ve harita ile tur sonunun sıvısı, geçişler | `sivi.js`; turdaki toprağın kenarı `cizim.js` (`GS`) |
 | Bütün sayfaların tepesindeki sıvı, canlı logo | `logo.js` (`BODY`, `FILMS`); yüksekliği `lobi.css` (`--ust`, `--sis`, `.tavan`) |
-| Canlar, reklamın yeri | `can.js`; sayıları `veri.js` (`CAN`), görünümü `lobi.css` (`#can`, `.canlar`) |
+| Reklamın ve ödemenin yeri | `kasa.js`; fiyatları `veri.js` (`PAKET`, `FIYAT`) |
+| Mağazanın desen, madde ve iksir rafları | `raflar.js`; desenlerin çizimi `desen.js` (`TILE`), fiyatları `veri.js` (`DESENLER`, `GRAM`) |
+| Sezon yolu ve Sezon Kartı | `sezon.js`; ödülleri `veri.js` (`BAG`) |
+| Karakterin büyümesi, uyuyan haritalar | `veri.js` (`YAS`, `ACAR`), `lab.js`, `damar.js` |
+| Canlar | `can.js`; sayıları `veri.js` (`CAN`), görünümü `lobi.css` (`#can`, `.canlar`) |
 | Boya rulosu ve ekranı boyayan geçiş | `rulo.js`; yazısı ve yeri `lobi.css` (`#go`) |
 | Oyuncu ve iksir kapsülü, dişlinin kabı | `lobi.css` (`.hap`, `#prof`, `.elmas`, `#cark`); tepedeki şişe `index.html` (`y-iksir`). Ödül ve fiyatlardaki küçük şişe `i-gem`; turda ve mini haritada aynı biçim `sanat.js` (`FLASK`) |
 | Alttaki beş sıvı sekme | `taban.js` (`SEA`); simgeleri `index.html` (`y-kupa`, `y-cevrim`, `y-atolye`, `y-magaza`, `y-etkin`), yazıları `lobi.css` (`#sekme`) |
@@ -104,7 +116,7 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 - Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
 - Sıralamadaki rakipler bilgisayardır. Gerçek oyuncuların tablosu ve aynı anda birlikte oynamak için sunucu gerekir; bugün arkadaşla yalnızca kodla düello yapılır.
 - İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
-- Reklam ağı bağlı değildir; "Reklam izle" 5 saniyelik bir örnek pencere açar. Canlar telefonda sayılır.
+- Reklam ağı ve ödeme bağlı değildir: reklamın yerinde 5 saniyelik bir örnek pencere, ödemenin yerinde "para alınmaz" yazan bir pencere açılır. Fiyatlar örnektir. Canlar ve iksir telefonda sayılır.
 - Müzik henüz yok, yeri "Yakında" der.
 - 3v3'te takım arkadaşlarını da bilgisayar yönetir.
 - Gece ve Çimen renkli büyük resimler, özgün resimlerin rengi çevrilerek üretildi. Mağazadaki dört karakter bu oyun için kodla modellenip çizildi, paketten gelmez.

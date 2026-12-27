@@ -7,13 +7,13 @@ function stats(T){ const e = id => evoOf(T, id), s = SPIRITS[T.spirit].id, q = S
     home:.15 * e('yurt'), grow:.35 * e('bereket') + (s === 'pitir' ? .22 : 0), grab:(1 + .35 * e('kapma')) * (s === 'baykus' ? 1.4 : 1), cool:Math.pow(.8, e('taze')) * (s === 'ejder' ? .72 : 1), slow:.14 * e('batak') + (s === 'ayaz' ? .11 : 0), hold:2 - q[3], wake:e('uyandiran') ? 2 : 1 }; }
 
 // opt.duo: three against three. opt.time: length of the round. opt.goal: the round ends when a side owns this share of the world, in percent.
-// opt.seed: the same world every time. opt.skill: how clever the rivals are, 0 to 1. opt.cool: how long powers take to fill up, for everyone alike.
+// opt.seed: the same world every time. opt.skill: how clever the rivals are, 0 to 1.
 // opt.madde: the substances for the laboratory that lie in this round (numbers in MADDE), one for every three minutes of it, -1 for none; a single number: only in the first three
 function makeWorld(map, opt){
-  if (opt.seed !== undefined) dice = fixed(opt.seed); const FIRST = map.start || START_N, skill = opt.skill === undefined ? EVEN : opt.skill, cool = opt.cool || 1, duo = !!opt.duo, many = duo ? 6 : TEAMS.length;
+  if (opt.seed !== undefined) dice = fixed(opt.seed); const FIRST = map.start || START_N, skill = opt.skill === undefined ? EVEN : opt.skill, duo = !!opt.duo, many = duo ? 6 : TEAMS.length;
   // a side: one swarm, or three of them. The land and the landmarks of a side belong to its first swarm
   const own = o => duo ? (o < 3 ? 0 : 3) : o, foe = (a, b) => own(a) !== own(b);
-  const N = Math.ceil(R * 2 / CELL), walls = map.walls || [], W = { map, N, time:0, len:opt.goal ? LIMIT : opt.time || ROUND, left:opt.goal ? LIMIT : opt.time || ROUND, goal:opt.goal || 0, won:-1, ran:0, duo, own, foe, live:false, skin:opt.skin | 0, shown:opt.shown || 0, teams:[], clusters:[], decoys:[], strays:[], cells:[], open:[], land:TEAMS.map(() => 0),
+  const N = Math.ceil(R * 2 / CELL), walls = map.walls || [], W = { map, N, time:0, len:opt.goal ? LIMIT : opt.time || ROUND, left:opt.goal ? LIMIT : opt.time || ROUND, goal:opt.goal || 0, won:-1, ran:0, duo, own, foe, live:false, skin:opt.skin | 0, desen:opt.desen | 0, shown:opt.shown || 0, teams:[], clusters:[], decoys:[], strays:[], cells:[], open:[], land:TEAMS.map(() => 0),
     marks:map.marks.map(m => ({ ...m, o:-1, by:-1, p:0, t:-9, next:0 })), beacons:[], waves:[], rain:null, rainAt:map.rain > 1 ? 9 : 16, spores:[], piles:(map.piles || []).map(p => ({ ...p, next:0 })), vents:(map.vents || []).map(p => ({ ...p, t:-9 })), gem:null, gemAt:1e9, madde:null, maddeAt:1e9, part:0, stamps:[], ev:[] };
   const tell = (k, o, x, y, more) => { if (W.shown && W.ev.length < 200) W.ev.push({ k, o, x, y, ...more }); };
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++){ const x = (i + .5) * CELL - R, y = (j + .5) * CELL - R, on = map.edge(x, y) > 8 && !(map.lava && map.zone(x, y) > 6) && !walls.some(w => Math.hypot(w.x - x, w.y - y) < w.r - 6); const c = { on, i, j, x, y, o:-1, t:-9 }; W.cells.push(c); if (on) W.open.push(c); }
@@ -48,7 +48,7 @@ function makeWorld(map, opt){
   /* ----- what a player can do ----- */
   W.split = t => { const m = t.main; if (!m || t.sats.length || m.n < 16) return false; const parts = evoOf(t, 'uclu') && m.n >= 24 ? [-.38, .38] : [0], take = Math.floor(m.n / (parts.length + 1)), each = m.motes.length / (parts.length + 1) | 0;
     for (const a of parts){ const s = cluster(m.o, m.x, m.y, 0); s.main = false; s.n = take; m.n -= take; for (let i = 0; i < each; i++) s.motes.push(dropMote(m)); s.hx = m.hx * Math.cos(a) - m.hy * Math.sin(a); s.hy = m.hx * Math.sin(a) + m.hy * Math.cos(a); s.dash = W.time; s.vx = s.hx * 520; s.vy = s.hy * 520; t.sats.push(s); } tell('split', m.o, m.x, m.y); return true; };
-  W.power = t => { const m = t.main, P = SPIRITS[t.spirit]; if (!m || W.time < t.cd || t.ring) return false; if (P.id === 'kaplumbaga' && m.n < 18) return false; t.cdLen = P.cd * t.s.cool * cool; t.cd = W.time + t.cdLen;
+  W.power = t => { const m = t.main, P = SPIRITS[t.spirit]; if (!m || W.time < t.cd || t.ring) return false; if (P.id === 'kaplumbaga' && m.n < 18) return false; t.cdLen = P.cd * t.s.cool; t.cd = W.time + t.cdLen;
     if (P.id === 'kirlangic'){ m.ghost = W.time + .95; t.struck = new Set(); }
     if (P.id === 'balina') W.waves.push({ o:t.o, x:m.x, y:m.y, t:W.time, r:270 + radiusOf(m.n) * .6, push:true, hit:new Set() });
     if (P.id === 'baykus'){ t.hide = W.time + 4; const d = { o:t.o, x:m.x, y:m.y, vx:0, vy:0, hx:-m.hy, hy:m.hx, n:m.n, c:0, motes:[], spin:0, until:W.time + 4 }; for (let i = 0; i < Math.min(m.n, W.shown); i++) d.motes.push(mote(m.x + rnd(-40, 40), m.y + rnd(-40, 40))); W.decoys.push(d); }

@@ -89,4 +89,4 @@ function collect(i){ const t = Prog.tasks()[i], b = box.querySelector(`[data-gor
   o.li.classList.add('alindi'); b.outerHTML = foot({ ...t, taken:true }, i); place(); paint(); wake(); const next = box.querySelector('.topla') || $('#sayfa [data-etkinlik]'); next.focus({ preventScroll:true }); }
 // a germ that is touched jumps
 function poke(e){ const w = e.target.closest && e.target.closest('.kisi'), o = w && I.find(o => o.who === w); if (!o || quiet()) return false; if (o.hop < 0) o.hop = 0; Home.game.sound('damla', 5 + o.i * 3); wake(); return true; }
-return { page, enter, collect, poke, wake, get at(){ return { p:I.map(o => o.p), done:I.map(o => o.done), going, flying }; } }; })();
+return { page, enter, collect, poke, wake, fly, get at(){ return { p:I.map(o => o.p), done:I.map(o => o.done), going, flying }; } }; })();
