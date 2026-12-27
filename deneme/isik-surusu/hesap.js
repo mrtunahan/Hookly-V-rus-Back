@@ -3,11 +3,12 @@
 // The year of birth is asked before anyone signs in, without saying why, and it is not kept: only whether an account may be made, or from which year on. Too young: no account, the whole game stays open.
 'use strict';
 const Hesap = (() => {
-const { $, ico } = Home, KEY = 'isik-hesap', SURUM = 1, YAS = 16, WAYS = { google:'Google', apple:'Apple' }, PAUSE = 3e3, AGAIN = 6e4, tr = n => (+n || 0).toLocaleString('tr');
+const { $, ico } = Home, KEY = 'isik-hesap', SITE = 'site' in document.documentElement.dataset, SURUM = 1, YAS = 16, WAYS = { google:'Google', apple:'Apple' }, PAUSE = 3e3, AGAIN = 6e4, tr = n => (+n || 0).toLocaleString('tr');
 /* hizmet: { yollar, gir, al, koy, cik, sil }, everything but yollar gives a promise and throws when there is no connection.
    yollar: ['google', 'apple'], in the order of the buttons (on an iPhone Apple's must be there wherever Google's is). gir(yol): signs in, true, or false when the player went back. al(): what the account keeps, { v, ilerleme, ad, yuz, ruh, an }, null when it is empty; an is the time of the service in ms, a new one with every record.
-   koy(kayit, an): keeps a record and resolves to its new an, but only when the one it has is still the one of that an (0: none), otherwise 'eski'. cik(): signs out. sil(): deletes the account and everything it keeps. al and koy resolve to 'cikti' when nobody is signed in any more */
-const me = { hizmet:null, use(h){ me.hizmet = h; seen = -AGAIN; news(); }, open, row, news, remind, get linked(){ return !!me.hizmet && !!s.yol; } };
+   koy(kayit, an): keeps a record and resolves to its new an, but only when the one it has is still the one of that an (0: none), otherwise 'eski'. cik(): signs out. sil(): deletes the account and everything it keeps. al and koy resolve to 'cikti' when nobody is signed in any more.
+   On a website gir() leaves the page for Google or Apple. The game then starts again, and whoever connected the service calls back(yol, how) with how it ended: 'tamam', 'vazgecti' or 'olmadi' */
+const me = { hizmet:null, use(h){ me.hizmet = h; seen = -AGAIN; news(); }, open, row, news, remind, back, get linked(){ return !!me.hizmet && !!s.yol; } };
 // yol: with which account; an: the record this phone knows; iz: how far the game had come then (Prog.mark); kirli: something has not been sent yet; dur: another phone went on as well, and nobody has chosen yet; buyuk, kucuk: old enough, or from which year on; sordu: the one reminder was shown
 let s = {}; try { s = JSON.parse(store.get(KEY)) || {}; } catch (e) {} s = { yol:WAYS[s.yol] ? s.yol : '', an:+s.an || 0, iz:String(s.iz || ''), kirli:s.kirli ? 1 : 0, dur:s.dur ? 1 : 0, buyuk:s.buyuk ? 1 : 0, kucuk:+s.kucuk || 0, sordu:s.sordu ? 1 : 0 };
 const keep = () => store.set(KEY, JSON.stringify(s)), year = () => Prog.now().getFullYear(), old = () => !!s.buyuk || !!s.kucuk && year() >= s.kucuk, young = () => !s.buyuk && year() < s.kucuk;
@@ -23,7 +24,7 @@ const SIGN = { google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#
 
 /* ---------- the windows ---------- */
 const win = (title, html) => { turn++; Home.win(title, `<div class="gir">${html}</div>`, !$('#perde').hidden); }, box = () => !$('#perde').hidden && $('#perde .gir'), okay = '<button class="go" data-x>Tamam</button>';
-const door = (title, words) => win(title, `${flask(0)}<p class="soz_">${words}</p><div class="ile">${me.hizmet.yollar.map(k => `<button data-yol="${k}">${SIGN[k]}<span>${WAYS[k]} ile devam et</span></button>`).join('')}</div><button class="duz" data-x>Şimdi değil</button>`), front = () => door('İlerlemeni koru', 'Telefonun değişse de virüslerin seninle gelir.');
+const door = (title, words) => win(title, `${flask(0)}<p class="soz_">${words}</p><div class="ile">${me.hizmet.yollar.map(k => `<button data-yol="${k}">${SIGN[k]}<span>${WAYS[k]} ile devam et</span></button>`).join('')}</div>${SITE ? '<div class="ikiduz"><button class="duz" data-x>Şimdi değil</button><a class="duz" href="gizlilik/">Gizlilik</a></div>' : '<button class="duz" data-x>Şimdi değil</button>'}`), front = () => door('İlerlemeni koru', 'Telefonun değişse de virüslerin seninle gelir.');
 const none = () => win('Hesap gerekmiyor', `${flask(2)}<p class="soz_">Oyunun tamamı sana açık. İlerlemen bu telefonda durur.</p>${okay}`), lost = () => win('Bağlanılamadı', `<p>İnternet bağlantını denetle, sonra yeniden dene.</p>${okay}`), newer = () => win('Oyunu güncelle', `<p>Hesabındaki ilerleme, oyunun daha yeni bir sürümünden. Güncelleyince kaldığın yerden sürer.</p>${okay}`);
 function open(){ if (!me.hizmet) return; if (s.yol) return due ? choose() : mine(); if (young()) return none(); if (!old()) return ask(front); front(); }
 // the line in the settings
@@ -35,11 +36,13 @@ function ask(then){ const now = year(), years = ['Yıl', ...Array.from({ length:
   w.onscroll = read; w.onclick = e => { const i = rows.indexOf(e.target); if (i >= 0) to(i); }; let aim_ = 0, aimT = 0; w.onkeydown = e => { const d = { ArrowDown:1, ArrowUp:-1, PageDown:5, PageUp:-5 }[e.code]; if (!d) return; e.preventDefault(); if (e.timeStamp - aimT > 500) aim_ = at; aimT = e.timeStamp; aim_ = clamp(aim_ + d, 0, rows.length - 1); to(aim_); }; read();
   go.onclick = () => { if (at < 1) return; if (now - years[at] > YAS){ s.buyuk = 1; keep(); return then(); } s.kucuk = years[at] + YAS + 1; keep(); none(); }; } // only the year is known: who may not have had the birthday yet counts as younger
 // signing in. If the window is closed meanwhile, nothing comes of it
-async function enter(way){ if (busy || !me.hizmet.yollar.includes(way)) return; if (!old()) return young() ? none() : ask(() => { front(); enter(way); }); busy = true; const t = turn, b = $(`.gir [data-yol=${way}]`), here = () => t === turn && !!box(); document.querySelectorAll('.gir [data-yol]').forEach(e => { e.disabled = true; }); b.lastChild.textContent = 'Bağlanıyor';
-  let ok = false, rec = null, bad = false; try { ok = await me.hizmet.gir(way); if (ok) rec = await me.hizmet.al(); if (rec === 'cikti') bad = true; } catch (e) { bad = true; } busy = false;
+async function enter(way, came){ if (busy || !me.hizmet.yollar.includes(way)) return; if (!old()) return young() ? none() : ask(() => { front(); enter(way); }); busy = true; const t = turn, b = $(`.gir [data-yol=${way}]`), here = () => t === turn && !!box(); document.querySelectorAll('.gir [data-yol]').forEach(e => { e.disabled = true; }); b.lastChild.textContent = 'Bağlanıyor';
+  let ok = false, rec = null, bad = false; try { ok = came || await me.hizmet.gir(way); if (ok) rec = await me.hizmet.al(); if (rec === 'cikti') bad = true; } catch (e) { bad = true; } busy = false;
   if (!here()){ if (ok) leave(); return; } if (bad) return lost(); if (!ok){ document.querySelectorAll('.gir [data-yol]').forEach(e => { e.disabled = false; e.lastChild.textContent = `${WAYS[e.dataset.yol]} ile devam et`; }); return; }
   Kasa.say('giris', { yol:way }); const now = Prog.copy(); if (!rec || !rec.ilerleme) return bind(way, null, true); if (rec.v > SURUM){ leave(); return newer(); }
   if (Prog.blank(rec.ilerleme)) bind(way, rec, true); else if (Prog.blank(now) || Prog.same(now, rec.ilerleme)) bind(way, rec, false); else { due = { way, rec }; choose(); } }
+// the page has come back from Google or Apple: the same window stands there again, and what was begun goes on
+function back(way, how){ if (!me.hizmet || s.yol || !me.hizmet.yollar.includes(way)) return; if (how === 'olmadi') return lost(); front(); if (how === 'tamam') enter(way, true); }
 const leave = () => { Promise.resolve().then(() => me.hizmet.cik()).catch(() => {}); };
 // two games that both went on: the player says which one stays. Closing the window decides nothing
 const ago = t => { const m = (Date.now() - t) / 6e4, d = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(t).setHours(0, 0, 0, 0)) / 864e5); return m < 2 ? 'az önce' : m < 60 ? `${m | 0} dakika önce` : d < 1 ? `${m / 60 | 0} saat önce` : d < 2 ? 'dün' : `${d} gün önce`; }, big = t => t[0].toLocaleUpperCase('tr') + t.slice(1);

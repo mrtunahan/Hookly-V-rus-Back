@@ -134,14 +134,15 @@ Her gün üç görev (`TASKS`), her hafta bir kuralı değişik bir harita (`EVE
 - **Satın alımları geri yükle** (Ayarlar): Reklamsız, Başlangıç paketi, süren Premium ve sınırsız can, içinde bulunulan ayın Sezon Kartı geri gelir. İksir şişeleri ve iksirle alınanlar geri gelmez, çünkü ilerleme telefondadır.
 - **Ölçüm** (`Kasa.olcum`): Boştur; hiçbir şey saklanmaz ve gönderilmez. Bir işlev verilirse şu olayları alır: `tur`, `can-bitti`, `reklam` (`odul` ya da `ara`), `hediye`, `hediye-bitti`, `satin` (ilk satın alma işaretli). Her birinde oyuncunun kaçıncı günü olduğu ve hediyesinin süresi vardır. Bağlanmadan önce gizlilik metni (`site/sayfalar.js`) değişmelidir.
 
-*İlerlemeni koru* (`hesap.js`): Google ya da Apple ile giriş isteğe bağlıdır. Oyun başta giriş istemez, girişsiz hiçbir şey kilitlenmez. **Şu an bağlı bir hizmet yoktur; bu yüzden oyuncu hiçbirini görmez ve telefondan bir şey çıkmaz.**
+*İlerlemeni koru* (`hesap.js`): Google ya da Apple ile giriş isteğe bağlıdır. Oyun başta giriş istemez, girişsiz hiçbir şey kilitlenmez. **Hizmet yalnızca sitede, sunucusunda `site/hesap.sh` çalıştırılınca bağlanır (`site/hesap-baglan.js`). Bağlı değilken oyuncu bunların hiçbirini görmez ve telefondan bir şey çıkmaz.**
 
 - **Akış:** Ayarlar'ın en üstündeki satır, doğum yılı, Kilitli Şişe ekranı. Oyun hesaba kopyalanırken şişe kilitlidir, varınca kilit onaya döner. Çıkış ve hesap silme "Hesabın" penceresindedir. Oyun bunu kendiliğinden yalnızca bir kez, ilk satın almadan sonra söyler.
 - **Yaş** (`YAS`, 16): Yalnızca yıl sorulur, tekerlek boş açılır ve yıl saklanmaz; hesabın açılıp açılamayacağı ya da hangi yıldan sonra açılabileceği saklanır. Yaşı küçük olana hesap açılmaz, satır kalkar, oyunun tamamı açık kalır.
 - **Hizmet** (`Hesap.use(hizmet)`): `yollar`, `gir(yol)`, `al()`, `koy(kayit, an)`, `cik()`, `sil()`; ne verecekleri dosyanın başında yazar. Hesapta duran: ilerleme, oyuncu adı, resmi ve seçili virüsü. Sunucu `koy`'da kendi kaydının `an`'ını denetlemek zorundadır, yoksa iki telefon birbirinin üstüne yazar.
 - **Ne zaman kaydedilir:** Bir şey kazanıldıktan 3 saniye sonra ve oyundan çıkarken. Bağlantı yoksa internet gelince.
 - **İki telefon** (`Prog.swap`): Yalnızca öteki telefon ilerlediyse onun oyunu sessizce gelir. İkisi de ilerlediyse oyuncu seçer, seçene kadar hiçbirinin üstüne yazılmaz. Seçilmeyende parayla alınan ne varsa kalana geçer (iksir şişesi, süren Premium ve sınırsız can, Reklamsız, Başlangıç paketi, ayın Sezon Kartı) ve iki kez sayılmaz (`odeme`). Canlar o telefonun canlarıdır.
-- **Açmadan önce:** gizlilik metni, hesap silmek için bir web sayfası, Google ve Apple hesapları, kayıt sunucusu; Apple ile girenin hesabı silinirken Apple'daki izin de geri alınmalıdır. iPhone'da Google varsa Apple da olmalıdır. Akış yalnızca taklit bir hizmetle denendi.
+- **Sitede:** Giriş pencereyle değil, sayfadan Google'a ya da Apple'a gidip dönerek olur; dönüşü `Hesap.back(yol, nasil)` karşılar. Kilitli Şişe penceresinde gizlilik sayfasına bağlantı vardır. Hesap sunucudan silinince Apple'daki izin de geri alınır. Kayıt hizmeti ve açma adımları: `site/README.md`.
+- **Uygulamada:** Android ve iPhone uygulamasında giriş ayrıca bağlanmalıdır, Google uygulama içi tarayıcıda girişe izin vermez. iPhone'da Google varsa Apple da olmalıdır.
 
 Sayaçlar `ilerleme.js` içindedir; kayıt telefonda durduğu için sunucusuz sürümde sınırlar kesin değildir. Satılmayanlar: hız, direnç, kupa, daha güçlü evrim, harita, mod ve rastgele ödül.
 

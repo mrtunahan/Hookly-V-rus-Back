@@ -64,11 +64,13 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 
 ![Premium hediyesinin başı ve sonu, tur arası reklamın örnek penceresi, Ayarlar'da geri yükleme](arayuz/premium-hediyesi.webp)
 
-Google ya da Apple ile isteğe bağlı giriş. Hizmet bağlanana kadar oyunda görünmez; resimler taklit bir hizmetle çekildi.
+Google ya da Apple ile isteğe bağlı giriş. Sunucuda `site/hesap.sh` çalıştırılana kadar oyunda görünmez; resimler taklit bir Google ve Apple ile çekildi.
 
 ![Kilitli Şişe: Ayarlar'daki satır, boş açılan doğum yılı, giriş ekranı, onaylanmış hesap](arayuz/hesap-giris.webp)
 
 ![İlk satın almadan sonraki hatırlatma, iki telefonda ayrı ilerleme, yaşı küçük olana gösterilen, hesabı silme](arayuz/hesap-durumlar.webp)
+
+![Sitede: gizlilik bağlantılı giriş penceresi, sunucuya kaydedilmiş hesap, hesap silme sayfası ve son soru](arayuz/hesap-sitede.webp)
 
 ![Karakter büyür: yeni doğmuş, beşinci ve onuncu basamak; Atölye'de bir basamak](arayuz/buyume.webp)
 
