@@ -1,4 +1,4 @@
-// Germ Gang: the words of the pages around the game. {yayinci}, {iletisim} and {tarih} are filled in by tools/site.js.
+// Germ Gang: the words of the pages around the game. {yayinci} (a sentence, or nothing while the publisher is not named), {iletisim} and {tarih} are filled in by tools/site.js.
 // What stands here has to be true of the game as it is. Before an ad network, a payment or a server is connected, these pages change first.
 'use strict';
 const dizi = (...l) => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
@@ -22,7 +22,7 @@ ${dizi('Karakterlerin, iksirin, maddelerin, kupaların, canların ve görevlerin
 <h2>Bilgilerini silmek</h2>
 <p>Ayarlar’daki “Baştan başla” ilerlemeni siler. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
 <h2>Bize ulaş</h2>
-<p>Germ Gang’i {yayinci} yayınlar. Gizlilikle ilgili sorun ya da isteğin için: {iletisim}</p>
+<p>{yayinci}Gizlilikle ilgili sorun ya da isteğin için: {iletisim}</p>
 <p class="not">Son güncelleme: {tarih}</p>` },
 
   privacy:{ dil:'en', es:'gizlilik', renk:'puf', resim:'puf', baslik:'Privacy', tanim:'What Germ Gang stores, where it is stored and how to delete it.', govde:`
@@ -44,7 +44,7 @@ ${dizi('Your characters, elixir, substances, cups, lives and tasks', 'The player
 <h2>Deleting your data</h2>
 <p>“Baştan başla” (Start over) in the settings deletes your progress. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
 <h2>Contact</h2>
-<p>Germ Gang is published by {yayinci}. For privacy questions or requests: {iletisim}</p>
+<p>{yayinci}For privacy questions or requests: {iletisim}</p>
 <p class="not">Last updated: {tarih}</p>` },
 
   destek:{ dil:'tr', es:'support', renk:'lumen', resim:'lumen', baslik:'Destek', tanim:'Germ Gang için sık sorulanlar ve bize ulaşma yolu.', govde:`

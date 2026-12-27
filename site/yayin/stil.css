@@ -1,0 +1,209 @@
+/* Germ Gang, look: "Kendi Rengin" in the laboratory of the entry screen. Warm paper (--kagit), and on it glass with one dark line around it (--hat) and living liquid inside: flasks, dishes, tubes. A page is flooded with the colour of the player's own germ, a tab with its own liquid. A round dish holds what the page is about, the paper holds the words, one dark pill is the button to press, and a cork (.mantar), always top right, closes a page. Everything is made of one liquid: thick dark drops are pressed (.go is drawn by jole.js, .kucuk by the style), pearl drops lie on the colour or on the world, thin pale puddles hold a line of words. A wet light (--isik) sits top left on what is thick.
+   ana.js (Tema) writes the colours: --d0 deep, --d1 shade, --d2 main, --zemin the flooded ground, and the mixes with white below them. A thing with colours of its own carries --a1 and --a2 (inside of its dish) */
+:root{color-scheme:light;--kagit:#fffaf0;--hat:2.5px;--inci:radial-gradient(115% 105% at 42% 22%,#fff 58%,var(--yol) 118%);--jole:radial-gradient(75% 85% at 50% 118%,var(--kor),#0000) var(--d0);--sulu:linear-gradient(#fff9,#fff0 38%) var(--sat);--d0:#4a0d28;--d1:#b3222c;--d2:#f5483a;--zemin:#f5483a;--vurgu:#b3222c;--soluk:#7d5164;--sat:#ffe6e3;--yol:#fccbc6;--bos:#f87b70;--golge:#d13733;--dgolge:#a82e32;--a1:#fff;--a2:#fbc1bc;--a3:#f98f85;--kor:#761629;--gem:#0f8f86;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);
+  --isik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='25' cy='7.5' rx='12' ry='4.6' transform='rotate(-14 25 7.5)'/%3E%3Cellipse cx='6' cy='14.5' rx='3.6' ry='2.8' transform='rotate(-30 6 14.5)'/%3E%3C/g%3E%3C/svg%3E");
+  --dalgacik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 200' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q30 -5 60 7T120 7V194H0z'/%3E%3C/svg%3E");
+  --dalga:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 40'%3E%3Cpath d='M0 40V33.9Q7.9 35.3 15.8 35Q24.8 35.2 24.8 21.5A10 10 0 1 1 35.2 21.5Q35.2 35.2 44.2 34.8Q54.8 35 65.4 33.6Q74.4 33 74.4 25A7 7 0 1 1 81.6 25Q81.6 33 90.6 32.5Q101.8 33.2 113 32.3Q122 32.4 122 23.8A11.5 11.5 0 1 1 134 23.8Q134 32.4 143 32.3Q157.9 32.9 172.8 31.9Q181.8 31.9 181.8 23.8A8 8 0 1 1 190.2 23.8Q190.2 31.9 199.2 32.2Q212.3 33.7 225.5 33.8Q234.5 34.8 234.5 22A10.5 10.5 0 1 1 245.5 22Q245.5 34.8 254.5 35.4Q268.8 36.1 283.1 34.5Q292.1 33.2 292.1 26.4A7.5 7.5 0 1 1 299.9 26.4Q299.9 33.2 308.9 31.9Q322.1 31.5 335.3 30.1Q344.3 30.4 344.3 23.4A11 11 0 1 1 355.7 23.4Q355.7 30.4 364.7 31.4Q377.4 33.5 390 33.9V40z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{font-size:16px}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--zemin);color:var(--d0);touch-action:none;user-select:none;-webkit-user-select:none}
+body{font:500 1rem/1.3 Fredoka,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,.ic:focus-visible{outline:3px solid var(--d0);outline-offset:3px}
+svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h2,h3{line-height:1.1}em{font-style:normal}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#fade{position:fixed;inset:0;z-index:8;background:var(--zemin);opacity:0;pointer-events:none;transition:opacity .22s}#fade.on{opacity:1}
+#nogl{position:fixed;inset:0;display:grid;place-content:center;padding:32px;text-align:center;font-size:1.1rem;background:#fff;z-index:9}
+
+/* the liquid (sivi.js): under the pages, and over everything while it floods. While it lives, pages and their sheets have no ground of their own, so a page hides what is under it */
+#sivi,#sel{position:fixed;inset:0;z-index:3;width:100%;height:100%;display:block;pointer-events:none}#sel{z-index:8}
+.islak :is(#ana,#menu,#sayfa,#kur,#end){background:none}.islak .sf>.kagit{background:none}.islak .sf>.kagit::before{content:none}
+.islak #ana:has(>#sayfa:not([hidden]))>#menu,.islak #ana:has(>#sayfa.tam:not([hidden]))>#sekme,.islak #ana:has(>#kur:not([hidden]))>:is(#menu,#sayfa,#sekme){visibility:hidden}
+
+/* ---------- the pieces ---------- */
+.kap{position:relative;display:block;flex:none;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--a1),var(--a2) 78%);box-shadow:0 0 0 var(--rim,0px) #fff,0 0 0 calc(var(--rim,0px) + var(--hat)) var(--d0)}
+.kap.ana{--rim:clamp(6px,calc(var(--s)*.036),11px);--hat:3px}
+.kap.ana{isolation:isolate}
+.su{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden}.su::before,.su::after{content:"";position:absolute;left:0;top:57%;width:300%;height:60%;background:var(--a3);opacity:.5;-webkit-mask:var(--dalgacik) 0 0/33.334% 100% repeat-x;mask:var(--dalgacik) 0 0/33.334% 100% repeat-x}.su::after{top:62%;left:-34%;opacity:.75}.canli .su::before{animation:ak 9s linear infinite}.canli .su::after{animation:ak 6.5s linear infinite reverse}@keyframes ak{to{transform:translateX(-33.334%)}}
+.kap>.kar{position:absolute;left:50%;top:50%;width:calc(100%*var(--k,1));height:auto;transform:translate(-50%,-53%)}
+.kap>.face{position:absolute;inset:1%}
+.face{display:block;aspect-ratio:1;background:url(resim/liderler.webp) calc(var(--c,0)*100%/9) calc(var(--v,0)*50%)/1000% 300%}
+.har{background:url(resim/haritalar.webp) calc(1.786% + var(--c)*10.714%)/1500% auto} /* ten worlds side by side */
+.kap.har.ana{background:var(--bos) 50%/cover}
+.kap.har.ana,#araP{border-radius:57% 43% 52% 48%/46% 55% 45% 54%}
+.yuv{width:2.9rem;height:2.9rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--inci);color:var(--d0);box-shadow:inset 0 0 0 var(--hat) var(--d0)}.yuv svg{width:1.45rem;height:1.45rem}
+.yuv:active,.elmas:active{transform:scale(.94)}
+/* the cork that closes a page or a window, seen from above */
+.mantar{color:#3b1c0c;background:radial-gradient(circle at 27% 31%,#a9622c 0 4.500%,#0000 6%),radial-gradient(circle at 71% 21%,#a9622c 0 3%,#0000 4.500%),radial-gradient(circle at 80% 62%,#a9622c 0 4%,#0000 5.500%),radial-gradient(circle at 25% 72%,#a9622c 0 3%,#0000 4.500%),radial-gradient(circle at 58% 84%,#a9622c 0 3.500%,#0000 5%),radial-gradient(circle at 46% 43%,#ffcf98 50%,#e9a561 53%)}.mantar svg{stroke-width:3}
+.go{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:4rem;flex:none;padding:0 1.2rem;border-radius:2.1rem;background:var(--jole);color:#fff;font-size:1.6rem;line-height:1.05;font-weight:700;box-shadow:0 .35rem 0 var(--dgolge)}.go svg{width:1.5rem;height:1.5rem}
+.go:active{transform:translateY(.22rem);box-shadow:0 .13rem 0 var(--dgolge)}
+.go:disabled{background:var(--yol);color:var(--soluk);box-shadow:none;transform:none;cursor:default}
+.go.canli{background:none;box-shadow:none}.go .deri{position:absolute;inset:0;z-index:-1;width:100%;height:100%;overflow:visible;stroke:none;pointer-events:none}.deri path{transition:fill .5s}.deri .alt{fill:var(--yol);transform:translateY(.34rem)}.deri .ust{fill:var(--d0)}.deri .kor{fill:url(#kor)}.deri .isik{fill:#fff;opacity:.92}:disabled>.deri .ust{fill:var(--yol)}:disabled>.deri :is(.alt,.kor,.isik){display:none}
+/* the mark of a choice, a drop that flows (jole.js) */
+.akar{position:relative;isolation:isolate}.akar>.akan{position:absolute;left:0;top:0;z-index:-1;width:100%;height:100%;overflow:visible;stroke:none;fill:var(--d0);pointer-events:none}.akan path{transition:fill .5s}
+.kucuk{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.75rem;flex:none;padding:0 1rem;border-radius:1.5rem 1.3rem 1.45rem 1.25rem/1.3rem 1.45rem 1.25rem 1.4rem;background:var(--isik) .5rem .3rem/1.15rem auto no-repeat,var(--jole);color:#fff;font-weight:700;box-shadow:0 .2rem 0 var(--yol)}.kucuk svg{width:1.05rem;height:1.05rem}.kucuk:disabled{background:none;box-shadow:none;color:var(--soluk);transform:none;cursor:default}
+.duz{min-height:2.75rem;padding:0 1rem;font-weight:600;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}a.duz{display:inline-flex;align-items:center;color:inherit}
+.kagit{position:relative;background:var(--kagit);color:var(--d0)}
+.kagit::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 2px);height:2.4rem;background:inherit;clip-path:inset(1px 0 0);-webkit-mask:var(--dalga) 50% 0/auto 100% repeat-x;mask:var(--dalga) 50% 0/auto 100% repeat-x;pointer-events:none}
+.satir{display:flex;align-items:center;gap:.75rem;width:100%;min-height:3.25rem;padding:.4rem 1rem;border-radius:1.5rem 1.25rem 1.4rem 1.2rem/1.3rem 1.5rem 1.2rem 1.45rem;background:var(--sulu);box-shadow:inset 0 -.16rem 0 var(--yol);font-size:1.12rem;line-height:1.2;font-weight:700;text-align:start}.satir>span,.satir>div{flex:1}.satir>.kap{flex:none}.satir:nth-child(even){border-radius:1.2rem 1.5rem 1.25rem 1.45rem/1.5rem 1.2rem 1.45rem 1.25rem}button.satir{transition:border-radius .25s,transform .25s}button.satir:active{transform:scale(.985,.95);border-radius:1.9rem/1.6rem}.satir small{display:block;font-weight:500;font-size:.94rem;color:var(--soluk);text-wrap:pretty}.satir>svg{width:1.35rem;height:1.35rem}
+.anahtar{position:relative;flex:none;width:3.5rem;height:2rem;border-radius:1rem;background:var(--soluk);overflow:hidden}.anahtar::before{content:"";position:absolute;inset:0;border-radius:1rem;background:var(--jole);transform:translateX(-101%);transition:transform .34s cubic-bezier(.3,1.2,.5,1)}.anahtar::after{content:"";position:absolute;top:.2rem;bottom:.2rem;left:.2rem;right:1.7rem;border-radius:.8rem;background:var(--inci);transition:left .16s ease-out,right .4s cubic-bezier(.3,1.5,.5,1)}[aria-checked=true]>.anahtar::before{transform:none}[aria-checked=true]>.anahtar::after{left:1.7rem;right:.2rem;transition:left .4s cubic-bezier(.3,1.5,.5,1),right .16s ease-out}
+.cizgi{display:block;height:.8rem;border-radius:.4rem;background:var(--yol);box-shadow:inset 0 .12rem 0 #1b0a2e14;overflow:hidden}.cizgi>i{display:block;height:100%;min-width:.8rem;border-radius:.4rem;background:linear-gradient(#ffffff73,#ffffff73) 50% .17rem/calc(100% - .8rem) .13rem no-repeat,var(--c,var(--d0))}
+
+/* ---------- opening film ---------- */
+#intro{position:fixed;inset:0;z-index:9;overflow:hidden}
+#film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%;background:#170c33;transition:opacity .5s}
+#introT{position:absolute;left:0;right:0;top:11%;margin:auto;width:min(74vw,19rem);height:auto;opacity:0;pointer-events:none}
+.titled #introT{opacity:1;animation:land .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes land{from{opacity:0;transform:scale(.35)}40%{opacity:1}}
+#intro button{box-shadow:none}
+#introS{position:absolute;right:calc(var(--r) + 16px);top:calc(var(--t) + 14px)}.snd .mute,.snd[aria-pressed=false] .wave{display:none}.snd[aria-pressed=false] .mute{display:block}
+#skip{position:absolute;right:calc(var(--r) + 16px);bottom:calc(var(--b) + 24px);display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:0 1rem 0 1.3rem;border-radius:1.5rem;background:#fff;color:var(--d0);font-size:1.15rem;font-weight:700}#skip svg{width:1.4rem;height:1.4rem}
+#introS,#skip{transition:opacity .2s}.out{pointer-events:none}.out #film,.out #introS,.out #skip{opacity:0}
+@media(min-aspect-ratio:5/8){#introT{top:7%;width:min(46vw,24rem)}}
+@media(min-aspect-ratio:21/20){#introT{top:49%;width:min(32vw,34rem,72vh)}}
+
+/* ---------- in the round: white pieces on the world ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;--dis:#1b0a2e59}
+/* the room for everything that can be moved. --x and --y are a share of the free room, --k is the size; sizes inside are in em so that one number scales a piece */
+#alan{position:absolute;left:calc(var(--l) + 8px);right:calc(var(--r) + 8px);top:calc(var(--t) + .55rem);bottom:calc(var(--b) + 14px)}
+#alan>*{position:absolute;font-size:calc(1rem*var(--k,1))}
+#alan>.tasindi{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;transform:translate(calc(var(--x)*-100%),calc(var(--y)*-100% + var(--press,0px)))}
+#dur{right:0;top:0;width:3em;height:3em;display:grid;place-items:center;border-radius:50%;background:var(--inci);box-shadow:0 .2em 0 var(--dis);pointer-events:auto}#dur svg{width:1.6em;height:1.6em}
+
+/* the petri dish: 12em of map in a ring of 14em, three drops on its rim. The white body under them is drawn by gosterge.js after the places given here. .ters: the dish stands on the right, its drops look to the left. .alt: made so big that there is no room beside it, so the drops hang below. --en: how many em it is wide; it never gets wider than the screen. .yumuk: the player folded it away, so it lies outside the screen up to a thin slice, and its drops hang at the edge (tuslar.js) */
+#petri{--en:21.4;left:0;top:0;width:calc(var(--en)*1em);height:14em;font-size:min(1rem*var(--k,1),(100vw - 16px - var(--l) - var(--r))/var(--boy,var(--en)))}
+#petri>*,#halka>*{position:absolute}#tabak{left:0;top:0;width:100%}
+#halka{left:0;top:0;width:14em;height:14em;border-radius:50%}#mini{left:1.28em;top:1.28em;width:11.44em;height:11.44em;border-radius:50%}#share{left:-1em;top:-1em;width:16em;height:16em}
+#saat{left:13.7em;top:.2em;width:4.4em;height:4.4em;border-radius:50%;display:grid;place-items:center;--c:#fff;--y:var(--d0)}#saat svg{position:absolute;inset:0;width:100%;height:100%}
+.govde{fill:var(--c);stroke:none}#seviye{fill:var(--z,var(--yol));stroke:none}
+#clock{position:relative;font-size:1.6em;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--y)}
+#saat.az{--c:#ffd23f;--z:#ffb52b}#saat.son{--c:#d3204a;--z:#a80f3a;--y:#fff}#saat.son svg,#saat.son b{animation:atis 1s ease-in-out infinite}
+@keyframes atis{50%{transform:scale(1.07)}}
+#sira{left:14.5em;top:5.7em;width:6.9em;height:2.6em;display:flex;align-items:center;padding:.2em;border-radius:1.3em;font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sira b{flex:none;height:100%;display:flex;align-items:center;gap:.2em;padding:0 .6em 0 .5em;border-radius:1.1em;background:var(--jole);color:#fff}#sira svg{width:1.1em;height:1.1em}#sira span{font-size:1.25em}#mine{flex:1;text-align:center}
+#sira.ilk b{background:radial-gradient(75% 85% at 50% 118%,#ffa51f,#0000) #ffd23f;color:#3a1730}
+#evrim{left:14em;top:9.4em;width:3.4em;height:3.4em;display:grid;place-items:center;border-radius:50%;font-weight:700;line-height:1}#kac{position:relative;font-size:1.4em}
+#petri.ters #halka{left:7.4em}#petri.ters #saat{left:3.3em}#petri.ters #sira{left:0}#petri.ters #evrim{left:4em}
+#petri.alt{--en:15.4;height:17.1em}#petri.alt #halka{left:.7em}#petri.alt #saat{left:0;top:12.7em}#petri.alt #sira{left:4.75em;top:14.45em}#petri.alt #evrim{left:12em;top:12.2em}#petri.iri{--boy:15.4}#petri.dizi #evrim{left:17.9em;top:.7em}#petri.dizi.ters #evrim{left:.1em}
+#petri.yumuk{--git:calc(-12.1em - 8px);left:0;top:calc(var(--y,0)*100% + var(--kay,0px));transform:translate(var(--git),calc(var(--y,0)*-100%))}#petri.yumuk.ters{--git:calc(-100% + 12.1em + 8px);left:100%}
+#halka,#petri.yumuk>:not(#tabak){pointer-events:auto;touch-action:none;cursor:pointer}#mini,#share{transition:opacity .22s,visibility 0s}.yumuk #mini,.yumuk #share{opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+/* the lid: the dish without its map, in the colour of the player, with an arrow on the slice that can be seen */
+#ac{left:.55em;top:.55em;width:12.9em;height:12.9em;border-radius:50%;display:flex;align-items:center;justify-content:flex-end;padding:0 .18em;background:var(--jole);color:#fff;opacity:0;transition:opacity .22s}.yumuk #ac{opacity:1}#ac svg{width:1.25em;height:1.25em;transform:scaleX(1)}.ters #ac{justify-content:flex-start}.ters #ac svg{transform:scaleX(-1)}#ac:focus-visible{opacity:1;background:none;outline:4px solid #fff;outline-offset:-2px}#ac:focus-visible svg{opacity:0}.yumuk #ac:focus-visible{background:var(--jole)}.yumuk #ac:focus-visible svg{opacity:1}.sakin :is(#mini,#share,#ac){transition:none}
+
+#msg{text-wrap:balance;position:absolute;left:50%;top:calc(var(--t) + 16rem);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:.5rem 1.15rem;border-radius:1.6rem 1.35rem 1.55rem 1.3rem/1.4rem 1.6rem 1.35rem 1.5rem;background:var(--inci);font-size:1.1rem;font-weight:600;text-align:center;opacity:0;transition:opacity .25s}
+#msg.on{opacity:1}
+/* three, two, one */
+#say.on+#msg{opacity:0}
+#say{position:absolute;left:50%;top:69%;transform:translate(-50%,-50%);font-size:8.5rem;line-height:1;font-weight:700;color:#fff;--o:var(--d0);text-shadow:0 .035em 0 var(--o),0 -.035em 0 var(--o),.035em 0 0 var(--o),-.035em 0 0 var(--o),.028em .028em 0 var(--o),-.028em .028em 0 var(--o),.028em -.028em 0 var(--o),-.028em -.028em 0 var(--o),0 .085em 0 var(--o);opacity:0}
+#say.on{opacity:1;animation:say .5s ease-out}@keyframes say{from{opacity:0;transform:translate(-50%,-50%) scale(1.5)}30%,to{opacity:1;transform:translate(-50%,-50%)}}
+
+/* thumb stick: only the place where the thumb works. The ring and the knob are drawn in the game picture (cizim.js) */
+#pad{left:4px;bottom:0;width:8.8em;height:8.8em;border-radius:50%;pointer-events:auto;touch-action:none}
+
+#power,#split{pointer-events:auto;border-radius:50%;display:grid;place-content:center;justify-items:center;font-weight:700;line-height:1.02;color:var(--d0)}
+#power,#split,#dur{transform:translateY(var(--press,0px))}#power:active,#split:active,#dur:active{--press:4px}
+#power{right:.5rem;bottom:.6rem;width:6.5em;height:6.5em;background:var(--inci);box-shadow:0 .3em 0 var(--dis)}
+#power svg{width:2.6em;height:2.6em;position:relative}#power span{position:relative;white-space:pre-line;text-align:center;font-size:.875em}
+#power.long span{font-size:.8em}
+/* the dish fills with the germ's own liquid, from below; full to the brim means ready */
+#power i,#evrim i{position:absolute;inset:.38em;border-radius:50%;overflow:hidden;background:var(--sat)}#evrim i{inset:.24em}#power i::before,#evrim i::before{content:"";position:absolute;left:0;top:-.5em;width:200%;height:112%;background:linear-gradient(var(--zemin) 55%,var(--bos));-webkit-mask:var(--dalgacik) 0 0/50% 100% repeat-x;mask:var(--dalgacik) 0 0/50% 100% repeat-x;transform:translate(calc(var(--p,1)*-50%),calc((1 - var(--p,1))*92%))}
+#power::before,#split::before,#dur::before{content:"";position:absolute;z-index:1;left:17%;top:11%;width:27%;aspect-ratio:2;background:var(--isik) 0 0/100% auto no-repeat;pointer-events:none}#split::before,#dur::before{content:none}
+#power:not(.wait){animation:dolu .5s ease-out}@keyframes dolu{0%,to{scale:1}25%{scale:1.1 .92}55%{scale:.96 1.06}}
+#split{right:7.7rem;bottom:.3rem;width:4.5em;height:4.5em;background:var(--inci);box-shadow:0 .24em 0 var(--dis)}
+#split svg{width:1.8em;height:1.8em}#split span{font-size:.95em}
+#split circle{fill:currentColor}
+#split:disabled{background:#ffffff8c;box-shadow:none;color:#1b0a2eb3}
+
+/* arranging the buttons */
+#hud.duzende{pointer-events:auto}#hud.duzende::before{content:"";position:absolute;inset:0;background:#1b0a2e80}
+.duzende #alan>:not(#petri),.duzende #petri>:not(#tabak){pointer-events:auto;touch-action:none;cursor:grab;outline:2px dashed #ffffffb3;outline-offset:4px}.duzende #petri>:not(#tabak,#halka){outline:none}.duzende #alan>.secili:not(#petri),.duzende .secili>#halka{outline:4px solid #fff}.duzende #alan>.carpti:not(#petri),.duzende .carpti>#halka{outline-color:#ff5168}
+.duzende #power,.duzende #split,.duzende #dur{--press:0px}.duzende #pad,.duzende #power,.duzende #split,.duzende #dur{z-index:3}
+.duzende #pad{background:radial-gradient(circle,#ffffffb3 calc(46% - 1px),#fff0 46%) center/50% 50% no-repeat,#ffffff14;box-shadow:inset 0 0 0 2.5px #ffffffcc}
+.kart{position:absolute;background:var(--kagit);border-radius:2.3rem 1.9rem 2.2rem 1.8rem/2rem 2.3rem 1.8rem 2.2rem;text-align:center}.kart h2{font-size:1.4rem}
+#duzen{left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:grid;gap:.5rem;width:min(100% - 32px,17.5rem);padding:1rem 1rem 1.7rem;transition:opacity .15s}
+#duzen.cekil{opacity:.12;pointer-events:none}#duzenS{line-height:1.25;color:var(--soluk);text-wrap:balance}
+#duzenB{display:flex;align-items:center;justify-content:space-between;padding:.3rem;border-radius:2rem;background:var(--sat);font-size:1.1rem}#duzenB .yuv{box-shadow:none}#duzenB .yuv:disabled{opacity:.4}
+/* choosing the camera: a card at the bottom, the world lives on above it */
+#bakis{position:fixed;left:50%;bottom:calc(14px + var(--b));transform:translateX(-50%);z-index:3;display:grid;gap:.8rem;width:min(100% - 24px,28rem);padding:1rem .9rem 1.8rem}#bakis .go{min-height:3.3rem;font-size:1.35rem}
+#acilar{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}#acilar button{display:grid;justify-items:center;gap:.3rem;padding:.6rem .1rem .55rem;border-radius:1.2rem;font-weight:600;font-size:.94rem;line-height:1.15;color:var(--soluk)}#acilar svg{width:min(100%,5.2rem);height:auto}#acilar [aria-checked=true]{color:var(--d0);font-weight:700}#acilar>.akan{fill:var(--yol)}#acilar:not(.akar) [aria-checked=true]{background:var(--yol)}
+.bitis{display:flex;align-items:center;gap:.4rem}.bitis .duz{flex:none}.bitis .go{flex:1;width:auto;min-height:3rem;font-size:1.25rem}
+
+/* choosing an evolution */
+#evo{position:fixed;left:0;right:0;bottom:calc(var(--b) + 11.1rem);padding:0 12px;display:grid;justify-items:center;gap:.7rem;animation:rise .25s ease-out}
+#evo h2{font-size:1.4rem;padding:.4rem 1.2rem .45rem;border-radius:1.6rem 1.35rem 1.55rem 1.3rem/1.4rem 1.6rem 1.35rem 1.5rem;background:var(--inci)}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;width:min(100%,30rem)}
+#cards button{display:grid;justify-items:center;align-content:start;gap:.4rem;padding:.9rem .4rem .85rem;border-radius:2.1rem 1.5rem 1.9rem 1.6rem/1.7rem 2rem 1.6rem 2.1rem;background:var(--inci);box-shadow:0 .3rem 0 #1b0a2e59;text-align:center;animation:damla .34s backwards ease-out}#cards button:nth-child(2){border-radius:1.6rem 2rem 1.6rem 1.9rem/2rem 1.6rem 2.1rem 1.6rem;animation-delay:.05s}#cards button:nth-child(3){animation-delay:.1s}@keyframes damla{0%{scale:.5 .7}55%{scale:1.05 .96}80%{scale:.985 1.02}to{scale:1}}
+#cards button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b0a2e59}
+#cards i{width:4rem;height:4rem;margin:-.15rem 0;background:url(resim/evrimler.webp) calc(var(--c)*100%/11) 50%/1200% 100% no-repeat} /* twelve pictures side by side, in the order of EVOS (veri.js) */
+#cards b{font-size:1.1rem;line-height:1.1}#cards span{font-size:.94rem;line-height:1.2;color:var(--soluk);text-wrap:balance}#cards small{font-size:.875rem;color:var(--d0);font-weight:700;padding:.1rem .6rem;border-radius:1rem;background:var(--sat)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+
+/* ---------- pause: the sheet rises from below, the dish with this world on its edge ---------- */
+#ara{position:fixed;inset:0;z-index:6;overflow:hidden;background:linear-gradient(#1b0a2e99,#1b0a2e4d 45%)}
+.levha{position:absolute;left:0;right:0;bottom:0;padding:5.2rem calc(var(--r) + 1.3rem) calc(var(--b) + 1.8rem) calc(var(--l) + 1.3rem);text-align:center;animation:levha .36s cubic-bezier(.2,.85,.3,1)}@keyframes levha{from{transform:translateY(110%)}}
+.levha>.kap{--s:8.6rem;--rim:9px;--golge:#1b0a2e40;position:absolute;left:50%;top:-4.6rem;transform:translateX(-50%)}
+body:has(#ara:not([hidden])) #evo{visibility:hidden}
+/* the swarm moves up with it, so that it stays in sight */
+body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transform .36s cubic-bezier(.2,.85,.3,1)}
+#ara .icerik{display:grid;gap:.6rem;width:min(100%,24rem);margin:0 auto}
+#araT{font-size:2rem}#araM{font-size:1.1rem;color:var(--soluk)}.secim{display:grid;gap:.55rem;margin:.7rem 0 .5rem}.secim .satir{min-height:3.7rem}.secim svg{width:1.6rem;height:1.6rem}
+.kapali,[aria-checked=false]>svg .acik{display:none}[aria-checked=false]>svg .kapali{display:block}
+
+/* ---------- the end of a round: the painted world in the dish, the ranking on the sheet ---------- */
+#end{position:fixed;inset:0;z-index:5;background:var(--zemin)}
+.sf{height:100%;display:grid;grid-template:"t" auto "e" auto "s" minmax(0,1fr) "k" fit-content(76%)/minmax(0,1fr)}
+.sahne{grid-area:s;position:relative;container-type:size;display:grid;place-items:center;min-height:0}
+.sf>.kagit{grid-area:k;display:flex;flex-direction:column;min-height:0;padding:.5rem calc(var(--r) + 1.15rem) calc(var(--b) + 1rem) calc(var(--l) + 1.15rem);text-align:center}
+#end .sf{grid-template-rows:0 auto minmax(8.5rem,1fr) auto}
+#end .sahne{padding:calc(var(--t) + .4rem) 0 1.6rem}
+#endC{position:absolute;inset:0;width:100%;height:100%}
+#endT{font-size:2.35rem;line-height:1.05}
+#endS{margin-top:.2rem;color:var(--soluk);text-wrap:balance}
+#endO{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;margin:.55rem 0 .2rem}#endO li{display:flex;align-items:center;gap:.35rem;min-height:2.1rem;padding:0 .85rem;border-radius:1.25rem 1.05rem 1.2rem 1rem/1.05rem 1.25rem 1rem 1.2rem;background:var(--sulu);box-shadow:inset 0 -.14rem 0 var(--yol);font-weight:700;font-size:1.08rem}#endO svg{width:1.25rem;height:1.25rem}#endO .yeni{padding:0;background:var(--jole);box-shadow:none;color:#fff}#endO .yeni button{display:flex;align-items:center;gap:.5rem;min-height:max(2.6rem,40px);padding:0 1.05rem 0 .4rem;border-radius:inherit}#endO .im{display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--kagit);color:var(--d0)}#endO .isaret{width:1.65rem;height:1.65rem}#endO .uclu i{width:.7rem;height:.7rem;background:none;box-shadow:inset 0 0 0 2px #fff}#endO .uclu .var{background:#fff}
+#endK{display:flex;align-items:center;gap:.8rem;margin:.5rem auto .2rem;text-align:start}#endK b{display:block;font-size:1.35rem;letter-spacing:.06em;user-select:text;-webkit-user-select:text}
+#rank{position:relative;flex:0 1 auto;width:100%;min-height:4.6rem;margin:.45rem auto .7rem;padding-bottom:.2rem;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}#rank::-webkit-scrollbar{display:none}#rank.kayan{-webkit-mask:linear-gradient(#0000,#000 1.1rem);mask:linear-gradient(#0000,#000 1.1rem)}
+#rank li{display:grid;grid-template-columns:1.6rem 2.1rem minmax(0,6rem) minmax(2rem,1fr) 3.1rem;gap:.55rem;align-items:center;height:var(--h,2.2rem);padding:0 .7rem 0 .4rem;font-size:1.05rem;font-weight:600;line-height:1.1;text-align:start}
+#rank em{text-align:center;color:var(--soluk);font-weight:700}#rank .face{width:100%;max-width:calc(var(--h,2.2rem) - .1rem)}#rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rank strong{text-align:end;font-weight:700;font-variant-numeric:tabular-nums}
+#rank .cizgi i{animation:dol .7s .15s ease-out backwards}@keyframes dol{from{width:.6rem}}
+#rank .me{height:calc(var(--h,2.2rem) + .35rem);border-radius:1.4rem 1.2rem 1.35rem 1.15rem/1.2rem 1.4rem 1.15rem 1.35rem;background:linear-gradient(#ffffff80,#ffffff80) 50% .2rem/calc(100% - 2.4rem) .13rem no-repeat,linear-gradient(var(--zemin) 60%,var(--bos));box-shadow:0 .2rem 0 var(--yol);--soluk:var(--d0)}#rank .me *{font-weight:700}#rank .me .cizgi{background:#fff}#rank .me .cizgi i{background:var(--d0)}
+/* three against three: a row for each side, under it its three swarms */
+#rank .takim{grid-template-columns:1.6rem auto minmax(2rem,1fr) 3.1rem}#rank .uye{grid-template-columns:calc(var(--h,2.2rem)*.82) minmax(0,1fr) auto;height:calc(var(--h,2.2rem)*.86);padding-left:2.5rem;padding-right:.8rem;font-size:1rem}#rank .uye strong{font-weight:600;color:var(--soluk)}#rank .uye+.takim{margin-top:.35rem}
+#endO .bulunan{background:linear-gradient(#ffffffb3,#fff0 45%) var(--m,#b9f4e0);box-shadow:inset 0 -.14rem 0 var(--n,#80e8c8)}#endO .madde{width:1.5rem!important;height:1.5rem!important}
+#end .duz{margin:.45rem auto 0}
+/* a life that came back, worlds that woke up, and twice the iksir for an ad */
+#endO .geldi{background:linear-gradient(#ffffffb3,#fff0 45%) #ffc9d6;box-shadow:inset 0 -.14rem 0 #ff9db3}#endO .kalp{width:1.35rem;height:1.3rem;color:var(--d0)}
+#katla{align-self:center;width:min(100%,21rem);min-height:3.3rem;margin:.5rem auto .15rem;font-size:1.28rem;--s0:#defaf0;--s1:#80e8c8;--s2:#43d3a6}#katla>span{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}#katla>span svg{width:1.4rem;height:1.4rem}#katla s{opacity:.6;font-weight:600}
+/* the dance of a germ that is fully grown, after a won round */
+#dans{position:absolute;left:0;top:0;pointer-events:none;transform-origin:50% 92%}.canli #dans{animation:dans 1.5s ease-in-out infinite}@keyframes dans{0%,100%{transform:scale(1.05,.93)}18%{transform:translateY(-15%) rotate(-9deg) scale(.95,1.07)}34%,50%{transform:scale(1.06,.92)}68%{transform:translateY(-15%) rotate(9deg) scale(.95,1.07)}84%{transform:scale(1.03,.96)}}
+@media(orientation:landscape) and (max-width:680px){#endO .bulunan{gap:.12rem;padding:0 .5rem;font-size:.92rem}#endO .bulunan .madde{width:1.25rem!important;height:1.25rem!important}}
+
+@media(min-height:900px) and (max-width:699px){#rank li{--h:2.5rem}}
+@media(prefers-reduced-motion:reduce){#cards button,#power:not(.wait),#evo,#saat.son *,#rank .cizgi i,#say.on,.levha{animation:none}body:has(#ara:not([hidden])) #cv{transition:none}}
+/* a wide screen: the middle is free up to the top, so the message stands there */
+@media(min-aspect-ratio:3/2) and (min-height:560px){#msg{top:calc(var(--t) + 1.1rem);max-width:max(15rem,100% - 46rem)}}
+/* the narrowest phones */
+@media(max-width:350px){#endO{gap:.3rem}#endO .kisa{display:none}#endO li{gap:.25rem;padding:0 .6rem;font-size:1rem}#split{right:1.15rem;bottom:7.9rem}#evo{bottom:calc(var(--b) + 12.9rem)}#rank li{grid-template-columns:1.4rem 2rem minmax(0,5rem) minmax(1.5rem,1fr) 3rem;gap:.4rem}}
+/* tablets and computers: everything a step bigger */
+@media(min-width:700px) and (min-height:760px){html{font-size:21px}#rank li{--h:2rem}}
+/* small phones */
+@media(max-height:660px) and (max-aspect-ratio:1/1){#end .sf{grid-template-rows:0 auto minmax(6.6rem,1fr) auto}}
+@media(max-height:700px){html{font-size:15px}#rank li{--h:1.75rem}#endT{font-size:1.9rem}#end .go{min-height:3.4rem}#rank{margin:.3rem auto .6rem}#end .duz{margin-top:.25rem;min-height:2.7rem}#endO{margin-top:.35rem}}
+/* wide: the dish on the left, the sheet with a wave down its side on the right */
+@media(min-aspect-ratio:1/1){
+  .sf{grid-template:"t k" auto "e k" auto "s k" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.08fr)}#end .sf{grid-template:"s k" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.08fr)}.sahne,#end .sahne{padding:0 1.4rem 0 0}
+  .sf>.kagit{justify-content:center;padding:calc(var(--t) + 1rem) calc(var(--r) + 1.5rem) calc(var(--b) + 1rem) 1.2rem}.sf>.kagit>*{width:100%;max-width:28rem;margin-inline:auto}
+  .sf>.kagit::before{content:none}
+}
+@media(orientation:landscape) and (max-height:350px){#endO{gap:.25rem}#endO .kisa{display:none}#endO li{padding:0 .55rem}#end .go{padding-inline:.6rem}}
+@media(min-width:900px) and (max-width:1250px) and (min-height:760px){html{font-size:18px}}
+/* a phone held sideways */
+@media(orientation:landscape) and (max-height:559px){
+  html{font-size:15px}
+  #bakis{grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;width:min(100% - 24px - var(--l) - var(--r),47rem);padding:.6rem .8rem .8rem 1.2rem;bottom:calc(10px + var(--b))}#bakis h2{max-width:5rem;text-align:start}#acilar svg{width:auto;height:2.9rem}#acilar button{padding:.45rem .2rem .4rem}#bakis .go{width:auto;padding:0 1.5rem}
+  .sf>.kagit{padding-top:calc(var(--t) + .5rem);padding-bottom:calc(var(--b) + .5rem)}
+  #endT{font-size:1.65rem}#endS{margin:0}#endO{margin:.25rem 0 0}#endO li{min-height:1.8rem;font-size:1rem}#rank{margin:.2rem auto .4rem}#rank li{--h:1.5rem;font-size:.98rem}#rank .me{height:1.75rem}.ayak{display:flex;align-items:center;gap:.5rem}#end .go{min-height:2.8rem;font-size:1.3rem;flex:1;width:auto}#end .duz{margin:0;flex:none}
+  .levha{padding:1.1rem calc(var(--r) + 1.5rem) calc(var(--b) + 1.2rem) calc(var(--l) + 13rem)}.levha>.kap{left:calc(var(--l) + 2.6rem);top:-1.6rem;transform:none}body:has(#ara:not([hidden])) #cv{transform:translateY(-16vh)}#ara .icerik{grid-template-columns:1fr 1.15fr;align-items:center;gap:.4rem 1.3rem;width:min(100%,46rem)}.unvan{align-self:end}.secim{grid-area:1/2/3/3;margin:0}.secim .satir{min-height:3.3rem}#devam{align-self:start;min-height:3.3rem;font-size:1.35rem}
+  #say{top:80%;font-size:6rem}#msg{top:auto;bottom:calc(var(--b) + 26px);max-width:calc(100% - 26rem)}#evo{bottom:calc(var(--b) + 14px);left:9.6rem;right:12.3rem}#evo h2{font-size:1.2rem}#duzen{left:56%}
+}

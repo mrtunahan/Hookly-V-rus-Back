@@ -1,0 +1,29 @@
+{
+  "name": "Germ Gang",
+  "short_name": "Germ Gang",
+  "description": "Mikrop çetenle uyuyan dünyayı kendi rengine boya. Tek parmakla oynanan, tarayıcıda çalışan Türkçe oyun.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#171862",
+  "icons": [
+    {
+      "src": "simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "simge-kenarli-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

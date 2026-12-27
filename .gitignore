@@ -8,6 +8,6 @@ android/keystore.properties
 server/data.json
 server/*.tmp
 tests/out/
-# Germ Gang website: built output and the contact details of the publisher
-site/yayin/
+# Germ Gang website: the version with the support address filled in
+site/dolu/
 site/ayar.yerel.json
