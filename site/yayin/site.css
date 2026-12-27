@@ -1,0 +1,28 @@
+/* Germ Gang: the pages around the game (privacy, support, not found). Paper, one germ and its colour at the top, words below. Colours come from TONE in sanat.js. */
+:root{--kagit:#fffaf0;--d0:#171862;--d1:#1f62cc;--a1:#2cb0f0;--a2:#c4f7ff;--soluk:#5b5a86}
+[data-renk=puf]{--d0:#2b0a56;--d1:#6826b6;--a1:#a058f0;--a2:#efccff;--soluk:#66547f}
+[data-renk=lumen]{--d0:#4a1a40;--d1:#a8480f;--a1:#ffb824;--a2:#fff2a6;--soluk:#75556c}
+*{box-sizing:border-box}
+html{background:var(--kagit);color:var(--d0);font:500 1.125rem/1.55 Fredoka,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+a{color:var(--d1);text-underline-offset:.18em;text-decoration-thickness:.1em}
+a:focus-visible{outline:3px solid var(--d1);outline-offset:3px;border-radius:.4rem}
+.tepe{position:relative;background:linear-gradient(var(--d0),var(--d1));color:var(--kagit);padding:max(1rem,env(safe-area-inset-top)) max(1.25rem,env(safe-area-inset-right)) 0 max(1.25rem,env(safe-area-inset-left))}
+.tepe .ic{position:relative;z-index:1;max-width:41.5rem;margin:auto;display:grid;grid-template-columns:1fr auto;gap:.6rem 1rem;align-items:start;min-height:11.5rem}
+.logo{display:inline-block;width:8.4rem;--ad:var(--kagit);--adI:rgba(255,255,255,.55);--adG:rgba(0,0,0,.18)}
+.logo svg{display:block;width:100%;height:auto}
+.tepe a:focus-visible{outline-color:var(--kagit)}
+.geri{justify-self:end;width:2.9rem;height:2.9rem;display:grid;place-items:center;border-radius:.95rem;background:linear-gradient(#e4f8ff 46%,var(--a1) 46%);box-shadow:0 0 0 2.5px #f2fbff,0 0 0 4px var(--d0);color:var(--d0);margin:.25rem .25rem 0 0}
+.geri svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+h1{grid-column:1;align-self:end;margin:0 0 .3rem;font-weight:700;font-size:clamp(2rem,8vw,3rem);line-height:1.08;text-wrap:balance}
+.kim{grid-column:2;align-self:end;width:clamp(7rem,28vw,10rem);height:auto;margin:0 0 -2.6rem}
+.akan{height:5.4rem;margin-top:-1px;color:var(--d1);overflow:hidden}.akan svg{display:block;width:max(100%,1640px);height:100%}
+main{flex:1;width:100%;max-width:44rem;margin:0 auto;padding:1rem max(1.25rem,env(safe-area-inset-right)) 2.5rem max(1.25rem,env(safe-area-inset-left))}
+.kisa{margin:0 0 2rem;font-size:1.35rem;line-height:1.42;text-wrap:pretty}
+h2{margin:2.1rem 0 .35rem;font-weight:700;font-size:1.35rem;line-height:1.25}
+p{margin:0 0 .8rem;max-width:62ch;text-wrap:pretty}
+ul{margin:0 0 .8rem;padding-left:1.2rem;max-width:60ch}li{margin:.25rem 0}li::marker{color:var(--a1)}
+.yaz{display:inline-flex;align-items:center;min-height:3.4rem;margin:.3rem 0 .9rem;padding:.4rem 1.6rem;border-radius:1.7rem;background:var(--d0);color:var(--kagit);font-weight:600;font-size:1.25rem;text-decoration:none;overflow-wrap:anywhere}
+.not{color:var(--soluk)}
+footer{width:100%;max-width:44rem;margin:0 auto;padding:1.1rem max(1.25rem,env(safe-area-inset-right)) max(1.6rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;color:var(--soluk)}
+footer a{display:inline-flex;align-items:center;min-height:2.6rem;color:inherit}
