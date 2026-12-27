@@ -32,6 +32,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `kasa.js` | Reklamın, ödemenin, mağaza fiyatlarının, geri yüklemenin ve ölçümün bağlandığı yerler; bu denemede örnek pencereler |
 | `kopru.js` | Uygulamanın içinde `kasa.js`'i AdMob'a ve RevenueCat'e bağlayan köprü. Kimlikler boşken hiçbir şey yapmaz |
 | `premium.js` | Premium: hediyenin başı ve sonu, simgeleri |
+| `hesap.js` | İlerlemeni koru: Google ya da Apple ile isteğe bağlı giriş, ilerlemenin hesaba kopyalanması. Hizmet bağlı değilken görünmez |
 | `raflar.js` | Mağazanın desen, madde ve paket rafları (iksir, Premium, Başlangıç paketi, Reklamsız) |
 | `desen.js` | On altı desenin tek çizimi: mağazada, turda ve tur sonunda aynı desen |
 | `sezon.js` | Sıralama sekmesindeki sezon yolu: iki yanlı DNA sarmalı, uçan ödüller, Sezon Kartı |
@@ -133,9 +134,19 @@ Her gün üç görev (`TASKS`), her hafta bir kuralı değişik bir harita (`EVE
 - **Satın alımları geri yükle** (Ayarlar): Reklamsız, Başlangıç paketi, süren Premium ve sınırsız can, içinde bulunulan ayın Sezon Kartı geri gelir. İksir şişeleri ve iksirle alınanlar geri gelmez, çünkü ilerleme telefondadır.
 - **Ölçüm** (`Kasa.olcum`): Boştur; hiçbir şey saklanmaz ve gönderilmez. Bir işlev verilirse şu olayları alır: `tur`, `can-bitti`, `reklam` (`odul` ya da `ara`), `hediye`, `hediye-bitti`, `satin` (ilk satın alma işaretli). Her birinde oyuncunun kaçıncı günü olduğu ve hediyesinin süresi vardır. Bağlanmadan önce gizlilik metni (`site/sayfalar.js`) değişmelidir.
 
+*İlerlemeni koru* (`hesap.js`): Google ya da Apple ile giriş isteğe bağlıdır. Oyun başta giriş istemez, girişsiz hiçbir şey kilitlenmez. **Hizmet yalnızca sitede, sunucusunda `site/hesap.sh` çalıştırılınca bağlanır (`site/hesap-baglan.js`). Bağlı değilken oyuncu bunların hiçbirini görmez ve telefondan bir şey çıkmaz.**
+
+- **Akış:** Ayarlar'ın en üstündeki satır, doğum yılı, Kilitli Şişe ekranı. Oyun hesaba kopyalanırken şişe kilitlidir, varınca kilit onaya döner. Çıkış ve hesap silme "Hesabın" penceresindedir. Oyun bunu kendiliğinden yalnızca bir kez, ilk satın almadan sonra söyler.
+- **Yaş** (`YAS`, 16): Yalnızca yıl sorulur, tekerlek boş açılır ve yıl saklanmaz; hesabın açılıp açılamayacağı ya da hangi yıldan sonra açılabileceği saklanır. Yaşı küçük olana hesap açılmaz, satır kalkar, oyunun tamamı açık kalır.
+- **Hizmet** (`Hesap.use(hizmet)`): `yollar`, `gir(yol)`, `al()`, `koy(kayit, an)`, `cik()`, `sil()`; ne verecekleri dosyanın başında yazar. Hesapta duran: ilerleme, oyuncu adı, resmi ve seçili virüsü. Sunucu `koy`'da kendi kaydının `an`'ını denetlemek zorundadır, yoksa iki telefon birbirinin üstüne yazar.
+- **Ne zaman kaydedilir:** Bir şey kazanıldıktan 3 saniye sonra ve oyundan çıkarken. Bağlantı yoksa internet gelince.
+- **İki telefon** (`Prog.swap`): Yalnızca öteki telefon ilerlediyse onun oyunu sessizce gelir. İkisi de ilerlediyse oyuncu seçer, seçene kadar hiçbirinin üstüne yazılmaz. Seçilmeyende parayla alınan ne varsa kalana geçer (iksir şişesi, süren Premium ve sınırsız can, Reklamsız, Başlangıç paketi, ayın Sezon Kartı) ve iki kez sayılmaz (`odeme`). Canlar o telefonun canlarıdır.
+- **Sitede:** Giriş pencereyle değil, sayfadan Google'a ya da Apple'a gidip dönerek olur; dönüşü `Hesap.back(yol, nasil)` karşılar. Kilitli Şişe penceresinde gizlilik sayfasına bağlantı vardır. Hesap sunucudan silinince Apple'daki izin de geri alınır. Kayıt hizmeti ve açma adımları: `site/README.md`.
+- **Uygulamada:** Android ve iPhone uygulamasında giriş ayrıca bağlanmalıdır, Google uygulama içi tarayıcıda girişe izin vermez. iPhone'da Google varsa Apple da olmalıdır.
+
 Sayaçlar `ilerleme.js` içindedir; kayıt telefonda durduğu için sunucusuz sürümde sınırlar kesin değildir. Satılmayanlar: hız, direnç, kupa, daha güçlü evrim, harita, mod ve rastgele ödül.
 
-**Kayıt:** `isik-ruh`, `isik-harita`, `isik-mod`, `isik-ad`, `isik-yuz`, `isik-harita-kapali` ve ilerlemenin tamamı tek anahtarda: `isik-ilerleme`. Kayıt telefondadır; tarayıcı verisi silinirse gider.
+**Kayıt:** `isik-ruh`, `isik-harita`, `isik-mod`, `isik-ad`, `isik-yuz`, `isik-harita-kapali` ve ilerlemenin tamamı tek anahtarda: `isik-ilerleme`. Hesaba bağlanan telefonda ayrıca `isik-hesap` vardır. Kayıt telefondadır; tarayıcı verisi silinirse gider.
 
 **Tur göstergeleri:** Hepsi sol üstte tek bir beyaz petri kabındadır, ekranın ortası boş kalır. Ortada harita, çevresinde yarış halkası durur: sol üstten başlar, sürüler birinciden sona saat yönünde dizilir, uyuyan toprak gridir. Taç birincide, koyu halkalı yüz sensin ve kendi diliminin üstünde gezersin; birinci olunca taç sana geçer. Kaptan üç damla sarkar: saat (sıvısı süreyle iner, son 45 saniyede sarı, son 15 saniyede kırmızı olur), sıran ile payın (birinciyken sarı) ve evrim sayın (sıvısı sonrakine yaklaştıkça yükselir). 3v3'te halkada iki takım vardır. Hedefli turda halkada hedef bayrağı durur, saat hedefi yazar ve önde giden yaklaştıkça sıvısı iner. Kabın beyaz gövdesi yalnız boyu ya da biçimi değişince çizilir (`plate`); damlaların yeri `stil.css`'tedir. Beliren iksir haritada yeşil bir şişe, beliren madde kendi renginde bir cam küredir. Çizim saniyede sekiz kezdir ve ikiye bölünür: bir karede harita, sonrakinde halka ile saat (`Hud.draw`'ın üçüncü değeri); boyalı zemin de sırayla yenilenir. Böylece hiçbir kare hepsini birden çizmez. Kıyı, duvar, yol ve akıntılar tur başında bir kez çizilir.
 

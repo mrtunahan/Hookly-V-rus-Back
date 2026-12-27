@@ -2,12 +2,14 @@
 # Germ Gang sitesini bir Linux sunucusuna kurar ya da günceller. Depo sunucuya çekildikten sonra:
 #   ilk kurulum:  sudo bash site/kur.sh germgang.ornek.com destek@ornek.com
 #   güncelleme:   git pull && sudo bash site/kur.sh
+#   Google ve Apple ile giriş: sudo bash site/hesap.sh (isteğe bağlı). Ondan sonra bu betik kayıt hizmetini de yeniler
 # Adres ve destek e-postası /etc/germ-gang.ayar dosyasında kalır. Bunlardan biri değişecekse ikisi yeniden yazılır.
-# Yalnızca kendi klasörünü (/var/www/germ-gang) ve kendi ayar dosyalarını yazar. Sunucudaki başka sitelere dokunmaz.
+# Yalnızca kendi klasörünü (/var/www/germ-gang) ve kendi ayar dosyalarını yazar, giriş açıksa hizmetin yerlerini de (site/sunucu/hizmet.sh). Sunucudaki başka sitelere dokunmaz.
 # Tanımadığı bir düzen görürse hiçbir şeyi değiştirmeden durur ve ne yapılacağını söyler.
 set -euo pipefail
 AD="${1:-}"; POSTA="${2:-}"; HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; SRC="$HERE/yayin"; ROOT=/var/www/germ-gang; AYAR=/etc/germ-gang.ayar; MARK=.germ-gang; YER=adres.germ-gang.invalid
-say(){ printf '\n%s\n' "$*"; }; stop(){ printf '\nDURDU: %s\n' "$*" >&2; exit 1; }
+say(){ printf '\n%s\n' "$*"; }; stop(){ printf '\nDURDU: %s\n' "$*" >&2; exit 1; }; kac(){ printf %s "$1" | sed 's/[&|\\]/\\&/g'; }
+. "$HERE/sunucu/hizmet.sh"
 
 if [ -f "$AYAR" ]; then [ -n "$AD" ] || AD="$(sed -n 1p "$AYAR")"; [ -n "$POSTA" ] || POSTA="$(sed -n 2p "$AYAR")"; fi
 AD="${AD#http://}"; AD="${AD#https://}"; AD="${AD%%/*}"; AD="$(printf %s "$AD" | tr 'A-Z' 'a-z')"
@@ -38,9 +40,12 @@ test_ >/dev/null 2>&1 || { test_ || true; stop "Sunucunun bugünkü ayarlarında
 if [ ! -f "$CONF" ] && grep -RqsE "(server_name|ServerName|ServerAlias)[^;#]*[[:space:]]${AD//./\\.}([[:space:];]|$)" /etc/nginx /etc/apache2; then stop "$AD için sunucuda başka bir ayar dosyası var. Ona dokunmadım."; fi
 if [ -f "$CONF" ] && ! grep -qE "[[:space:]]${AD//./\\.}([[:space:];]|$)" "$CONF"; then stop "Site daha önce başka bir adresle kurulmuş ($CONF). Adresi değiştirmek için önce o dosyayı kaldır."; fi
 
+# --- giriş açıksa (site/hesap.sh) önce kayıt hizmeti yenilenir. O açılmadan sitede hiçbir şey değişmez
+HESAPLI=; if [ -f "$GIZLI" ]; then hizmet_kur "$HERE/sunucu"; mapfile -t HESAPLI < <("$NODE" "$HERE/sunucu/ayar.js" goster "$GIZLI"); [ -n "${HESAPLI[0]:-}" ] || stop "$GIZLI okunamadı. Site eski hâliyle açık."; fi
+
 # --- dosyalar: önce yana kopyalanır, sonra tek adımda yer değiştirir. Bir önceki sürüm $ROOT.eski içinde kalır
 mkdir -p /var/www; NEW="$(mktemp -d /var/www/.germ-gang.XXXXXX)"; trap 'rm -rf "$NEW"' EXIT
-cp -R "$SRC/." "$NEW/"; touch "$NEW/$MARK"; rm -f "$NEW/_headers"; [ "$WEB" = apache2 ] || rm -f "$NEW/.htaccess"
+cp -R "$SRC/." "$NEW/"; if [ -n "${HESAPLI[0]}" ]; then cp -R "$SRC-hesap/." "$NEW/"; grep -rlE 'data-hesap=""|germ-gang\.invalid' "$NEW" | while IFS= read -r f; do sed -i "s|data-hesap=\"\"|data-hesap=\"${HESAPLI[0]}\"|; s|yayinci\.germ-gang\.invalid|$(kac "${HESAPLI[1]}")|g; s|ulke-tr\.germ-gang\.invalid|$(kac "${HESAPLI[2]}")|g; s|ulke-en\.germ-gang\.invalid|$(kac "${HESAPLI[3]}")|g" "$f"; done; fi; touch "$NEW/$MARK"; rm -f "$NEW/_headers"; [ "$WEB" = apache2 ] || rm -f "$NEW/.htaccess"
 grep -rlF "$YER" "$NEW" | while IFS= read -r f; do sed -i "s/destek@${YER//./\\.}/$POSTA/g; s/${YER//./\\.}/$AD/g" "$f"; done
 find "$NEW" -type d -exec chmod 755 {} +; find "$NEW" -type f -exec chmod 644 {} +
 if [ -d "$ROOT" ]; then rm -rf "$ROOT.eski"; mv "$ROOT" "$ROOT.eski"; fi; mv "$NEW" "$ROOT"; printf '%s\n%s\n' "$AD" "$POSTA" > "$AYAR"; chmod 600 "$AYAR"; say "Dosyalar yerinde: $ROOT"
@@ -94,6 +99,7 @@ N
     a2enmod -q headers deflate mime dir >/dev/null; a2ensite -q germ-gang >/dev/null; fi
   if ! test_ >/dev/null 2>&1; then test_ || true; [ "$WEB" = nginx ] || a2dissite -q germ-gang >/dev/null || true; rm -f "$CONF" ${LINK:+"$LINK"}; stop "Yeni ayar sunucuya uymadı, geri aldım. Başka siteler etkilenmedi."; fi
   reload_; sleep 1; say "$WEB ayarı eklendi: $CONF"; fi
+[ -z "${HESAPLI[0]}" ] || kapi_ac
 IN="$(curl -s -m 10 -o /dev/null -w '%{http_code}' --noproxy '*' -H "Host: $AD" http://127.0.0.1/gizlilik/ || true)"; [[ "$IN" =~ ^(200|301|302|308)$ ]] || stop "Site sunucunun içinden açılmadı (yanıt: $IN)."
 
 # --- güvenli bağlantı (https). Let's Encrypt sertifikası, kendiliğinden yenilenir
@@ -104,5 +110,7 @@ if ! grep -qE 'ssl_certificate|SSLCertificateFile' "$CONF" ${LINK:+"$LINK"} /etc
   if ! command -v certbot >/dev/null || ! certbot plugins 2>/dev/null | grep -q "^\* ${WEB%2}"; then command -v apt-get >/dev/null || stop "Site http ile açık. https için certbot kur ve aynı komutu yeniden çalıştır."; say "Sertifika aracı (certbot) kuruluyor."; apt-get update -q >/dev/null; DEBIAN_FRONTEND=noninteractive apt-get install -y -q certbot "$P" >/dev/null; fi
   certbot --"${WEB%2}" -d "$AD" --non-interactive --agree-tos --register-unsafely-without-email --redirect || stop "Site http ile açık ama sertifika alınamadı (nedeni yukarıda). Düzelince aynı komutu yeniden çalıştır."; fi
 OUT="$(curl -s -m 15 -o /dev/null -w '%{http_code}' "https://$AD/" || true)"; [ "$OUT" = 200 ] || stop "https://$AD yanıtı beklenen gibi değil: $OUT"
+acildi(){ local i; for i in $(seq 1 20); do curl -s -m 10 "https://$AD/api/durum" | grep -q '"tamam":true' && return 0; sleep .5; done; return 1; } # web sunucusu yeni ayarı birkaç saniyede devralır
+[ -z "${HESAPLI[0]}" ] || acildi || stop "Site açık ama giriş hizmetine dışarıdan ulaşılamıyor (https://$AD/api/durum). Bu çıktıyı Claude'a göster."
 say "BİTTİ. Germ Gang canlıda: https://$AD"
 printf 'Gizlilik: https://%s/gizlilik/  Destek: https://%s/destek/\nİngilizce: https://%s/privacy/  https://%s/support/\n' "$AD" "$AD" "$AD" "$AD"

@@ -20,14 +20,57 @@ git pull && sudo bash site/kur.sh
 
 `kur.sh` dosyaları `/var/www/germ-gang` klasörüne koyar, nginx ya da Apache için ayrı bir site ayarı yazar ve Let's Encrypt sertifikası alır (Let's Encrypt'in kullanım şartları kabul edilmiş olur). Adres ve destek e-postası sunucuda `/etc/germ-gang.ayar` içinde kalır. Bir önceki sürüm `/var/www/germ-gang.eski` klasöründedir. Başka sitelere dokunmaz; yönetim paneli, Docker ya da başka bir web sunucusu görürse hiçbir şeyi değiştirmeden durur.
 
+## Google ve Apple ile girişi açmak
+
+İsteğe bağlıdır. Açılmadıkça oyunda girişle ilgili hiçbir şey görünmez, sunucuya kayıt gelmez. Site https ile açıldıktan sonra sunucuda:
+
+```bash
+sudo bash site/hesap.sh
+```
+
+Betik yayıncının adını, sunucunun ülkesini ve anahtarları sorar. Anahtarları Google'a ve Apple'a sorup doğrular, kayıt hizmetini kurar, gizlilik sayfasını ve hesap silme sayfasını siteye koyar. Bir değeri değiştirmek ya da sonradan Apple'ı eklemek için yeniden çalıştırılır, boş bırakılan soruda eski değer kalır. Sonraki `kur.sh` güncellemeleri hizmeti de yeniler; yeni hizmet açılmazsa eskisine döner ve siteye dokunmaz.
+
+**Google** (ücretsiz), [console.cloud.google.com](https://console.cloud.google.com):
+
+1. Germ Gang için ayrı bir proje aç.
+2. "Google Auth Platform" bölümünde uygulamanın adını, destek e-postasını yaz, kitle olarak "External" seç. Kapsam (scope) ekleme, logo yükleme.
+3. "Clients" bölümünde "Web application" türünde bir istemci oluştur. "Authorized redirect URIs" alanına betiğin gösterdiği adresi yaz: `https://<adres>/api/donus/google`
+4. Client ID ile Client secret'ı `hesap.sh` sorduğunda ver.
+5. "Audience" bölümünde "Publish app" de. Deneme (Testing) hâlinde yalnızca elle eklenen en çok 100 kişi girebilir.
+
+**Apple** (ücretli Apple Developer hesabı ister, sonradan eklenebilir), "Certificates, Identifiers & Profiles":
+
+1. Bir App ID aç, "Sign in with Apple"ı işaretle.
+2. Bir Services ID aç, "Sign in with Apple"ı yapılandır: App ID'yi seç, alan adını ve `https://<adres>/api/donus/apple` dönüş adresini yaz.
+3. "Keys" bölümünde "Sign in with Apple" için bir anahtar aç, `.p8` dosyasını indir (bir kez iner).
+4. Services ID, Team ID, Key ID ve dosyanın içini `hesap.sh` sorduğunda ver.
+
+Anahtarlar yalnızca sunucuda `/etc/germ-gang-hesap.json` içinde durur. Repoya, PR'a ya da sohbete yazılmaz.
+
+**Ne saklanır:** Google'dan ya da Apple'dan ad, e-posta ve fotoğraf istenmez. Hesap, gelen numaradan üretilmiş bir koddur; yanında oyundaki ilerleme, oyuncu adı, resmi ve virüsü, açıldığı gün, son kaydın saati ve cihazların son giriş günü durur. Hesapların yeri `/var/lib/germ-gang`, her gün bir kopya alınır ve yedi gün kalır. Silinen hesap kopyalardan da hemen silinir.
+
+**Yedek:** İki yer birlikte saklanır. `/etc/germ-gang-hesap.json` içindeki `anahtar` kaybolursa hesap dosyalarının kime ait olduğu bir daha bulunamaz.
+
+```bash
+sudo tar czf germ-gang-yedek.tar.gz /etc/germ-gang-hesap.json /var/lib/germ-gang
+```
+
+Yedek dosyası gizlidir. Silinen hesaplar eski yedekte durmaya devam edeceği için yedekleri uzun tutma; gizlilik metni silinen hesabın hemen gittiğini söyler.
+
+Hizmetin durumu ve son satırları (içinde kişisel bilgi yoktur):
+
+```bash
+sudo systemctl status germ-gang
+```
+
 ## Derlemek
 
 ```bash
-node tools/site.js          # site/yayin: repoda durur, sunucu bunu kullanır
+node tools/site.js          # site/yayin ve site/yayin-hesap: repoda durur, sunucu bunları kullanır
 node tools/site.js --dolu   # site/dolu: adres ve e-posta dolu, elle yüklenen yerler için (cPanel, Cloudflare Pages)
 ```
 
-`site/yayin/` **derlenmiş çıktıdır**: elle düzenleme. Oyun ya da sayfalar değişince ilk komutu çalıştır ve çıktıyı da commit et; `tests/site.test.js` eski kalırsa uyarır.
+`site/yayin/` ve `site/yayin-hesap/` **derlenmiş çıktıdır**: elle düzenleme. İkincisi, girişi açık bir sunucuda birincinin üstüne konan sayfalardır. Oyun ya da sayfalar değişince ilk komutu çalıştır ve çıktıyı da commit et; `tests/site.test.js` eski kalırsa uyarır.
 
 Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `site/ayar.yerel.json` dosyasından (git yok sayar) ya da `SITE_ILETISIM` ve `SITE_ADRES` değişkenlerinden alır. `ayar.json` içindeki `yayinci`, gizlilik sayfasında görünecek addır, boşsa o cümle çıkmaz. `tarih` "Son güncelleme" günüdür, metin değişince yenilenir.
 
@@ -38,6 +81,7 @@ Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `
 | `/` | Oyun. Ayarlar penceresinde Gizlilik ve Destek bağlantıları yalnızca sitede görünür |
 | `/gizlilik/`, `/destek/` | Türkçe |
 | `/privacy/`, `/support/` | İngilizce. App Store ve Google Play'in istediği adresler |
+| `/hesap-sil/`, `/delete-account/` | Oyunu açmadan hesap silme. Yalnızca girişi açık sitede vardır; Google Play de böyle bir adres ister |
 | `404.html` | Bulunamayan sayfa |
 
 ![Sayfalar](../docs/inceleme/isik-surusu/arayuz/site-sayfalari.webp)
@@ -49,7 +93,12 @@ Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `
 | `sayfalar.js` | Sayfaların metni |
 | `site.css` | Sayfaların görünümü (oyunun kendisi `deneme/isik-surusu/` içindeki stilleri kullanır) |
 | `kur.sh` | Sunucuda kurar ve günceller |
+| `hesap.sh` | Google ve Apple ile girişi açar |
+| `sunucu/sunucu.js` | Kayıt hizmeti. Yalnızca Node, paket yok; web sunucusu `/api/` isteklerini ona geçirir. Denetimi `tests/hesap.test.js` |
+| `sunucu/hizmet.sh`, `sunucu/ayar.js` | Hizmeti kuran parçalar (`/opt/germ-gang`, `germ-gang.service`), anahtar dosyası |
+| `hesap-baglan.js` | Sitedeki oyunu hizmete bağlar |
+| `hesap-sil.js` | Hesap silme sayfası |
 | `htaccess.txt`, `_headers` | Sunucu ayarları: ilki Apache/cPanel, ikincisi Cloudflare Pages ve Netlify için |
 | `simge-*.png`, `paylasim.jpg` | Uygulama simgeleri ve paylaşılan bağlantının resmi. Logo ya da karakterler değişirse `node tools/site-resim.js` yeniden çizer |
 
-**Gizlilik metni oyunla aynı kalmalı.** Bugünkü oyun dışarıya hiçbir şey göndermez; metin bunu söyler. Reklam ağı, ödeme, istatistik ya da sunucu bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.
+**Gizlilik metni oyunla aynı kalmalı.** Girişi kapalı sitede oyun dışarıya hiçbir şey göndermez; metin bunu söyler. Girişi açık sitede hesapta duranları tek tek yazan ikinci metin çıkar. Hizmetin sakladığı bir şey değişirse o metin de değişir. Reklam ağı, ödeme, istatistik ya da sunucu bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.

@@ -26,3 +26,8 @@ ul{margin:0 0 .8rem;padding-left:1.2rem;max-width:60ch}li{margin:.25rem 0}li::ma
 .not{color:var(--soluk)}
 footer{width:100%;max-width:44rem;margin:0 auto;padding:1.1rem max(1.25rem,env(safe-area-inset-right)) max(1.6rem,env(safe-area-inset-bottom)) max(1.25rem,env(safe-area-inset-left));display:flex;flex-wrap:wrap;gap:.2rem 1.5rem;color:var(--soluk)}
 footer a{display:inline-flex;align-items:center;min-height:2.6rem;color:inherit}
+/* deleting the account (hesap-sil.js) */
+#silme{margin:0 0 1rem;padding:1.2rem 1.25rem .5rem;border-radius:1.6rem;background:linear-gradient(#fff,var(--a2) 340%);box-shadow:0 0 0 2.5px var(--d0)}
+#silme .yaz{margin:.2rem .6rem .7rem 0;border:0;font-family:inherit;cursor:pointer}#silme .yaz:disabled{opacity:.55}
+#silme .duz{display:inline-flex;align-items:center;min-height:3rem;margin:0 0 .5rem;padding:0 .6rem;border:0;background:none;color:var(--d1);font:600 1.1rem Fredoka,system-ui,sans-serif;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+button:focus-visible{outline:3px solid var(--d1);outline-offset:3px}#silme .duz:focus-visible{outline-offset:-3px;border-radius:1.5rem}

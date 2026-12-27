@@ -22,7 +22,7 @@ function price(id){ return me.pay ? me.fiyat[id] || '' : trial ? FIYAT[id] : '';
 // a button that sells something: its price comes from the store. more: attributes, kind: its class
 function button(id, words, more, kind = 'go dolu'){ const p = price(id); return `<button class="${kind}" ${more}${p ? '' : ' disabled'}><span>${p ? `${words} ${p}`.trim() : me.pay ? 'Fiyat geliyor' : 'Yakında'}</span></button>`; }
 // name and price are said again before anything is paid
-async function buy(id, name){ if (me.pay){ if (busy || !price(id)) return false; busy = true; let no = false; try { no = await me.pay(id); } catch (e) {} busy = false; if (!no) return false; const first = !Prog.s.alim, ok = Prog.bought(id, no === true ? '' : no); if (ok) say('satin', { id, ilk:first }); return ok; }
+async function buy(id, name){ if (me.pay){ if (busy || !price(id)) return false; busy = true; let no = false; try { no = await me.pay(id); } catch (e) {} busy = false; if (!no) return false; const first = !Prog.s.alim, ok = Prog.bought(id, no === true ? '' : no); if (ok) say('satin', { id, ilk:first }); if (ok && first) Hesap.remind(id); return ok; }
   if (trial) Home.win('Ödeme yeri', `<div class="reklam"><p><b>${name}, ${price(id)}</b></p><p>Yayınlanan oyunda burada telefonunun mağazası ödemeyi alır.</p><p class="yazi">Bu denemede para alınmaz, bir şey satılmaz. Fiyatlar örnektir.</p></div><button class="go" data-x>Tamam</button>`); return false; }
 // came: the store has told something new, a price or a payment that took longer. Whatever page shows it is drawn again
 function came(list){ const got = list ? Prog.restored(list) : []; document.dispatchEvent(new Event('kasa')); return got; }
