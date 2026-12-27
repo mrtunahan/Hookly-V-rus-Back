@@ -1,0 +1,68 @@
+// Germ Gang: live rounds against real players, and the "Canlı" half of the Çevrimiçi tab. The round itself runs on the server (site/sunucu/canli.js); tel.js says what goes over the wire and keeps the world of this phone, oyun.js plays it like any other.
+// The website says where that server is (site/canli-baglan.js). Without one nothing of this is to be seen, and nothing is asked or sent.
+// Two ways in: the next round, with whoever comes, under the made-up name (Home.nick); or a room of one's own, which friends enter with its code or its link (#oda=KODU) and where everybody has the name of their profile.
+'use strict';
+const Canli = (() => {
+const { $, esc, ico, small, outbreak } = Home, WAIT = 8e3, QUIET = 3500, AGAIN = 25e3; // ms: for a connection, without a word during a round, for finding back into one
+const SAYS = { surum:'Oyunun yeni sürümü çıktı. Sayfayı yenile.', yogun:'Şu an bütün maçlar dolu. Birazdan yeniden dene.', yok:'Bu kodla açık bir oda yok. Kodu kontrol et.', oynuyor:'Odada tur sürüyor. Bitince yeniden katıl.', dolu:'Oda dolu.', kalabalik:'3v3 odasında en çok altı kişi olur.', kapali:'Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.', kapaniyor:'Sunucu yenileniyor. Birazdan yeniden dene.' };
+let url = '', s = null, now = '' /* '' nothing, 'bagla' on the way, 'bekle' in a queue or a room, 'oyun' in a round */, room = null, wrong = '', end = 0 /* when the queue is over */, run = null, lag = .05, sent = -1, sentAt = 0, heard = 0, asked = '', clock = 0, link = '';
+
+/* ---------- the connection ---------- */
+const kim = own /* the name of the profile goes only to a room of friends */ => { const g = Prog.gear(Home.spirit) || {}; return { ruh:Home.spirit, renk:Prog.skin(Home.spirit), esya:[g.iz | 0, g.halka | 0, g.tac | 0], takma:Home.nicks(), ad:own ? Home.name : '' }; };
+const say = o => { if (s && s.readyState === 1) s.send(JSON.stringify(o)); }, sign = (...b) => { if (s && s.readyState === 1) s.send(Uint8Array.from(b)); };
+function hang(){ const old = s; s = null; clearTimeout(clock); if (old){ old.onopen = old.onmessage = old.onclose = old.onerror = null; try { old.close(); } catch (e) {} } }
+function call(first){ hang(); let t; try { t = s = new WebSocket(url); } catch (e) { return lost(); } t.binaryType = 'arraybuffer'; clock = setTimeout(() => { if (s === t) lost(); }, WAIT); t.onopen = () => { clearTimeout(clock); heard = performance.now(); sent = -1; say({ t:'gel', s:Tel.SURUM, kim:kim(first.ne === 'kur' || first.ne === 'katil'), ...first }); ask(); };
+  t.onmessage = e => { heard = performance.now(); if (typeof e.data !== 'string'){ const b = new Uint8Array(e.data); if (b[0] === 5){ const ms = (Math.round(heard) - (b[1] | b[2] << 8)) & 65535; lag += (Math.min(.4, ms / 2e3) - lag) * .4; } else if (run) run.W.hear(Tel.oku(b), lag); return; } const m = JSON.parse(e.data); if (HEAR[m.t]) HEAR[m.t](m); }; t.onclose = t.onerror = () => { if (s === t) lost(); }; }
+const ask = () => { const t = Math.round(performance.now()) & 65535; sign(5, t & 255, t >> 8); }; // how long is the way
+// the connection is gone. In a round the place is kept for a while, everywhere else it is said and tried again by hand
+function lost(){ hang(); if (now === 'oyun') return again(); if (now) fail('kapali'); }
+function fail(k){ const was = now; hang(); now = ''; room = null; wrong = SAYS[k] || SAYS.kapali; asked = k; if (was || !$('#perde').hidden) show(); }
+function again(){ const r = run; if (!r) return; r.lost ||= performance.now(); if (performance.now() - r.lost > AGAIN) return out(); Home.game.note('Bağlantı koptu, yeniden bağlanılıyor'); clock = setTimeout(() => { if (run === r) call({ ne:'don', jeton:r.jeton }); }, r.tried ? 1500 : 200); r.tried = true; }
+// the round goes on without this player. gone: the service broke off, so the life comes back
+function out(gone){ const r = run; if (!r) return; run = null; now = ''; hang(); if (gone && !r.W.bos) Prog.back(); Home.game.quit(); Home.win(gone ? 'Maç yarıda kaldı' : 'Maçtan koptun', `<p>${gone ? 'Sunucu yenileniyor. Canını geri aldın, birazdan yeniden oynayabilirsin.' : 'Bağlantın geri gelmedi, yerine bilgisayar geçti.'}</p><button class="go" data-x>Tamam</button>`); }
+setInterval(() => { if (now === 'oyun' && run && !run.lost && !document.hidden){ if (performance.now() - heard > (run.go ? QUIET : 12e3)) return lost(); ask(); } if (now === 'bekle' && end) tick(); }, 1000); document.addEventListener('visibilitychange', () => { heard = performance.now(); });
+
+const HEAR = {
+  oda(m){ now = 'bekle'; room = m; wrong = ''; end = m.kip === 'hizli' ? performance.now() + m.kalan : 0; if (!$('#perde').hidden && $('.box .dostlar')) Home.down(); show(); },
+  basla(m){ const W = Tel.uzak(MAPS[m.harita], { yer:m.yer, kim:m.kim, duo:!!m.mod, sure:m.sure, hedef:m.hedef, shown:Home.game.shown(), desen:Prog.s.desen }), r = run = { W, jeton:m.jeton, kod:m.kod, kip:m.kip, ev:!!room && room.sahip === room.ben, go:false, lost:0 }; now = 'oyun'; room = null; end = 0; W.choice = null;
+    W.split = t => { const ok = !!t.main && !t.sats.length && t.main.n >= 16; if (ok) sign(3); return ok; }; W.power = t => { if (!t.main || W.time < t.cd || t.ring || SPIRITS[t.spirit].id === 'kaplumbaga' && t.main.n < 18) return false; sign(2); return true; }; Home.game.live(W, m.kip === 'oda' ? 'oda' : 'canli', () => { if (run === r) say({ t:'hazir' }); }); },
+  say(m){ run.go = true; Home.game.count(m.ms / 1e3 - lag); }, dunya(m){ run.W.news(m); }, olay(m){ run.W.news(m); }, dondu(){ run.lost = 0; run.tried = false; run.go = true; Home.game.note(''); }, evrim(m){ run.W.choice = m.ids; Home.game.offer(m.ids); },
+  bitti(){ const r = run; run = null; now = ''; hang(); past = { kod:r.kod, ev:r.ev && r.jeton }; r.W.over = true; r.W.left = 0; Home.game.ended(); },
+  hata(m){ if (now === 'oyun') return out(m.ne === 'bozuldu'); if (m.ne === 'kalabalik'){ wrong = SAYS.kalabalik; return show(); } fail(m.ne); }, kapaniyor(){ if (now === 'oyun') out(true); else if (now) fail('kapaniyor'); } };
+for (const k of ['say', 'dunya', 'olay', 'dondu', 'evrim', 'bitti']){ const f = HEAR[k]; HEAR[k] = m => { if (run) f(m); }; }
+let past = null; // the room of the round before
+
+/* ---------- ways in and out ---------- */
+function enter(first){ wrong = ''; now = 'bagla'; room = null; asked = first.ne; call(first); show(); }
+const alive = () => { const c = Prog.lives(); return c.n > 0 || c.free > 0; };
+function quick(){ if (!alive()) return Can.open(quick); enter({ ne:'hizli' }); }
+const rules = () => { const r = Home.rules(); return { harita:Home.map, mod:r.duo ? 1 : 0, ...(r.goal ? { hedef:r.goal } : { sure:r.time }) }; };
+function open(){ if (now === 'bekle' && room.kip === 'oda') return say({ t:'ayar', ayar:rules() }); enter({ ne:'kur', ayar:rules() }); }
+const join = (kod, ev) => { kod = String(kod).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (kod.length !== 5){ wrong = 'Oda kodu beş harf ve rakamdır.'; return show(); } enter({ ne:'katil', kod, ev }); };
+function leave(){ if (!now) return; if (now === 'oyun') say({ t:'cik' }); hang(); now = ''; room = null; run = null; end = 0; wrong = ''; }
+const away = () => { if (now === 'bagla' || now === 'bekle' && room.kip === 'hizli') leave(); }; // the queue is only for who waits on its page; a room stays
+// a friend's link. It waits until the home screen is there and nothing lies over it
+function news(){ if (!me.on || !link || !Home.idle() || Sivi.busy || Rulo.busy) return; const k = link; link = ''; Pages.side(0); Home.go('cevrimici'); join(k); }
+
+/* ---------- the page. The top is the table of the round: a dish for every place, and whoever comes sits down in it ---------- */
+const seat = (p, i, mine, tap) => `<li${mine ? ' class="ben"' : ''}>${p ? small(p.ruh, p.renk) : tap ? `<button data-yer="${i}" aria-label="Bu yere geç"><span class="kap bos_"></span></button>` : '<span class="kap bos_"></span>'}${p && p.not ? `<b>${esc(p.not)}</b>` : ''}</li>`;
+function table(){ const wait = now === 'bekle', duo = wait && room.ayar.mod, own = wait && room.kip === 'oda', all = Array.from({ length:duo ? 6 : 8 }, (_, i) => wait ? room.kisi.find(k => k.y === i) : i ? null : { ruh:Home.spirit, renk:Prog.skin(Home.spirit) }), n = wait ? room.kisi.length : 1;
+  const row = (l, from) => l.map((p, i) => seat(p && { ...p, not:own ? i + from === room.ben ? 'Sen' : p.ad : '' }, i + from, wait ? i + from === room.ben : !(i + from), own && duo)).join(''); return `<div class="masa${duo ? ' karsi_' : ''}${own ? ' adli' : ''}" role="group" aria-label="${n} oyuncu, ${all.length} yer">${duo ? `<ul>${row(all.slice(0, 3), 0)}</ul><ul>${row(all.slice(3), 3)}</ul>` : `<ul>${row(all, 0)}</ul>`}</div>`; }
+const hint = () => alive() ? '' : '<p class="yazi ipucu">Canın yok. Oynarsın ama bu tur iksir getirmez.</p>', bad = () => wrong ? `<p class="hata" role="alert">${wrong}</p>` : '';
+function sheet(){
+  if (now === 'bagla') return `<div class="ic"><h3 class="baslik">Bağlanıyor</h3><p class="yazi">Sunucuya ulaşılıyor.</p></div><button class="duz" data-cik>Vazgeç</button>`;
+  if (now === 'bekle' && room.kip === 'hizli'){ const n = room.kisi.length; return `<div class="ic" aria-live="polite"><p class="kalan" role="timer"><b>${left()}</b></p><h3 class="baslik">${n > 1 ? `${n} oyuncu hazır` : 'Oyuncular bekleniyor'}</h3><p class="yazi">${n > 7 ? 'Herkes geldi.' : n > 1 ? 'Kalan yerlere bilgisayar geçer.' : 'Kimse gelmezse yerlere bilgisayar geçer.'}</p></div><button class="duz" data-cik>Vazgeç</button>`; }
+  if (now === 'bekle'){ const a = room.ayar, own = room.sahip === room.ben, h = room.kisi.find(k => k.y === room.sahip), m = MAPS[a.harita], t = `${MODES[a.mod].name}, ${a.hedef ? `%${a.hedef} hedef` : `${a.sure / 60} dk`}`; return `<div class="ic"><div class="odam"><p><small>Oda kodu</small><b>${room.kod}</b></p><button class="kucuk" data-link>${ico('paylas')}Paylaş</button></div><div class="satir">${Home.dish(a.harita)}<span>${m.name}<small>${t}</small></span>${own ? '<button class="kucuk" data-ayar>Değiştir</button>' : ''}</div>${bad()}${own && room.kisi.length < 2 ? '<p class="yazi">Kodu arkadaşlarına gönder. Boş yerlere bilgisayar geçer.</p>' : own ? '' : `<p class="yazi" aria-live="polite">${esc(h.ad)} başlatınca oyun açılır.</p>`}${hint()}</div>${own ? outbreak('data-odabasla') : ''}<button class="duz" data-cik>Odadan çık</button>`; }
+  return `<div class="ic"><h3 class="baslik">Canlı maç</h3><p class="yazi">Gerçek oyuncularla oynarsın. Boş yerlere bilgisayar geçer.</p><div class="satir takma"><span><small>Maçta görünen adın</small>${Home.nick}</span><button class="kucuk" data-zar>Değiştir</button></div>${bad()}</div>${asked === 'surum' ? '<button class="go" data-yenile>Sayfayı yenile</button>' : outbreak('data-canli')}<button class="duz" data-dost>Arkadaşlarınla oyna</button>`; }
+const page = (head, pills) => head('Çevrimiçi', pills + table()) + `<div class="kagit canlim">${sheet()}</div>`, left = () => Math.max(0, Math.ceil((end - performance.now()) / 1e3));
+function tick(){ const e = $('#sayfa .kalan b'); if (e) e.textContent = left(); }
+function show(){ Home.top(); if (!$('#perde').hidden && $('.box .dostlar')) return friends(true); Pages.live(); }
+// friends: a room of one's own, or the code of theirs
+function friends(keep){ const was = $('#odaK') ? $('#odaK').value : ''; Home.win('Arkadaşlarınla oyna', `<div class="dostlar"><p>Oda kur, kodunu gönder. En çok sekiz kişi aynı dünyada oynarsınız.</p><button class="go" data-kur>Oda kur</button><form class="kod"><input id="odaK" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Oda kodu" aria-label="Arkadaşının oda kodu" value="${esc(was)}"><button class="kucuk"${now === 'bagla' ? ' disabled' : ''}>Katıl</button></form>${bad()}</div>`, keep === true); $('.dostlar form').onsubmit = e => { e.preventDefault(); if (!$('#odaK').value.trim()) return $('#odaK').focus(); join($('#odaK').value); }; $('.dostlar [data-kur]').onclick = () => { leave(); Home.down(); Home.step('oda'); }; if (keep === true) $('#odaK').focus(); }
+function press(b){ const d = b.dataset; if ('canli' in d) quick(); else if ('dost' in d){ wrong = ''; friends(); } else if ('cik' in d){ leave(); asked = ''; show(); } else if ('zar' in d){ Home.renick(); Ay.named(); Home.game.sound('damla', 5); show(); const z = $('#sayfa [data-zar]'); if (z) z.focus({ preventScroll:true }); } else if ('yer' in d) say({ t:'yer', y:+d.yer }); else if ('ayar' in d) Home.step('oda'); else if ('odabasla' in d) say({ t:'basla' }); else if ('yenile' in d) location.reload(); else if ('link' in d) Pages.send(`Germ Gang’de oda kurdum, gel birlikte oynayalım. Oda kodu: ${room.kod}\n${location.origin}${location.pathname}#oda=${room.kod}`, b, room.kod); else return false; return true; }
+
+const me = { on:false, use(u){ url = u; me.on = true; const m = /^#oda=([a-z0-9]{5})$/i.exec(location.hash); if (m){ link = m[1]; history.replaceState(null, '', location.pathname + location.search); } setTimeout(news, 700); }, news, page, press, leave, away, open, quick, waits:() => now === 'bekle' && room.kip === 'oda', get here(){ return !!room && room.kip === 'oda'; },
+  back(){ if (past && past.kod) join(past.kod, past.ev); }, grow:i => sign(4, i), // which evolution, and the way the thumb points: told when it has changed, no more than twenty-five times a second
+  steer(x, y){ const a = x || y ? 1 + Math.round((Math.atan2(y, x) / TAU + 1) * 254) % 254 : 0, t = performance.now(); if (a === sent || a && t - sentAt < 40) return; sent = a; sentAt = t; sign(1, a); },
+  dress(){ if (now === 'bekle') say({ t:'kim', kim:kim(room.kip === 'oda') }); } };
+return me; })();

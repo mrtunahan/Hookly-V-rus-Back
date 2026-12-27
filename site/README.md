@@ -18,7 +18,7 @@ Sonraki güncellemelerde:
 git pull && sudo bash site/kur.sh
 ```
 
-`kur.sh` dosyaları `/var/www/germ-gang` klasörüne koyar, nginx ya da Apache için ayrı bir site ayarı yazar ve Let's Encrypt sertifikası alır (Let's Encrypt'in kullanım şartları kabul edilmiş olur). Adres ve destek e-postası sunucuda `/etc/germ-gang.ayar` içinde kalır. Bir önceki sürüm `/var/www/germ-gang.eski` klasöründedir. Başka sitelere dokunmaz; yönetim paneli, Docker ya da başka bir web sunucusu görürse hiçbir şeyi değiştirmeden durur.
+`kur.sh` dosyaları `/var/www/germ-gang` klasörüne koyar, nginx ya da Apache için ayrı bir site ayarı yazar ve Let's Encrypt sertifikası alır (Let's Encrypt'in kullanım şartları kabul edilmiş olur). Adres ve destek e-postası sunucuda `/etc/germ-gang.ayar` içinde kalır. Bir önceki sürüm `/var/www/germ-gang.eski` klasöründedir. Canlı maç hizmeti de kendiliğinden kurulur (aşağıda). Başka sitelere dokunmaz; yönetim paneli, Docker ya da başka bir web sunucusu görürse hiçbir şeyi değiştirmeden durur.
 
 ## Google ve Apple ile girişi açmak
 
@@ -47,7 +47,7 @@ Betik yayıncının adını, sunucunun ülkesini ve anahtarları sorar. Anahtarl
 
 Anahtarlar yalnızca sunucuda `/etc/germ-gang-hesap.json` içinde durur. Repoya, PR'a ya da sohbete yazılmaz.
 
-**Ne saklanır:** Google'dan ya da Apple'dan ad, e-posta ve fotoğraf istenmez. Hesap, gelen numaradan üretilmiş bir koddur; yanında oyundaki ilerleme, oyuncu adı, resmi ve virüsü, açıldığı gün, son kaydın saati ve cihazların son giriş günü durur. Hesapların yeri `/var/lib/germ-gang`, her gün bir kopya alınır ve yedi gün kalır. Silinen hesap kopyalardan da hemen silinir.
+**Ne saklanır:** Google'dan ya da Apple'dan ad, e-posta ve fotoğraf istenmez. Hesap, gelen numaradan üretilmiş bir koddur; yanında oyundaki ilerleme, oyuncu adı, resmi ve virüsü, sıralamaya katıldıysa takma adı ile bu ve geçen ayki kupası, açıldığı gün, son kaydın saati ve cihazların son giriş günü durur. Hesapların yeri `/var/lib/germ-gang`, her gün bir kopya alınır ve yedi gün kalır. Silinen hesap kopyalardan da hemen silinir.
 
 **Yedek:** İki yer birlikte saklanır. `/etc/germ-gang-hesap.json` içindeki `anahtar` kaybolursa hesap dosyalarının kime ait olduğu bir daha bulunamaz.
 
@@ -62,6 +62,50 @@ Hizmetin durumu ve son satırları (içinde kişisel bilgi yoktur):
 ```bash
 sudo systemctl status germ-gang
 ```
+
+## Canlı maç
+
+`kur.sh` gerçek oyuncuların aynı anda oynadığı maçların hizmetini de kurar ve günceller; anahtar ya da hesap istemez. Hizmet ayrıdır (`germ-gang-canli`), kendi kısıtlı kullanıcısıyla çalışır, hesapların klasörünü göremez, diske hiçbir şey yazmaz. Web sunucusu `/canli/` isteklerini ona geçirir. Yalnızca dosyaları değişince yeniden başlar; süren maçlar o zaman kesilir, oyunculara söylenir.
+
+Hizmet açılmazsa site durmaz: oyunda canlı maç görünmez, betik nedenini yazar. İstenirse kapatılır, seçim sonraki güncellemelerde de hatırlanır:
+
+```bash
+sudo CANLI=0 bash site/kur.sh
+```
+
+Yeniden açmak için:
+
+```bash
+sudo CANLI=1 bash site/kur.sh
+```
+
+Aynı anda en çok 40 oda ve 400 kişi alır (`canli.js`, `ODA`, `KISI`). Durumu:
+
+```bash
+sudo systemctl status germ-gang-canli
+```
+
+## Aylık sıralama
+
+Hesap hizmetinin parçasıdır, giriş açılınca çalışır. Oyuncu kendi isteğiyle katılır, takma adla görünür. Kupayı telefon saydığı için sunucu oynayarak ulaşılamayacak artışı saymaz: dakikada en çok 12, günde en çok 1500 kupa. Bunun altında kalan hile elle ayıklanır. İlk otuza bakmak:
+
+```bash
+sudo bash site/sira.sh
+```
+
+Üçüncü sıradakini çıkarmak:
+
+```bash
+sudo bash site/sira.sh cikar 3
+```
+
+Çıkarılanlardan birincisini geri almak:
+
+```bash
+sudo bash site/sira.sh geri 1
+```
+
+Oyuncu çıkarıldığını sayfasında görür ve desteğe yazabilir. Kim olduğu sunucuda da bilinmez.
 
 ## Derlemek
 
@@ -95,10 +139,12 @@ Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `
 | `kur.sh` | Sunucuda kurar ve günceller |
 | `hesap.sh` | Google ve Apple ile girişi açar |
 | `sunucu/sunucu.js` | Kayıt hizmeti. Yalnızca Node, paket yok; web sunucusu `/api/` isteklerini ona geçirir. Denetimi `tests/hesap.test.js` |
+| `sunucu/canli.js`, `sunucu/canli.sh` | Canlı maç hizmeti ve onu kuran parça. Kuralları oyunun kendi `veri.js`, `dunya.js`, `tel.js` dosyalarıdır. Denetimi `tests/canli.test.js` |
+| `sira.sh`, `sunucu/sira.js` | Aylık sıralamaya bakmak, birini çıkarmak. Sıralamanın denetimi `tests/siralama.test.js` |
 | `sunucu/hizmet.sh`, `sunucu/ayar.js` | Hizmeti kuran parçalar (`/opt/germ-gang`, `germ-gang.service`), anahtar dosyası |
-| `hesap-baglan.js` | Sitedeki oyunu hizmete bağlar |
+| `hesap-baglan.js`, `canli-baglan.js` | Sitedeki oyunu hesap hizmetine ve canlı maça bağlar |
 | `hesap-sil.js` | Hesap silme sayfası |
 | `htaccess.txt`, `_headers` | Sunucu ayarları: ilki Apache/cPanel, ikincisi Cloudflare Pages ve Netlify için |
 | `simge-*.png`, `paylasim.jpg` | Uygulama simgeleri ve paylaşılan bağlantının resmi. Logo ya da karakterler değişirse `node tools/site-resim.js` yeniden çizer |
 
-**Gizlilik metni oyunla aynı kalmalı.** Girişi kapalı sitede oyun dışarıya hiçbir şey göndermez; metin bunu söyler. Girişi açık sitede hesapta duranları tek tek yazan ikinci metin çıkar. Hizmetin sakladığı bir şey değişirse o metin de değişir. Reklam ağı, ödeme, istatistik ya da sunucu bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.
+**Gizlilik metni oyunla aynı kalmalı.** Girişi kapalı sitede oyun, canlı maç oynanmadıkça dışarıya hiçbir şey göndermez; metin bunu ve canlı maçta gönderilenleri söyler. Girişi açık sitede hesapta duranları tek tek yazan ikinci metin çıkar. Hizmetin sakladığı bir şey değişirse o metin de değişir. Reklam ağı, ödeme, istatistik ya da sunucu bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.
