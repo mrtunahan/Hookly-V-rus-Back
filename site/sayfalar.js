@@ -102,7 +102,7 @@ ${dizi('The nickname the game made up for you', 'Your germ, its colour and the p
 <h2>Canlı maça giremiyorum</h2>
 <p>Canlı maç internet ister. Bağlantın kısa süre koparsa yerin korunur, o sırada virüsünü bilgisayar yönetir. “Sayfayı yenile” yazıyorsa oyun yenilenmiştir, yenileyip yeniden dene. Oda kodu, odadaki son oyuncu çıkınca bir süre sonra kapanır.</p>
 <h2>Canlı maçta kimse yok</h2>
-<p>Yaklaşık 15 saniye içinde başka oyuncu gelmezse boş yerleri bilgisayar doldurur ve maç başlar. Arkadaşlarınla oynamak için bir oda kurup kodunu gönder.</p>${h ? `
+<p>Yaklaşık 15 saniye içinde başka oyuncu gelmezse boş yerleri bilgisayar doldurur ve maç başlar. İlk 90 saniyede gelen olursa maça katılır, bir bilgisayarın yerine geçer. Süren bir maça sen katılırsan canın gitmez, kupan düşmez. Arkadaşlarınla oynamak için bir oda kurup kodunu gönder.</p>${h ? `
 <h2>Aylık sıralamada görünmüyorum</h2>
 <p>Sıralama sekmesinde “Ay”ı aç ve “Sıralamaya katıl”a bas. Katıldıktan sonra kupa kazandığın ilk turla yerin belli olur. Sıralama her ayın ilk gece yarısı yeniden başlar.</p>` : ''}
 <h2>Tuşlar elime uymuyor</h2>
@@ -133,7 +133,7 @@ ${dizi('The nickname the game made up for you', 'Your germ, its colour and the p
 <h2>I cannot join a live round</h2>
 <p>Live rounds need the internet. If your connection drops for a moment, your place is kept and the computer plays your germ meanwhile. If the game asks you to reload the page, it has been updated: reload and try again. The code of a room closes some time after the last player has left.</p>
 <h2>Nobody is in the live round</h2>
-<p>If no other player comes within about 15 seconds, the computer takes the empty places and the round starts. To play with friends, open a room and send its code.</p>${h ? `
+<p>If no other player comes within about 15 seconds, the computer takes the empty places and the round starts. Whoever comes in the first 90 seconds joins it and takes over from the computer. If you are the one who joins a running round, it costs no life and no cups. To play with friends, open a room and send its code.</p>${h ? `
 <h2>I am not in the monthly ranking</h2>
 <p>Open “Ay” (Month) in the “Sıralama” (Ranking) tab and press “Sıralamaya katıl” (Join the ranking). Your place appears after the first round in which you win cups. The ranking starts again at midnight on the first of each month, Turkish time.</p>` : ''}
 <h2>The buttons do not suit my hand</h2>
