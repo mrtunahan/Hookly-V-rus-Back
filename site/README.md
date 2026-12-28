@@ -65,7 +65,7 @@ sudo systemctl status germ-gang
 
 ## Canlı maç
 
-`kur.sh` gerçek oyuncuların aynı anda oynadığı maçların hizmetini de kurar ve günceller; anahtar ya da hesap istemez. Hizmet ayrıdır (`germ-gang-canli`), kendi kısıtlı kullanıcısıyla çalışır, hesapların klasörünü göremez, diske hiçbir şey yazmaz. Web sunucusu `/canli/` isteklerini ona geçirir. Yalnızca dosyaları değişince yeniden başlar; süren maçlar o zaman kesilir, oyunculara söylenir.
+`kur.sh` gerçek oyuncuların aynı anda oynadığı maçların hizmetini de kurar ve günceller; anahtar ya da hesap istemez. Hizmet ayrıdır (`germ-gang-canli`), kendi kısıtlı kullanıcısıyla çalışır, hesapların klasörünü göremez, diske hiçbir şey yazmaz. Web sunucusu `/canli/` isteklerini ona geçirir. Yalnızca dosyaları değişince yeniden başlar; süren maçlar o zaman kesilir, oyunculara söylenir. Oyunla hizmet arasındaki dil değiştiğinde (`tel.js`, `SURUM`) açık kalmış eski sayfalardan sayfayı yenilemeleri istenir.
 
 Hizmet açılmazsa site durmaz: oyunda canlı maç görünmez, betik nedenini yazar. İstenirse kapatılır, seçim sonraki güncellemelerde de hatırlanır:
 

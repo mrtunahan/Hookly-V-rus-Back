@@ -3,7 +3,7 @@
 // Knows nothing about the screen and nothing about the connection. Runs on both sides; when anything in here changes, SURUM goes up.
 'use strict';
 const Tel = (() => {
-const SURUM = 1, STEP = 1 / 30, HER = 2; // SURUM: both sides must have the same one. STEP: one step of the server's world, a message goes out after every HER of them
+const SURUM = 2, STEP = 1 / 30, HER = 2; // SURUM: both sides must have the same one. STEP: one step of the server's world, a message goes out after every HER of them
 const XY = 20, V = 16, N = 32;           // how finely places, speeds and sizes are written
 
 /* ---------- writing ---------- */
@@ -47,7 +47,8 @@ function oku(buf){ const v = new DataView(buf.buffer || buf, buf.byteOffset || 0
 function uzak(map, o){ const many = o.duo ? 6 : 8, me = o.yer, W = makeWorld(map, { player:true, seed:1, spirit:o.kim[me].ruh, shown:o.shown, skin:o.kim[me].renk, desen:o.desen, duo:o.duo, ...(o.hedef ? { goal:o.hedef } : { time:o.sure }) }), K = W.kit, T = W.teams, mine = me / 3 | 0;
   const here = s => s < 0 ? s : !o.duo ? (s - me + many) % many : (s / 3 | 0) === mine ? (s - me + 3) % 3 : 3 + s % 3, side = s => s < 0 ? -1 : W.own(here(s)), swarms = new Map(), lights = new Map(); let drift = 0, at = 0, left = W.left, paintT = 0, look = 0;
   W.live = W.net = true; W.names = []; W.wear = []; W.real = []; W.clusters.length = W.strays.length = 0; W.gemAt = W.maddeAt = W.rainAt = 1e9; for (const m of W.marks) m.o = m.by = -1; for (const c of W.cells) c.look = -1;
-  o.kim.forEach((k, s) => { const t = T[here(s)]; t.spirit = k.ruh; t.gear = k.esya || null; t.main = null; W.names[t.o] = k.ad || ''; W.wear[t.o] = k.renk | 0; W.real[t.o] = !k.bot; stats(t); });
+  // who sits where. Somebody may come later and take over a swarm of the computer: gives the number that swarm has here
+  W.sit = (k, s) => { const t = T[here(s)]; t.spirit = k.ruh; t.gear = k.esya || null; W.names[t.o] = k.ad || ''; W.wear[t.o] = k.renk | 0; W.real[t.o] = !k.bot; stats(t); return t.o; }; o.kim.forEach((k, s) => { T[W.sit(k, s)].main = null; });
   const dab = (a, x, y, r) => { a = W.own(a); W.stamps.push(x, y, r, a); const i0 = Math.max(0, (x - r + R) / CELL | 0), i1 = Math.min(W.N - 1, (x + r + R) / CELL | 0), j0 = Math.max(0, (y - r + R) / CELL | 0), j1 = Math.min(W.N - 1, (y + r + R) / CELL | 0); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++){ const c = W.cells[j * W.N + i]; if (c.on && Math.hypot(c.x - x, c.y - y) <= r){ c.look = a; c.lookT = W.time; } } };
   const near = (x, y) => { let b = null, bd = 1e9; for (const c of W.clusters){ const d = Math.hypot(c.x - x, c.y - y) - radiusOf(c.n); if (d < bd){ bd = d; b = c; } } return bd < 90 ? b : null; };
   const jump = (c, x, y) => { for (const m of c.motes){ m.x += x - c.x; m.y += y - c.y; } c.x = x; c.y = y; };
@@ -71,7 +72,7 @@ function uzak(map, o){ const many = o.duo ? 6 : 8, me = o.yer, W = makeWorld(map
   const grew = (t, id) => { t.evo[id] = (t.evo[id] || 0) + 1; if (!t.o) t.lvl++; stats(t); };
   W.news = m => { if (m.boy){ m.boy.forEach((e, s) => { const t = T[here(s)]; t.evo = { ...e }; stats(t); if (!t.o) t.lvl = Object.values(e).reduce((a, b) => a + b, 0); }); }
     if (m.n){ const n = m.n, g = (a, i) => a && { x:a[i], y:a[i + 1], t:a[i + 2], until:a[i + 3] }; W.beacons = n.f.map(([a, x, y, t, until, r]) => ({ o:here(a), x, y, t, until, r })); W.waves = n.d.map(([a, x, y, t, r]) => ({ o:here(a), x, y, t, r })); W.spores = n.s.map(([a, x0, y0, x, y, t]) => ({ o:here(a), x0, y0, x, y, t })); W.rain = g(n.y, 0) || null; W.gem = g(n.g, 0) || null; W.madde = n.m ? { k:n.m[0], ...g(n.m, 1) } : null; n.k.forEach((t, i) => { W.piles[i].next = t; }); n.b.forEach((t, i) => { W.vents[i].t = t; }); }
-    for (const [k, a, x, y, more] of m.e || []){ const w = here(a), t = T[w]; if (k === 'boy'){ grew(t, x); continue; } if (k === 'al'){ const to = t.main, from = T[here(y)].main; for (let i = Math.min(x, 12); to && i > 0; i--){ const q = from && from.motes.length > 3 ? K.dropMote(from) : null, p = q || from || to; K.addMote(to, p.x, p.y); if (W.ev.length < 200) W.ev.push({ k:'steal', o:w, x:p.x, y:p.y, from:here(y) }); } continue; }
+    for (const [k, a, x, y, more] of m.e || []){ const w = here(a), t = T[w]; if (k === 'boy'){ grew(t, x); continue; } if (k === 'git') W.real[w] = false; if (k === 'al'){ const to = t.main, from = T[here(y)].main; for (let i = Math.min(x, 12); to && i > 0; i--){ const q = from && from.motes.length > 3 ? K.dropMote(from) : null, p = q || from || to; K.addMote(to, p.x, p.y); if (W.ev.length < 200) W.ev.push({ k:'steal', o:w, x:p.x, y:p.y, from:here(y) }); } continue; }
       const e = { k, o:w, x, y, ...more }; for (const q of ['by', 'from']) if (q in e) e[q] = here(e[q]); if ('was' in e) e.was = side(e.was); if (!w && k === 'gem') t.gems++; if (!w && k === 'madde') t.madde.push(e.m); W.ev.push(e); } };
   // between two messages: everybody goes on as before
   W.step = dt => { const fix = drift * Math.min(1, dt * 2); drift -= fix; W.time += dt + fix; const time = W.time; W.left = W.over ? 0 : Math.max(.01, left - (time - at)); T[0].dx = T[0].ix; T[0].dy = T[0].iy;
