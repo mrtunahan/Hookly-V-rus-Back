@@ -11,7 +11,7 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 - **10 karakter:** Oyuncu Fişek (Kuyruklu yıldız) ya da Şıpır (Işık dalgası) ile başlar. Seçmediği ile Puf (Görünmezlik), Lümen (Fener), Çekçek (Çekim) ve Kıvıl (Çember) kilitlidir, kilitleri atölyede maddeyle açılır. Mağazada yalnızca iksirle alınanlar: Ayaz (Buz nefesi, 500), Diken (Diken zırhı, 800), Pıtır (Spor yağmuru, 1200), Volt (Zincir şimşek, 1800). Alınanlar ötekilerden güçlü değildir. Lider önde gider, yavruları gücünü anlatan bir biçimde çevresini sarar.
 - **12 evrim:** ışık topladıkça üç karttan biri seçilir. **Anıtlar:** yanında toplanınca uyanır, çevresini boyar ve ışık verir.
 - **Dört özellik:** Hız (ne kadar hızlı uçar), Yayılım (boyası ne kadar geniş yayılır), Mıknatıs (ışığı ne kadar uzaktan çeker), Direnç (ışığını rakiplerden, lavdan ve boşluktan ne kadar iyi korur). Her özellik 1–5 puandır ve on karakterin hepsinde toplam 12'dir; yani karakterler oynanışta ayrılır, biri öbüründen güçlü değildir. Puanlar `veri.js` içindeki `SPIRITS`'te (`oz`), bir puanın etkisi `OZ`'dadır (`per`): Hız %3, Yayılım %5, Mıknatıs %25, Direnç %25; 3 puan ortadır. Bilgisayarın kendi kendine oynadığı 260 turda karakterlerin ortalama payı %10,4 ile %12,4 arasında çıktı.
-- **Rakipler:** Uyanış Turu'nda 7 sürü, 3v3'te 2 takım arkadaşı ve 3 rakip. Hepsini bilgisayar yönetir; sunucu yoktur. Herkes tura eşit güçte başlar; rütbeyle yalnızca rakiplerin ustalığı artar (`veri.js`, `RANKS`), etkinlikte ve düelloda ortadadır (`EVEN`).
+- **Rakipler:** Uyanış Turu'nda 7 sürü, 3v3'te 2 takım arkadaşı ve 3 rakip. Hepsini bilgisayar yönetir. Canlı maçta yerlerini gerçek oyuncular alır. Herkes tura eşit güçte başlar; rütbeyle yalnızca rakiplerin ustalığı artar (`veri.js`, `RANKS`), etkinlikte ve düelloda ortadadır (`EVEN`).
 - **Kazanılanlar:** her tur sıraya göre iksir ve kupa getirir. (Kodda adı `gem`, kapsülünün sınıfı `.elmas`, simgesi `i-gem`; kayıtlar bozulmasın diye değişmedi.) Simgesi her yerde küçük bir iksir şişesidir, turda ve mini haritada da öyle. Uzun tur daha çok getirir: 3 dakikaya göre 5 dakika 1,7, 10 dakika 2,6, 15 dakika 3,5 katı (`ilerleme.js`, `worthOf`). Kupa rütbeyi ve haftalık sıralamayı ilerletir. İksir mağazada karaktere, desene ve eksik maddeye harcanır. Haritada nadiren çıkar: her üç dakikada bir kez şansı vardır (yaklaşık üçte bir), 30 saniye durur; ilk varan 10 iksir alır (`veri.js`, `LOOT`).
 - **Can:** Oyuncu 5 canla başlar, başlayan her tur 1 can harcar (Uyanış Turu, 3v3, etkinlik, düello, "Tekrar oyna"); turu ilk üçte bitirince (3v3'te takımın kazanınca) o can geri gelir, yarıda bırakılan turunki gelmez. Eksilen can 15 dakikada bir yenilenir, oyun kapalıyken de. Can 5'ten azken reklam izleyerek 1 can alınır, günde en çok 10 (`veri.js`, `CAN`).
 - **Beş madde:** Sarmal (genetik çekirdek), Kabuk (protein kılıfı), Kanca (yüzey dikenleri), Hapşu (bulaşma vektörü), Fokur (enzim). Atölyede yeni virüs yapmaya ve eldekileri büyütmeye yarar. Etkinlik turları sıraya göre 1–3 madde, her görev bir madde verir. Ayrıca turun her üç dakikasında yaklaşık onda dört olasılıkla haritada bir madde belirir ve 30 saniye durur, ilk varan alır (`BULUNUR`; düelloda çıkmaz).
@@ -45,6 +45,9 @@ Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. De
 | `ana.js`, `lobi.css` | Sayfa renkleri (`Tema`), ana ekran, mod ve harita adımı, profil, ayarlar |
 | `rutbe.js` | Rütbe yolu: DNA sarmalı, içinde yükselen sıvı, beş rütbe işareti, yeni rütbe canlandırması |
 | `etkin.js` | Etkinlikler, "Işık Sarmalı": DNA sarmalı, renklenen bağlar, yüzen karakterler, Mağaza sekmesine uçan iksirler |
+| `ay.js` | Gerçek oyuncuların aylık sıralaması: sayfa, katılma, takma ad, ödül. Hesap hizmeti bağlı değilken görünmez |
+| `canli.js` | Canlı maç: sıradaki maç, arkadaş odası, bağlantı. Hizmeti bağlı değilken görünmez |
+| `tel.js` | Canlı maçın dili: dünyanın telefona giden hâli ve telefonda kurulan kopyası. Sunucu da bunu kullanır |
 | `sekmeler.js` | Sıralama, Çevrimiçi, Mağaza ve Karakterler sayfalarının içi |
 | `ilerleme.js` | İksir, kupa, rütbe ve basamaklar, aylık sezon ve yolu, haftalık tablo, uyanan haritalar, maddeler ve tarifler, açılan ve alınan karakterler, büyüme basamakları, mağaza, günlük görevler, etkinlikler, düello kodu ve bunların kaydı (ekrandan habersiz) |
 | `stil.css` | Ortak parçalar (tabak, topuzlu beyaz sayfa, düğme, satır) ve tur, duraklatma, tur sonu |
@@ -95,7 +98,7 @@ Sahne tek bir WebGL 2 tuvalidir (`#koloni`, `sise.js`): sayfanın öğeleri kıp
 
 Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, parayla alınan hiçbir şey güç vermez.
 
-**Sıralama:** "Bu hafta" oynadığın turlardaki sürülerin tablosudur; herkes bitirdiği sıraya göre kupa alır (`CUPS`, 3v3'te `SIDES`), pazartesi yeni hafta başlar, haftayı bitirdiğin sıranın ödülü (`WEEKLY`) bir sonraki açılışta alınır. Rakipler bilgisayardır, gerçek oyuncuların tablosu değildir.
+**Sıralama:** "Bu hafta" oynadığın turlardaki sürülerin tablosudur; herkes bitirdiği sıraya göre kupa alır (`CUPS`, 3v3'te `SIDES`), pazartesi yeni hafta başlar, haftayı bitirdiğin sıranın ödülü (`WEEKLY`) bir sonraki açılışta alınır. Rakipler bilgisayardır; gerçek oyuncuların tablosu "Ay" sayfasıdır.
 
 **Rütben:** Sekme, alınacak bir şey yoksa bu sayfayla açılır; varsa onun durduğu sayfayla. Beş rütbe vardır: Zerre (0), Küme (100), Koloni (300), Salgın (700), Efsane (1.400 kupa). Efsane dışındaki her rütbenin üç basamağı vardır (`YOL`). Kupa kaybedince basamak düşebilir, rütbe düşmez.
 
@@ -106,9 +109,29 @@ Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, 
 - **Haber:** Tur sonunda yeni rütbe, basamak ya da yıldız bir düğmedir, dokununca yolu açar. Görülmemiş rütbe, görülmemiş yıldız ve alınmamış sezon ödülü sekmede kırmızı nokta yakar.
 
 **Sezon:** Sıralama'nın ikinci sayfası, her ay yeniden başlayan 30 bağlık bir DNA sarmalıdır (`sezon.js`, ödülleri `veri.js`, `BAG`). Etkinliklerde biten her iki görev bir bağ açar. Sol yan herkesindir, sağ yan Sezon Kartı'nındır (2,99 $, örnek). Kartın son bağında o aya özel bir desen vardır: Ocak Kar kristali, Şubat Kalp atışı, Mart Filiz, Nisan Çisenti, Mayıs Papatya, Haziran Güneş, Temmuz Karpuz dilimi, Ağustos Petek, Eylül Zikzak, Ekim Yaprak, Kasım Basil, Aralık Işık zinciri. Ayın son 10 gününde kart satılmaz (`KART`); daha önce de yolun sonuna yetişilemeyecekse düğmenin üstünde en çok kaçıncı bağa ulaşılabileceği yazar. Açılan ödül yeşil halkalıdır, dokununca Mağaza ya da Atölye sekmesine uçar. Kart ay ortasında alınırsa geçilen bağların ödülleri de açılır. Ay bitince alınmamış ödüller kendiliğinden gelir. Karakter rengi ya da desen zaten varsa yerine iksir verilir (`YERINE`). Kart iksir, madde, renk ve desen getirir; güç ya da kupa getirmez.
-- Rütbe giriş ekranında görünmez. Rakipler bilgisayardır; gerçek oyuncular arasında rütbe için sunucu gerekir.
+- Rütbe giriş ekranında görünmez. Rütbe kendi kupanı gösterir; gerçek oyuncular arasındaki yerin "Ay" sayfasındadır.
 
-**Çevrimiçi:** Sunucusuz arkadaş düellosu. Harita seçilir, tur oynanır, sonunda 8 harflik kod çıkar. Kodda harita, dünyanın tohumu, karakter ve pay vardır. Arkadaş kodu yazınca aynı haritada, aynı yerleşimle ve aynı başlangıçla oynar; daha çok yer uyandıran kazanır. Onun kodu da sonucu geri getirir. Aynı anda birlikte oynamak için sunucu gerekir, o yoktur.
+**Aylık sıralama:** Sıralama'nın dördüncü sayfası "Ay", gerçek oyuncuların tablosudur (`ay.js`, sunucusu `site/sunucu/sunucu.js`). Yalnızca hesap hizmetine bağlı sitede görünür; bağlı değilken sekme üç sayfadır ("Bu hafta"). Kurallar:
+
+- Tabloyu herkes okur. Listeye yalnızca isteyen, hesabıyla girer (16 yaş). Katılmadan önce başkalarının ne göreceği yazar.
+- Görünen ad oyunun ürettiği takma addır ("Mavi Nohut 13", `veri.js`, `TAKMA`), canlı maçtaki ile aynıdır. Profilde yazılan ad ve resim görünmez. Aynı takma ad iki kişide olmaz; sunucu sayıyı değiştirir.
+- Sayılan, o ay kazanılan kupadır. Ay Türkiye saatiyle ilk gece yarısı başlar. İlk 50 iksir kazanır (`AYLIK`, `aylik`): 500, 400, 300, dördüncüden onuncuya 200, sonrasına 100. Ödül bir sonraki ay bu sayfadan bir kez alınır.
+- "Sıralamadan çık" adı ve kupayı sunucudan hemen siler, ilerlemeye dokunmaz.
+- **Sınırı:** Kupayı telefon sayar. Sunucu oynayarak ulaşılamayacak artışı saymaz (dakikada en çok 12, günde en çok 1500 kupa); bunun altında kalan hileyi ayırt edemez. Göze batanı elle çıkarmak için `site/sira.sh` vardır.
+
+![Aylık sıralama](../../docs/inceleme/isik-surusu/arayuz/aylik-siralama.webp)
+
+**Çevrimiçi:** Canlı maç ve arkadaş düellosu. Canlı maç yalnızca hizmeti çalışan sitede görünür (`data-canli`, `site/canli-baglan.js`); bağlı değilken sekme yalnızca düellodur.
+
+- **Canlı maç** (`canli.js`): "Salgını Başlat" sıradaki maça alır. 15 saniye içinde gelenler aynı dünyada oynar, boş yerlere bilgisayar geçer. Uyanış Turu, 3 dakika, harita onundan rastgele biri. Herkes takma adıyla görünür. Turdaki kupa, iksir ve can öbür turlar gibidir.
+- **Arkadaş odası:** Beş harflik kod ya da bağlantıyla en çok sekiz kişi, 3v3'te altı. Haritayı ve kuralı odayı kuran seçer, 3v3'te herkes takımını seçer. Yazılan ad görünür. Odada kupa yoktur; cansız da oynanır, o zaman iksir gelmez.
+- **Dünya sunucuda döner:** Kurallar aynı `dunya.js`'tir. Telefon yalnızca yönü, gücü ve evrim seçimini yollar, dünyayı saniyede 15 kez alır (`tel.js`) ve arasını kendi yürütür. Telefon hızını, sayısını ya da yerini uyduramaz.
+- **Kopan bağlantı:** 2,5 saniye sonra sürüyü bilgisayar yönetir, yer 25 saniye saklanır. Duraklatınca maç sürer. Evrim için 14 saniye vardır, sonra kendiliğinden seçilir.
+- Yazışma, arkadaş listesi ve bölge seçimi yoktur.
+
+![Canlı maç](../../docs/inceleme/isik-surusu/arayuz/canli-mac.webp)
+
+**Düello:** Sunucusuzdur. Harita seçilir, tur oynanır, sonunda 8 harflik kod çıkar. Kodda harita, dünyanın tohumu, karakter ve pay vardır. Arkadaş kodu yazınca aynı haritada, aynı yerleşimle ve aynı başlangıçla oynar; daha çok yer uyandıran kazanır. Onun kodu da sonucu geri getirir.
 
 **Atölye:** Bir laboratuvardır. Tepede beş madde kabı asılıdır, boruları tek ağızdan şişeye iner; şişe manyetik karıştırıcının üstünde durur.
 *Yeni virüs:* Her virüsün bir tarifi vardır (`SPIRITS`, `tarif`). Maddeler tamamsa "Maddeleri koy" ile borulardan tek tek şişeye düşer ve renk renk üst üste birikir; kaplara tek tek dokunarak da konur. "Karıştır" sıvıyı döndürür, renkler virüsün rengine karışır, içinde karaltısı belirir. Sonra karaltı şişeden çıkar, virüs bütün ekrana yayılır, kilit sallanıp açılır ve düşer, renkler gelir, "Kilidi açıldı!" yazar. Madde eksikse düğme "Madde topla" olur ve Etkinlikler'i açar.

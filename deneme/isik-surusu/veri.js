@@ -20,7 +20,8 @@ const apart = (() => { const lab = h => { const [r, g, b] = [1, 3, 5].map(i => (
 const TEAMS = LOOKS.slice(0, 8).map(l => [...l]), LOOK = TEAMS.map((_, i) => i), HUE = TEAMS.map((_, i) => i);
 // skin: what the player wears, 0 the character's own colour, 1 Gece, 2 Çimen (won in the laboratory). Then a rival with the same character gets the free colour.
 // duo: three against three. Each side is painted in one colour: yours in your own, the others in whichever of theirs is easiest to tell from it
-function dress(spirits, skin, duo){ const used = new Set(), twin = [6, 7]; spirits.forEach((s, o) => { LOOK[o] = !o && skin ? twin.splice(skin - 1, 1)[0] : used.has(s) ? twin.shift() : lookOf(s); if (o || !skin) used.add(s); }); LOOK.forEach((l, o) => HUE[o] = l); if (duo){ const best = [3, 4, 5].map(o => LOOK[o]).sort((a, b) => apart(LOOK[0], b) - apart(LOOK[0], a))[0]; for (let o = 0; o < 6; o++) HUE[o] = o < 3 ? LOOK[0] : best; }
+// wear: only in a live round, the colour every one of them wears. There many can come with the same character: each keeps its picture, and who would be painted like somebody before gets the free colour that is easiest to tell from all the others
+function dress(spirits, skin, duo, wear){ const used = new Set(), twin = [6, 7]; if (wear) spirits.forEach((s, o) => { LOOK[o] = lookOf(s, o ? wear[o] : skin); }); else spirits.forEach((s, o) => { LOOK[o] = !o && skin ? twin.splice(skin - 1, 1)[0] : used.has(s) ? twin.shift() : lookOf(s); if (o || !skin) used.add(s); }); LOOK.forEach((l, o) => HUE[o] = l); if (wear && !duo){ const free = LOOKS.map((_, i) => i).filter(i => !LOOK.slice(0, spirits.length).includes(i)); used.clear(); spirits.forEach((_, o) => { if (!used.has(HUE[o])) return void used.add(HUE[o]); const far = i => Math.min(...[...used].map(u => apart(i, u))), i = free.sort((a, b) => far(b) - far(a)).shift(); used.add(HUE[o] = i); }); } if (duo){ const best = [3, 4, 5].map(o => LOOK[o]).sort((a, b) => apart(LOOK[0], b) - apart(LOOK[0], a))[0]; for (let o = 0; o < 6; o++) HUE[o] = o < 3 ? LOOK[0] : best; }
   LOOK.forEach((l, o) => { TEAMS[o][0] = o ? LOOKS[l][0] : 'Sen'; TEAMS[o][1] = LOOKS[HUE[o]][1]; TEAMS[o][2] = LOOKS[HUE[o]][2]; }); }
 
 /* ---------- worlds. edge(x, y) is the distance to the rim, positive on land. zone(x, y) the same for the second kind of ground of a world: pond, ice, lava, mist, syrup ---------- */
@@ -118,6 +119,10 @@ const EVOS = [
 // the second ground of each world on the small map and on the picture at the end
 const SPOTS = { cayir:'#4fb4cf', deniz:'#ecd9a4', magara:'#5fe0ff', bulut:'#ff9fc4', sehir:'#58d3a2', volkan:'#ff7a26', buz:'#d9f4ff', kuf:'#e3f0c8', seker:'#ffae3b', nabiz:'#ffb3c4' };
 
+/* ---------- the name under which a player appears before people they do not know, in the ranking and in live rounds: a word, a word and a number. Nobody types it, so it can neither hurt anybody nor give anybody away ---------- */
+const TAKMA = ['Neşeli Uykucu Çevik Minik Tombul Cesur Parlak Sakar Afacan Hızlı Tatlı Çılgın Usta Şirin Gizli Kıpır Şen Mor Cici Mavi Yeşil Pembe Zıpır Kocaman', 'Kabuk Damla Köpük Jöle Puding Lokum Boncuk Fındık Mantar Balon Yosun Bulut Limon Pamuk Benek Sakız Nohut Fıstık Kekik Roka Bidon Düğme Çorap Şeker'].map(t => t.split(' '));
+const takma = t => { const [a, b, n] = Array.isArray(t) ? t : []; return TAKMA[0][a] && TAKMA[1][b] && n >= 10 && n < 100 && n % 1 === 0 ? `${TAKMA[0][a]} ${TAKMA[1][b]} ${n}` : ''; }, takmaSec = () => [Math.random() * TAKMA[0].length | 0, Math.random() * TAKMA[1].length | 0, 10 + (Math.random() * 90 | 0)];
+
 /* ---------- modes: alone against seven, or three against three. A round runs for a time, or until somebody owns a share of the world ---------- */
 const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }], TIMES = [180, 300, 600, 900];
 const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem, one at most in every three minutes of a round: how often there is one, when it appears, how long it lies there, what it is worth
@@ -134,6 +139,7 @@ const ACAR = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4]; // the rank that wakes a world, in 
 const YILDIZ = { kupa:200, gem:50 }; // beyond the legend: a star for every so many cups, without end. A star is never lost again within its season, and pays its gems when the season ends
 const SEZON = [50, 100, 200, 300, 500], AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']; // a season is a month: gems for the rank it ends with, then everybody goes on one rank lower
 const WEEKLY = [300, 200, 120, 60, 60, 30, 30, 30, 30];    // gems for the place in the weekly table
+const AYLIK = [500, 400, 300], AYLIK_SON = 50, aylik = yer => yer < 1 || yer > AYLIK_SON ? 0 : AYLIK[yer - 1] || (yer <= 10 ? 200 : 100); // and among the real players of a month (ay.js)
 // the laboratory. Five substances: the short name of the game and what it is in a real virus. renk: deep, main, light. art: the picture in a box of 40 (path, fill, line, width; 0 the dark line, 1 main, 2 light, 3 deep, 4 white)
 const MADDE = [
   { id:'sarmal', name:'Sarmal', what:'Genetik çekirdek', renk:['#c22a72', '#ff6aa8', '#ffc4dc'],

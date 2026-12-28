@@ -9,28 +9,35 @@ const yap = h => ({
 <h2>Cihazında saklananlar</h2>
 <p>Oyun, kaldığın yerden sürebilmek için tarayıcının yerel deposuna şunları yazar:</p>
 ${dizi('Karakterlerin, iksirin, maddelerin, kupaların, canların ve görevlerin', 'Yazdıysan oyuncu adın ve seçtiğin resim', 'Ses, kamera ve tuş yeri gibi ayarların')}
-${h ? `<p>Hesabına girmediysen bunlar bize ya da başka birine gönderilmez.</p>
+${h ? `<p>Hesabına girmediysen ve canlı maç oynamıyorsan bunlar bize ya da başka birine gönderilmez.</p>
 <h2>Hesabına girersen</h2>
 <p>Giriş isteğe bağlıdır ve yalnızca 16 yaşını doldurmuş olanlara açılır. Girersen şunları Germ Gang’in kendi sunucusunda saklarız:</p>
-${dizi('Google ya da Apple hesabının numarasından üretilmiş bir kod. Numaranın kendisini saklamayız', 'Oyundaki ilerlemen, yazdıysan oyuncu adın, seçtiğin resim ve virüs', 'Hesabını açtığın gün, son kaydın saati ve girdiğin cihazların son giriş günü', 'Apple ile girdiysen, hesabını silerken Apple’daki izni de kaldırabilmek için Apple’ın verdiği bir anahtar. Şifreli durur')}
+${dizi('Google ya da Apple hesabının numarasından üretilmiş bir kod. Numaranın kendisini saklamayız', 'Oyundaki ilerlemen, yazdıysan oyuncu adın, seçtiğin resim ve virüs', 'Hesabını açtığın gün, son kaydın saati ve girdiğin cihazların son giriş günü', 'Aylık sıralamaya katıldıysan takma adın, bu ayki ve geçen ayki kupan', 'Apple ile girdiysen, hesabını silerken Apple’daki izni de kaldırabilmek için Apple’ın verdiği bir anahtar. Şifreli durur')}
 <p>Google’dan ya da Apple’dan adını, e-postanı ve fotoğrafını istemeyiz, saklamayız.</p>
-<p>Bunları yalnızca ilerlemeni sana geri verebilmek için kullanırız. Satmayız, reklamda kullanmayız, sunucuyu barındıran şirketten başkasına vermeyiz. Sunucunun bulunduğu ülke: {ulke}.</p>
+<p>Bunları yalnızca ilerlemeni sana geri verebilmek ve katıldıysan sıralamadaki yerini göstermek için kullanırız. Satmayız, reklamda kullanmayız, sunucuyu barındıran şirketten başkasına vermeyiz. Sunucunun bulunduğu ülke: {ulke}.</p>
 <p>Girişten önce doğum yılın sorulur. Yılı ne saklarız ne göndeririz; cihazında yalnızca hesap açıp açamayacağın yazar.</p>
 <p>Giriş sayfaları Google’a ve Apple’a aittir, orada onların kuralları geçerlidir: <a href="https://policies.google.com/privacy?hl=tr">Google gizlilik</a>, <a href="https://www.apple.com/legal/privacy/tr/">Apple gizlilik</a>.</p>
+<h2>Aylık sıralama</h2>
+<p>Sıralamaya yalnızca sen istersen, hesabınla katılırsın. Katılınca takma adını, virüsünü, rengini ve bu ayki kupanı oyunu açan herkes görür. Takma adı oyun senin için üretir. Kendi yazdığın ad ve seçtiğin resim görünmez.</p>
+<p>“Sıralamadan çık”a basınca takma adın ve sıralamadaki kupan sunucudan hemen silinir. Kupası oynayarak kazanılamayacak kadar hızlı artan bir hesabı sıralamadan çıkarabiliriz. Yanlış olduğunu düşünüyorsan bize yaz.</p>
 <h2>Hesabını silmek</h2>
 <p>Hesabın sen silene kadar durur. Ayarlar’daki “Hesabın” penceresinden ya da <a href="../hesap-sil/">hesap silme sayfasından</a> silersin. Silince sunucudaki ilerlemen ve günlük kopyaları hemen silinir, geri gelmez. Cihazındaki oyun kalır.</p>
 <h2>Hakların</h2>
-<p>Hakkında ne sakladığımızı sorabilir, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine itiraz edebilirsin. Yanıtımız sana yetmezse ülkendeki veri koruma kurumuna başvurabilirsin; Türkiye’de bu, Kişisel Verileri Koruma Kurumu’dur.</p>` : '<p>Bunlar bize ya da başka birine gönderilmez. Biz de göremeyiz.</p>'}
+<p>Hakkında ne sakladığımızı sorabilir, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine itiraz edebilirsin. Yanıtımız sana yetmezse ülkendeki veri koruma kurumuna başvurabilirsin; Türkiye’de bu, Kişisel Verileri Koruma Kurumu’dur.</p>` : '<p>Canlı maç oynamadıkça bunlar bize ya da başka birine gönderilmez. Biz de göremeyiz.</p>'}
 <h2>Toplamadıklarımız</h2>
 <p>${h ? 'Oyun izleme aracı ve istatistik kullanmaz. Çerezi yalnızca giriş için kullanır: hesabına girince bu cihazı tanıyan bir çerez konur, çıkınca silinir.' : 'Oyun çerez, izleme aracı ve istatistik kullanmaz.'} Konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu istemez.</p>
 <h2>Sitenin sunucusu</h2>
 <p>Sayfa açılırken tarayıcın, her sitede olduğu gibi, IP adresini ve tarayıcı türünü sitenin barındırıldığı sunucuya iletir. Barındırma şirketi bunları güvenlik için kısa süreli kayıtlarda tutabilir. Biz bu kayıtları oyuncuları tanımak ya da reklam için kullanmayız.</p>
 <h2>Reklam ve satın alma</h2>
 <p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>
+<h2>Canlı maç</h2>
+<p>Gerçek oyuncularla oynamak isteğe bağlıdır ve hesap istemez. Bir canlı maça ya da odaya girince oyun, sen çıkana kadar Germ Gang’in kendi sunucusuna bağlanır ve şunları gönderir:</p>
+${dizi('Oyunun senin için ürettiği takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin', 'Yalnızca arkadaş odasında: yazdıysan oyuncu adın')}
+<p>Aynı maçtaki oyuncular bunları görür. Yazışma ve sesli konuşma yoktur. Maç bilgileri yalnızca sunucunun belleğinde durur, sen çıkınca silinir ve hiçbir yere yazılmaz. IP adresini, bir yerden açılan bağlantı sayısını sınırlamak için bağlantı sürdükçe kullanırız.</p>
 <h2>Düello kodları</h2>
 <p>Arkadaşına gönderdiğin kodda harita, karakter ve turun sonucu vardır. Adın yoktur. Kodu yalnızca sen gönderirsen başkasına gider.</p>
 <h2>Çocuklar</h2>
-<p>${h ? '16 yaşını doldurmamış olanlara hesap açılmaz. Oyunun tamamını hesapsız oynarlar ve ilerlemeleri bize gelmez.' : 'Oyun kimseden kişisel bilgi istemez, çocuklardan da istemez.'} Bir çocuğun bize e-postayla bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
+<p>${h ? '16 yaşını doldurmamış olanlara hesap açılmaz. Oyunu hesapsız oynarlar, ilerlemeleri bize gelmez ve aylık sıralamada yer almazlar.' : 'Oyun kimseden kişisel bilgi istemez, çocuklardan da istemez.'} Canlı maçta yabancılar birbirini takma adla görür ve birbirine yazamaz. Bir çocuğun bize e-postayla bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
 <h2>Bilgilerini silmek</h2>
 <p>Ayarlar’daki “Baştan başla” ilerlemeni siler${h ? ', girdiysen hesabındakini de' : ''}. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
 <h2>Bize ulaş</h2>
@@ -42,28 +49,35 @@ ${dizi('Google ya da Apple hesabının numarasından üretilmiş bir kod. Numara
 <h2>What is stored on your device</h2>
 <p>To let you continue where you left off, the game writes these to your browser’s local storage:</p>
 ${dizi('Your characters, elixir, substances, cups, lives and tasks', 'The player name you typed, if any, and the picture you chose', 'Settings such as sound, camera and button positions')}
-${h ? `<p>If you are not signed in, none of this is sent to us or to anyone else.</p>
+${h ? `<p>If you are not signed in and do not play live rounds, none of this is sent to us or to anyone else.</p>
 <h2>If you sign in</h2>
 <p>Signing in is optional and only open to players who are 16 or older. If you do, we keep the following on Germ Gang’s own server:</p>
-${dizi('A code made from the number of your Google or Apple account. We do not keep the number itself', 'Your progress in the game, the player name you typed, if any, and the picture and germ you chose', 'The day you opened the account, the time of the last save and the day each signed-in device was last used', 'If you signed in with Apple, a key from Apple that lets us withdraw the permission at Apple when you delete the account. It is stored encrypted')}
+${dizi('A code made from the number of your Google or Apple account. We do not keep the number itself', 'Your progress in the game, the player name you typed, if any, and the picture and germ you chose', 'The day you opened the account, the time of the last save and the day each signed-in device was last used', 'If you joined the monthly ranking, your nickname and your cups of this month and the last', 'If you signed in with Apple, a key from Apple that lets us withdraw the permission at Apple when you delete the account. It is stored encrypted')}
 <p>We do not ask Google or Apple for your name, email address or photo, and we do not keep them.</p>
-<p>We use this only to give your progress back to you. We do not sell it, we do not use it for ads, and we share it with no one but the company that hosts the server. Country of the server: {ulke}.</p>
+<p>We use this only to give your progress back to you and, if you joined, to show your place in the ranking. We do not sell it, we do not use it for ads, and we share it with no one but the company that hosts the server. Country of the server: {ulke}.</p>
 <p>Before you sign in, the game asks for your year of birth. The year is neither stored nor sent; your device only remembers whether you may open an account.</p>
 <p>The sign-in pages belong to Google and Apple, and their own rules apply there: <a href="https://policies.google.com/privacy?hl=en">Google privacy</a>, <a href="https://www.apple.com/legal/privacy/">Apple privacy</a>.</p>
+<h2>Monthly ranking</h2>
+<p>You are in the ranking only if you choose to join with your account. Once you join, everyone who opens the game can see your nickname, your germ, its colour and your cups of this month. The game makes up the nickname for you. The name you typed and the picture you chose are not shown.</p>
+<p>“Sıralamadan çık” (Leave the ranking) deletes your nickname and your cups in the ranking from the server at once. We may remove an account from the ranking if its cups grow faster than playing allows. If you think this is a mistake, write to us.</p>
 <h2>Deleting your account</h2>
 <p>Your account stays until you delete it. You can do that in the settings under “Hesabın” (Your account) or on the <a href="../delete-account/">account deletion page</a>. Your progress on the server and its daily copies are deleted at once and cannot be restored. The game on your device stays.</p>
 <h2>Your rights</h2>
-<p>You can ask what we keep about you, have it corrected or deleted, and object to its use. If our answer is not enough, you can turn to the data protection authority of your country.</p>` : '<p>None of this is sent to us or to anyone else. We cannot see it.</p>'}
+<p>You can ask what we keep about you, have it corrected or deleted, and object to its use. If our answer is not enough, you can turn to the data protection authority of your country.</p>` : '<p>Unless you play live rounds, none of this is sent to us or to anyone else. We cannot see it.</p>'}
 <h2>What we do not collect</h2>
 <p>${h ? 'The game uses no tracking and no analytics. It uses cookies only for signing in: one that recognises this device is set when you sign in and removed when you sign out.' : 'The game uses no cookies, no tracking and no analytics.'} It does not ask for your location, contacts, photos, camera or microphone.</p>
 <h2>The web server</h2>
 <p>As on any website, your browser sends its IP address and browser type to the server that hosts the page. The hosting company may keep these in short-term logs for security. We do not use them to identify players or for advertising.</p>
 <h2>Ads and purchases</h2>
 <p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>
+<h2>Live rounds</h2>
+<p>Playing with real players is optional and needs no account. When you enter a live round or a room, the game connects to Germ Gang’s own server until you leave, and sends:</p>
+${dizi('The nickname the game made up for you', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose', 'Only in a room for friends: the player name you typed, if any')}
+<p>The players in the same round can see these. There is no chat and no voice. The round is kept only in the memory of the server, is gone when you leave and is not written down anywhere. We use your IP address while you are connected, to limit the number of connections from one place.</p>
 <h2>Duel codes</h2>
 <p>A code you send to a friend contains the map, the character and the result of the round. It does not contain your name. It only reaches someone else if you send it.</p>
 <h2>Children</h2>
-<p>${h ? 'Players under 16 cannot open an account. They play the whole game without one, and their progress does not reach us.' : 'The game asks no one for personal information, and that includes children.'} If you think a child has sent us information by email, write to us and we will delete it.</p>
+<p>${h ? 'Players under 16 cannot open an account. They play without one, their progress does not reach us and they are not in the monthly ranking.' : 'The game asks no one for personal information, and that includes children.'} In live rounds strangers see each other’s nickname only and cannot write to each other. If you think a child has sent us information by email, write to us and we will delete it.</p>
 <h2>Deleting your data</h2>
 <p>“Baştan başla” (Start over) in the settings deletes your progress${h ? ', also in your account if you are signed in' : ''}. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
 <h2>Contact</h2>
@@ -85,6 +99,12 @@ ${dizi('A code made from the number of your Google or Apple account. We do not k
 <p>Uyuyan haritaları rütben uyandırır. Haritayı seçince hangi rütbede açılacağı ve kaç kupa kaldığı yazar.</p>
 <h2>Canım bitti</h2>
 <p>Her 15 dakikada bir can yenilenir, oyun kapalıyken de. İlk üçe girersen ya da 3v3’te takımın kazanırsa harcadığın can geri gelir.</p>
+<h2>Canlı maça giremiyorum</h2>
+<p>Canlı maç internet ister. Bağlantın kısa süre koparsa yerin korunur, o sırada virüsünü bilgisayar yönetir. “Sayfayı yenile” yazıyorsa oyun yenilenmiştir, yenileyip yeniden dene. Oda kodu, odadaki son oyuncu çıkınca bir süre sonra kapanır.</p>
+<h2>Canlı maçta kimse yok</h2>
+<p>Yaklaşık 15 saniye içinde başka oyuncu gelmezse boş yerleri bilgisayar doldurur ve maç başlar. Arkadaşlarınla oynamak için bir oda kurup kodunu gönder.</p>${h ? `
+<h2>Aylık sıralamada görünmüyorum</h2>
+<p>Sıralama sekmesinde “Ay”ı aç ve “Sıralamaya katıl”a bas. Katıldıktan sonra kupa kazandığın ilk turla yerin belli olur. Sıralama her ayın ilk gece yarısı yeniden başlar.</p>` : ''}
 <h2>Tuşlar elime uymuyor</h2>
 <p>Ayarlar’daki “Tuşları yerleştir” ile yön kolunu, güç düğmesini ve haritayı istediğin yere taşı. “Kamera açısı” ile oyuna daha uzaktan da bakabilirsin.</p>
 <h2>Ses gelmiyor</h2>
@@ -110,6 +130,12 @@ ${dizi('A code made from the number of your Google or Apple account. We do not k
 <p>Your rank wakes sleeping maps. Select a map to see which rank opens it and how many cups are left.</p>
 <h2>I am out of lives</h2>
 <p>One life comes back every 15 minutes, even when the game is closed. If you finish in the top three, or your team wins in 3v3, you get the life you spent back.</p>
+<h2>I cannot join a live round</h2>
+<p>Live rounds need the internet. If your connection drops for a moment, your place is kept and the computer plays your germ meanwhile. If the game asks you to reload the page, it has been updated: reload and try again. The code of a room closes some time after the last player has left.</p>
+<h2>Nobody is in the live round</h2>
+<p>If no other player comes within about 15 seconds, the computer takes the empty places and the round starts. To play with friends, open a room and send its code.</p>${h ? `
+<h2>I am not in the monthly ranking</h2>
+<p>Open “Ay” (Month) in the “Sıralama” (Ranking) tab and press “Sıralamaya katıl” (Join the ranking). Your place appears after the first round in which you win cups. The ranking starts again at midnight on the first of each month, Turkish time.</p>` : ''}
 <h2>The buttons do not suit my hand</h2>
 <p>With “Tuşları yerleştir” (Place the buttons) in the settings you can move the thumb stick, the power button and the map. “Kamera açısı” (Camera angle) lets you look from further away.</p>
 <h2>There is no sound</h2>
@@ -124,7 +150,7 @@ ${dizi('A code made from the number of your Google or Apple account. We do not k
 <p class="kisa">Hesabını silince orada saklanan ilerlemen de silinir ve geri gelmez.</p>
 <div id="silme" aria-live="polite"><noscript><p>Bu sayfa JavaScript ister. Açamıyorsan bize yaz: {iletisim}</p></noscript></div>
 <h2>Neler silinir?</h2>
-${dizi('Google ya da Apple hesabının numarasından üretilmiş kod', 'Hesabındaki ilerleme, oyuncu adın, resmin ve virüsün', 'Girdiğin bütün cihazların girişi', 'Bunların sunucudaki günlük kopyaları')}
+${dizi('Google ya da Apple hesabının numarasından üretilmiş kod', 'Hesabındaki ilerleme, oyuncu adın, resmin ve virüsün', 'Katıldıysan aylık sıralamadaki takma adın ve kupan', 'Girdiğin bütün cihazların girişi', 'Bunların sunucudaki günlük kopyaları')}
 <p>Hepsi hemen silinir. Apple ile girdiysen Apple’daki izin de kaldırılır.</p>
 <h2>Neler kalır?</h2>
 <p>Cihazındaki oyun kalır. Onu da silmek için Ayarlar’daki “Baştan başla”ya bas ya da tarayıcının ayarlarından bu sitenin verilerini temizle.</p>
@@ -137,7 +163,7 @@ ${dizi('Google ya da Apple hesabının numarasından üretilmiş kod', 'Hesabın
 <p class="kisa">When you delete your account, the progress kept in it is deleted too and cannot be restored.</p>
 <div id="silme" aria-live="polite"><noscript><p>This page needs JavaScript. If you cannot open it, write to us: {iletisim}</p></noscript></div>
 <h2>What is deleted?</h2>
-${dizi('The code made from the number of your Google or Apple account', 'The progress in your account, your player name, picture and germ', 'The sign-in on all your devices', 'The daily copies of these on the server')}
+${dizi('The code made from the number of your Google or Apple account', 'The progress in your account, your player name, picture and germ', 'If you joined, your nickname and cups in the monthly ranking', 'The sign-in on all your devices', 'The daily copies of these on the server')}
 <p>Everything is deleted at once. If you signed in with Apple, the permission at Apple is withdrawn too.</p>
 <h2>What stays?</h2>
 <p>The game on your device stays. To delete that too, press “Baştan başla” (Start over) in the settings or clear this site’s data in your browser settings.</p>

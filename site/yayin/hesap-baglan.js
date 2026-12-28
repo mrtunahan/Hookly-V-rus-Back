@@ -9,6 +9,7 @@ const hizmet = { yollar,
   gir:yol => new Promise(done => { addEventListener('pageshow', e => { if (e.persisted) done(false); }, { once:true }); /* came back with the browser's own button */ location.assign('/api/gir/' + yol); }),
   al:async () => { const r = await call('GET', 'kayit'); return r === 'cikti' ? r : r.kayit && { ...r.kayit, an:r.an }; },
   koy:async (kayit, an) => { const r = await call('PUT', 'kayit', { kayit, an }); return typeof r === 'string' ? r : r.an; },
+  sirala:o => call(o ? 'POST' : 'GET', 'siralama', o), // the ranking of the month (ay.js): read it, or { ad } to join or change the name, { cik:true } to leave
   cik:() => call('POST', 'cik'), sil:async () => { if (await call('POST', 'sil') === 'cikti') throw Error('cikti'); } };
 const m = /^#giris-(google|apple)-(tamam|vazgecti|olmadi)$/.exec(location.hash); if (m) history.replaceState(null, '', location.pathname + location.search);
 Hesap.use(hizmet); if (m) Hesap.back(m[1], m[2]);
