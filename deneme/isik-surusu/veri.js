@@ -122,8 +122,13 @@ const EVOS = [
 // the second ground of each world on the small map and on the picture at the end
 const SPOTS = { cayir:'#4fb4cf', deniz:'#ecd9a4', magara:'#5fe0ff', bulut:'#ff9fc4', sehir:'#58d3a2', volkan:'#ff7a26', buz:'#d9f4ff', kuf:'#e3f0c8', seker:'#ffae3b', nabiz:'#ffb3c4' };
 
-/* ---------- the name under which a player appears before people they do not know, in the ranking and in live rounds: a word, a word and a number. Nobody types it, so it can neither hurt anybody nor give anybody away ---------- */
+/* ---------- the made-up name: a word, a word and a number. In the ranking everybody has one; in live rounds only who has written no name of their own ---------- */
 const TAKMA = ['Neşeli Uykucu Çevik Minik Tombul Cesur Parlak Sakar Afacan Hızlı Tatlı Çılgın Usta Şirin Gizli Kıpır Şen Mor Cici Mavi Yeşil Pembe Zıpır Kocaman', 'Kabuk Damla Köpük Jöle Puding Lokum Boncuk Fındık Mantar Balon Yosun Bulut Limon Pamuk Benek Sakız Nohut Fıstık Kekik Roka Bidon Düğme Çorap Şeker'].map(t => t.split(' '));
+// the name somebody has written, as others may see it in a live round (the phone and the server ask the same): letters, digits and a few signs, twelve at most. Empty when it is an insult, an address or a telephone number; then the made-up name stands there
+const KABA = 'orospu orosbu siktir sikis sikey sikim sikem amcik aminak aminag aminog yarrak yarak pezevenk kahpe gavat ibne kaltak surtuk gotver gotlek tecavuz fuck nigger nigga bitch porn penis vajina vagina whore pussy asshole faggot hitler germgang'.split(' '), KISA = 'sik got pic pust amk aq mk seks sex cunt slut dick rape nazi kike admin moderator yonetici'.split(' ');
+const adim = ad => { const t = String(ad ?? '').normalize('NFC').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12).trim(); if (!/[\p{L}\p{N}]/u.test(t)) return '';
+  const low = t.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, ''), plain = low.replace(/[013457]/g, d => 'oieast'['013457'.indexOf(d)]).replace(/(.)\1{2,}/g, '$1'), word = plain.replace(/[^a-z]/g, '').replace(/isik/g, '');
+  return t.replace(/\D/g, '').length > 5 || /www|\.(com|net|org|tr)\b/.test(low) || KABA.some(w => word.includes(w)) || plain.split(/[^a-z]+/).some(w => KISA.includes(w)) || KISA.includes(word) ? '' : t; };
 const takma = t => { const [a, b, n] = Array.isArray(t) ? t : []; return TAKMA[0][a] && TAKMA[1][b] && n >= 10 && n < 100 && n % 1 === 0 ? `${TAKMA[0][a]} ${TAKMA[1][b]} ${n}` : ''; }, takmaSec = () => [Math.random() * TAKMA[0].length | 0, Math.random() * TAKMA[1].length | 0, 10 + (Math.random() * 90 | 0)];
 
 /* ---------- modes: alone against seven, or three against three. A round runs for a time, or until somebody owns a share of the world ---------- */

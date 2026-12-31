@@ -32,12 +32,12 @@ ${dizi('Google ya da Apple hesabının numarasından üretilmiş bir kod. Numara
 <p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>
 <h2>Canlı maç</h2>
 <p>Gerçek oyuncularla oynamak isteğe bağlıdır ve hesap istemez. Bir canlı maça ya da odaya girince oyun, sen çıkana kadar Germ Gang’in kendi sunucusuna bağlanır ve şunları gönderir:</p>
-${dizi('Oyunun senin için ürettiği takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin', 'Yalnızca arkadaş odasında: yazdıysan oyuncu adın')}
-<p>Aynı maçtaki oyuncular bunları görür. Yazışma ve sesli konuşma yoktur. Maç bilgileri yalnızca sunucunun belleğinde durur, sen çıkınca silinir ve hiçbir yere yazılmaz. IP adresini, bir yerden açılan bağlantı sayısını sınırlamak için bağlantı sürdükçe kullanırız.</p>
+${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin')}
+<p>Aynı maçtaki oyuncular bunları görür, tanımadıkların da. Bu yüzden adına soyadını, telefonunu ya da adresini yazma. Kaba sözler, telefon numaraları ve site adresleri gösterilmez, yerine takma ad geçer. Yazışma ve sesli konuşma yoktur. Maç bilgileri yalnızca sunucunun belleğinde durur, sen çıkınca silinir ve hiçbir yere yazılmaz. IP adresini, bir yerden açılan bağlantı sayısını sınırlamak için bağlantı sürdükçe kullanırız.</p>
 <h2>Düello kodları</h2>
 <p>Arkadaşına gönderdiğin kodda harita, karakter ve turun sonucu vardır. Adın yoktur. Kodu yalnızca sen gönderirsen başkasına gider.</p>
 <h2>Çocuklar</h2>
-<p>${h ? '16 yaşını doldurmamış olanlara hesap açılmaz. Oyunu hesapsız oynarlar, ilerlemeleri bize gelmez ve aylık sıralamada yer almazlar.' : 'Oyun kimseden kişisel bilgi istemez, çocuklardan da istemez.'} Canlı maçta yabancılar birbirini takma adla görür ve birbirine yazamaz. Bir çocuğun bize e-postayla bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
+<p>${h ? '16 yaşını doldurmamış olanlara hesap açılmaz. Oyunu hesapsız oynarlar, ilerlemeleri bize gelmez ve aylık sıralamada yer almazlar.' : 'Oyun kimseden kişisel bilgi istemez, çocuklardan da istemez.'} Canlı maçta oyuncular birbirinin oyuncu adını görür ama birbirine yazamaz. Çocuğun gerçek adının görünmesini istemiyorsan profilinden değiştir ya da boş bırak, o zaman takma ad görünür. Bir çocuğun bize e-postayla bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
 <h2>Bilgilerini silmek</h2>
 <p>Ayarlar’daki “Baştan başla” ilerlemeni siler${h ? ', girdiysen hesabındakini de' : ''}. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
 <h2>Bize ulaş</h2>
@@ -72,12 +72,12 @@ ${dizi('A code made from the number of your Google or Apple account. We do not k
 <p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>
 <h2>Live rounds</h2>
 <p>Playing with real players is optional and needs no account. When you enter a live round or a room, the game connects to Germ Gang’s own server until you leave, and sends:</p>
-${dizi('The nickname the game made up for you', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose', 'Only in a room for friends: the player name you typed, if any')}
-<p>The players in the same round can see these. There is no chat and no voice. The round is kept only in the memory of the server, is gone when you leave and is not written down anywhere. We use your IP address while you are connected, to limit the number of connections from one place.</p>
+${dizi('The player name you typed in your profile, or a nickname made up by the game if you typed none', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose')}
+<p>The players in the same round can see these, including people you do not know, so leave your surname, telephone number and address out of your name. Rude words, telephone numbers and web addresses are not shown; a nickname takes their place. There is no chat and no voice. The round is kept only in the memory of the server, is gone when you leave and is not written down anywhere. We use your IP address while you are connected, to limit the number of connections from one place.</p>
 <h2>Duel codes</h2>
 <p>A code you send to a friend contains the map, the character and the result of the round. It does not contain your name. It only reaches someone else if you send it.</p>
 <h2>Children</h2>
-<p>${h ? 'Players under 16 cannot open an account. They play without one, their progress does not reach us and they are not in the monthly ranking.' : 'The game asks no one for personal information, and that includes children.'} In live rounds strangers see each other’s nickname only and cannot write to each other. If you think a child has sent us information by email, write to us and we will delete it.</p>
+<p>${h ? 'Players under 16 cannot open an account. They play without one, their progress does not reach us and they are not in the monthly ranking.' : 'The game asks no one for personal information, and that includes children.'} In live rounds players see each other’s player name but cannot write to each other. If you do not want a child’s real name to be seen, change it in the profile or leave it empty, and a made-up nickname is shown instead. If you think a child has sent us information by email, write to us and we will delete it.</p>
 <h2>Deleting your data</h2>
 <p>“Baştan başla” (Start over) in the settings deletes your progress${h ? ', also in your account if you are signed in' : ''}. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
 <h2>Contact</h2>

@@ -115,7 +115,7 @@ Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, 
 **Aylık sıralama:** Sıralama'nın dördüncü sayfası "Ay", gerçek oyuncuların tablosudur (`ay.js`, sunucusu `site/sunucu/sunucu.js`). Yalnızca hesap hizmetine bağlı sitede görünür; bağlı değilken sekme üç sayfadır ("Bu hafta"). Kurallar:
 
 - Tabloyu herkes okur. Listeye yalnızca isteyen, hesabıyla girer (16 yaş). Katılmadan önce başkalarının ne göreceği yazar.
-- Görünen ad oyunun ürettiği takma addır ("Mavi Nohut 13", `veri.js`, `TAKMA`), canlı maçtaki ile aynıdır. Profilde yazılan ad ve resim görünmez. Aynı takma ad iki kişide olmaz; sunucu sayıyı değiştirir.
+- Görünen ad oyunun ürettiği takma addır ("Mavi Nohut 13", `veri.js`, `TAKMA`), canlı maçta ad yazmayanlar da bununla görünür. Profilde yazılan ad ve resim görünmez. Aynı takma ad iki kişide olmaz; sunucu sayıyı değiştirir.
 - Sayılan, o ay kazanılan kupadır. Ay Türkiye saatiyle ilk gece yarısı başlar. İlk 50 iksir kazanır (`AYLIK`, `aylik`): 500, 400, 300, dördüncüden onuncuya 200, sonrasına 100. Ödül bir sonraki ay bu sayfadan bir kez alınır.
 - "Sıralamadan çık" adı ve kupayı sunucudan hemen siler, ilerlemeye dokunmaz.
 - **Sınırı:** Kupayı telefon sayar. Sunucu oynayarak ulaşılamayacak artışı saymaz (dakikada en çok 12, günde en çok 1500 kupa); bunun altında kalan hileyi ayırt edemez. Göze batanı elle çıkarmak için `site/sira.sh` vardır.
@@ -124,15 +124,24 @@ Yetmeyen iksirde düğme kaç iksir eksik olduğunu yazar. Şans kutusu yoktur, 
 
 **Çevrimiçi:** Canlı maç ve arkadaş düellosu. Canlı maç yalnızca hizmeti çalışan sitede görünür (`data-canli`, `site/canli-baglan.js`); bağlı değilken sekme yalnızca düellodur.
 
-- **Canlı maç** (`canli.js`): "Salgını Başlat" sıradaki maça alır. 15 saniye içinde gelenler aynı dünyada oynar, boş yerlere bilgisayar geçer. Uyanış Turu, 3 dakika, harita onundan rastgele biri. Herkes takma adıyla görünür. Turdaki kupa, iksir ve can öbür turlar gibidir.
+- **Üç bölüm:** Arkadaşlar, Canlı, Düello. Sekme Arkadaşlar ile açılır.
+- **Canlı maç** (`canli.js`): "Salgını Başlat" sıradaki maça alır. 15 saniye içinde gelenler aynı dünyada oynar, boş yerlere bilgisayar geçer. Uyanış Turu, 3 dakika, harita onundan rastgele biri. Herkes profiline yazdığı adla görünür, yazmayana oyun takma ad verir. Kaba sözler, telefon numaraları ve site adresleri gösterilmez (`adim`, `veri.js`; telefon ve sunucu aynı süzgeci kullanır). Turdaki kupa, iksir ve can öbür turlar gibidir.
 - **Süren maça sonradan girmek:** Sırada bekleyen yoksa yeni gelen, ilk 90 saniyesindeki bir maça hemen girer. Sıralamanın ortasındaki bir bilgisayar sürüsünü devralır: ışıkları, yeri ve gelişimi kalır, karakteri ve rengi gelenin olur, 3 saniye dokunulmaz. Telefonu hazır olana kadar sürüyü bilgisayar oynatır. Yarım maç can götürmez, kupa düşürmez; iksir ve kupa oynanan süreye göre gelir, görevlere yalnızca kendi yaptıkları sayılır. Arkadaş odalarına kimse böyle giremez.
 - **Kaç gerçek oyuncu var:** Maç başlarken, duraklatmada ve sonuçta yazar; sonuçta gerçek oyuncuların adının önünde kişi işareti durur. Tur sırasında sürekli durmaz.
-- **Arkadaş odası:** Beş harflik kod ya da bağlantıyla en çok sekiz kişi, 3v3'te altı. Haritayı ve kuralı odayı kuran seçer, 3v3'te herkes takımını seçer. Yazılan ad görünür. Odada kupa yoktur; cansız da oynanır, o zaman iksir gelmez.
+- **Arkadaş odası:** Beş harflik kod ya da bağlantıyla en çok sekiz kişi, 3v3'te altı. Haritayı ve kuralı odayı kuran seçer, 3v3'te herkes takımını seçer. En az iki kişi olmadan oyun başlamaz, o zamana kadar büyük düğme arkadaş çağırır. Odada kupa yoktur; cansız da oynanır, o zaman iksir gelmez.
 - **Dünya sunucuda döner:** Kurallar aynı `dunya.js`'tir. Telefon yalnızca yönü, gücü ve evrim seçimini yollar, dünyayı saniyede 15 kez alır (`tel.js`) ve arasını kendi yürütür. Telefon hızını, sayısını ya da yerini uyduramaz.
 - **Kopan bağlantı:** 2,5 saniye sonra sürüyü bilgisayar yönetir, yer 25 saniye saklanır. Duraklatınca maç sürer. Evrim için 14 saniye vardır, sonra kendiliğinden seçilir.
 - Yazışma, arkadaş listesi ve bölge seçimi yoktur.
 
 ![Canlı maç](../../docs/inceleme/isik-surusu/arayuz/canli-mac.webp)
+
+Geniş ekranda arkadaş odası, düello ve düello haritası:
+
+![Geniş ekranda çevrimiçi](../../docs/inceleme/isik-surusu/arayuz/genis-cevrimici.webp)
+
+**Profil** (sol üstteki ad): Sahip olunan karakterler, gücü ve dört özelliği. Özelliğe dokununca ne işe yaradığını yazar, "Bununla oyna" karakteri seçer. "Düzenle" adı ve resmi değiştirir.
+
+![Profil](../../docs/inceleme/isik-surusu/arayuz/ana-ekran-3-profil.webp)
 
 ![Süren maça sonradan girmek](../../docs/inceleme/isik-surusu/arayuz/canli-katilma.webp)
 
