@@ -78,6 +78,8 @@ Google ya da Apple ile isteğe bağlı giriş. Sunucuda `site/hesap.sh` çalış
 
 ![Arkadaşlar: istek ve liste, kodla ekleme, odadan çağırma, çağrılanın ekranı](arayuz/arkadaslar.webp)
 
+![Bilgisayarda Atölye: açık karakterde sıradaki basamağın kartı, kilitli karakterde istenen maddeler](arayuz/genis-atolye.webp)
+
 ![Karakter büyür: yeni doğmuş, beşinci ve onuncu basamak; Atölye'de bir basamak](arayuz/buyume.webp)
 
 ![Uyuyan harita: hangi rütbede açılacağı ve kaç kupa kaldığı yazar](arayuz/ana-ekran-2-uyuyan-harita.webp)
