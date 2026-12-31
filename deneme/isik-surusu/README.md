@@ -1,8 +1,8 @@
-# Germ Gang (deneme)
+# Germ Gang
 
 Oyunun eski adı Işık Sürüsü. Klasör adı (`isik-surusu`) aynı kaldı. Bir ara aynı adla `deneme/germ-gang` altında duran 3D görsel deneme bu oyun değildi, kaldırıldı.
 
-Sürü Avı'ndan bağımsız, tek başına çalışan bir oynanış denemesi. Derlemeye, mağaza sürümüne ve kayıtlara dokunmaz.
+Oyunun kaynağı bu klasördür, derleme istemez.
 
 - **Amaç:** uyuyan dünyanın en büyük kısmını kendi rengine boyamak.
 - **2 mod:** Uyanış Turu (sekiz sürü, herkes kendi başına) ve 3v3 (iki takım, üçer sürü, toprak ortak). İkisinde de oyuncu süreyi (3, 5, 10 ya da 15 dakika) ya da hedefi seçer: Uyanış Turu'nda dünyanın %15, %20 ya da %25'ini, 3v3'te %45, %50 ya da %60'ını ilk boyayan kazanır. Hedefli tur en geç 8 dakikada biter (`veri.js`, `MODES`, `TIMES`).

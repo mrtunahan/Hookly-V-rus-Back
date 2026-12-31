@@ -2,7 +2,7 @@
 
 Oyunun eski adı Işık Sürüsü. Klasör adları aynı kaldı.
 
-Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü görünümünü gösterir. Sürü Avı'nın kendi ekranları değildir.
+Bu klasör, `deneme/isik-surusu/` altındaki oynanabilir denemenin bugünkü görünümünü gösterir.
 
 İlk altı karakter ve Bulut Adaları tablosu proje sahibinin verdiği yeni arayüz paketinden gelir (`deneme/isik-surusu/resim/`). Logo (Ortak G) bu oyun için çizilmiş bir vektördür, önerileri `docs/inceleme/logo-ve-giris/` içindedir. Haritalar, bitkiler, yavru mikroplar ve ışık kodla çizilir. Buradaki dosyalar bakmak içindir, oyun bunları yüklemez.
 

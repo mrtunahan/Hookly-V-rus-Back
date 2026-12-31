@@ -1,12 +1,11 @@
 node_modules/
 .DS_Store
 *.log
-# signing secrets never go to git
-android/keystore.properties
+# secrets never go to git
+.env
+*.p8
 *.jks
 *.keystore
-server/data.json
-server/*.tmp
 tests/out/
 # Germ Gang website: the version with the support address filled in
 site/dolu/
