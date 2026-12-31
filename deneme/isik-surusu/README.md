@@ -87,12 +87,12 @@ Sahne tek bir WebGL 2 tuvalidir (`#koloni`, `sise.js`): sayfanın öğeleri kıp
 
 **Uyuyan haritalar:** Üç harita baştan açıktır, ötekileri rütbe uyandırır (`veri.js`, `ACAR`): Küme'de Hapşırık Adaları ve Mikropolis, Koloni'de Humma Volkanı ve Donmuş Numune, Salgın'da Küf Ormanı ve Şeker Kolonisi, Efsane'de Nabız Nehri. Uyuyan harita soluk durur, kabında onu açacak rütbenin işareti vardır, seçilince kaç kupa kaldığı yazar ve "Salgını Başlat" kapanır. Uyanan harita, rütbe sonra düşse de açık kalır. Etkinlik turu ve düello uyuyan haritada da oynanır. Eski kayıtlarda o güne kadarki en yüksek rütbe sayılır.
 
-**Mağaza:** Dört rafı vardır, tepedeki dört simgeyle değişir; iksir sayısı sağ üsttedir.
+**Mağaza:** Üç rafı vardır (karakterler, desenler, maddeler), tepedeki simgelerle değişir. Parayla alınanların rafı yalnızca bir ödeme mağazası bağlıyken dördüncü simge olarak görünür (`Raflar.shelves`, `Kasa.pay`): sitede ve denemede yoktur; iksir sayısı sağ üsttedir.
 
 - **Karakterler:** Dört karakter yalnızca iksirle satılır. Sayfa giriş ekranının aynısıdır: karakter şişede gelir, tıpa kendiliğinden fırlar, karakter çıkar ve gücünü gösterir. Adın altında dört özelliğin tüpleri durur; birine dokununca ne işe yaradığı yazar. Alınan karakter ana ekrana, Atölye'ye ve profil resimlerine eklenir.
 - **Desenler** (`DESENLER`): Puantiye (400), Yıldız tozu (600), Kabarcık (600), Zebra (900). Boyadığın her yer bu desenle kaplanır; turda, tur sonundaki dünyada ve bütün karakterlerinde aynıdır. Kalan on ikisi satılmaz: her biri bir ayın Sezon Kartı'na aittir (`AYDESEN`). Turda desen zeminin çizimine tek bir doku olarak girer, ölçülebilir bir yavaşlama yapmaz.
-- **Maddeler:** Biri 60 iksir (`GRAM`). En az olan madde önde durur. Altında günün hediyesi vardır: reklam izleyince en az olan maddeden bir tane, günde bir kez.
-- **İksir ve paketler:** Üç şişe (`PAKET`: 500, 1.500, 4.000 iksir); yalnızca küçük şişe, o da ilk alımda iki kat doludur (`ILKKAT`). Yanında üç paket durur:
+- **Maddeler:** Seçilen madde kalın camlı bir kavanozda, kendi renginde sıvının içinde yüzer (`raflar.js`, `jar`). Biri 60 iksir (`GRAM`). En az olan madde önde durur. Altında günün hediyesi vardır: reklam izleyince en az olan maddeden bir tane, günde bir kez.
+- **İksir ve paketler** (yalnızca ödeme bağlıyken)**:** Üç şişe (`PAKET`: 500, 1.500, 4.000 iksir); yalnızca küçük şişe, o da ilk alımda iki kat doludur (`ILKKAT`). Yanında üç paket durur:
   - *Premium* (`PREMIUM`): 30 gün sınırsız can, turlar arasında reklamsız oyun ve izlemeden gelen ödüller. Kendiliğinden yenilenmez; süresi dolmadan alınan yenisi üstüne eklenir.
   - *Başlangıç paketi* (`BASLA`): Diken, Yıldız tozu deseni ve 24 saat sınırsız can. Bir kez alınır, sonra raftan kalkar; Diken'i zaten olan oyuncuya gösterilmez. Desen önceden alınmışsa yerine iksir gelir (`YERINE`).
   - *Reklamsız:* yalnızca turlar arasındaki zorunlu reklamı kalıcı olarak kaldırır.
