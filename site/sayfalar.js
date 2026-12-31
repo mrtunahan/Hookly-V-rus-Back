@@ -114,7 +114,7 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <h2>Biri beni rahatsız ediyor</h2>
 <p>İsteğini reddet. Arkadaşınsa listende adına dokunup “Engelle”ye bas, bir daha istek gönderemez. Uygunsuz bir ad gördüysen bize yaz.</p>
 <h2>Aylık sıralamada görünmüyorum</h2>
-<p>Sıralama sekmesinde “Ay”ı aç ve “Sıralamaya katıl”a bas. Katıldıktan sonra kupa kazandığın ilk turla yerin belli olur. Sıralama her ayın ilk gece yarısı yeniden başlar.</p>` : ''}
+<p>Sıralama sekmesinde “Oyuncular”ı aç ve “Sıralamaya katıl”a bas. Katıldıktan sonra kupa kazandığın ilk turla yerin belli olur. Sıralama her ayın ilk gece yarısı yeniden başlar.</p>` : ''}
 <h2>Tuşlar elime uymuyor</h2>
 <p>Ayarlar’daki “Tuşları yerleştir” ile yön kolunu, güç düğmesini ve haritayı istediğin yere taşı. “Kamera açısı” ile oyuna daha uzaktan da bakabilirsin.</p>
 <h2>Ses gelmiyor</h2>
@@ -149,7 +149,7 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <h2>Someone is bothering me</h2>
 <p>Turn down the request. If you are already friends, tap the name in your list and press “Engelle” (Block); no further requests can be sent to you. If you see an offensive name, write to us.</p>
 <h2>I am not in the monthly ranking</h2>
-<p>Open “Ay” (Month) in the “Sıralama” (Ranking) tab and press “Sıralamaya katıl” (Join the ranking). Your place appears after the first round in which you win cups. The ranking starts again at midnight on the first of each month, Turkish time.</p>` : ''}
+<p>Open “Oyuncular” (Players) in the “Sıralama” (Ranking) tab and press “Sıralamaya katıl” (Join the ranking). Your place appears after the first round in which you win cups. The ranking starts again at midnight on the first of each month, Turkish time.</p>` : ''}
 <h2>The buttons do not suit my hand</h2>
 <p>With “Tuşları yerleştir” (Place the buttons) in the settings you can move the thumb stick, the power button and the map. “Kamera açısı” (Camera angle) lets you look from further away.</p>
 <h2>There is no sound</h2>
