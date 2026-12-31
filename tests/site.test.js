@@ -10,5 +10,5 @@ ok('girişsiz sitede giriş kapalı', /<html [^>]*data-hesap=""[ >]/.test(text('
 // live rounds are off until site/kur.sh has the server running; what they send and what the ranking shows is written down, the ranking only where there are accounts
 ok('canlı maç işareti boş', /<html [^>]*data-canli="">/.test(text('yayin/index.html'))); ok('gizlilik metni canlı maçı anlatıyor', ['yayin', 'yayin-hesap'].every(d => /<h2>Canlı maç<\/h2>/.test(text(d + '/gizlilik/index.html')) && /<h2>Live rounds<\/h2>/.test(text(d + '/privacy/index.html'))));
 ok('aylık sıralama yalnız girişli metinde', /<h2>Aylık sıralama<\/h2>/.test(text('yayin-hesap/gizlilik/index.html')) && /<h2>Monthly ranking<\/h2>/.test(text('yayin-hesap/privacy/index.html')) && !/Aylık sıralama/.test(text('yayin/gizlilik/index.html')));
-ok('yazılan ad yalnız arkadaş odasına gider', /kim\(first\.ne === 'kur' \|\| first\.ne === 'katil'\)/.test(text('yayin/canli.js')));
+ok('gizlilik metni adı herkesin gördüğünü söyler, sunucu adı süzer', /tanımadıkların da/.test(text('yayin/gizlilik/index.html')) && /The player name you typed/.test(text('yayin/privacy/index.html')) && /O\.adim\(k\.ad\)/.test(text('sunucu/canli.js')));
 process.exit(bad ? 1 : 0);
