@@ -138,7 +138,7 @@ Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `
 | `site.css` | Sayfaların görünümü (oyunun kendisi `deneme/isik-surusu/` içindeki stilleri kullanır) |
 | `kur.sh` | Sunucuda kurar ve günceller |
 | `hesap.sh` | Google ve Apple ile girişi açar |
-| `sunucu/sunucu.js` | Kayıt hizmeti. Yalnızca Node, paket yok; web sunucusu `/api/` isteklerini ona geçirir. Denetimi `tests/hesap.test.js` |
+| `sunucu/sunucu.js` | Kayıt hizmeti. Yalnızca Node, paket yok; web sunucusu `/api/` isteklerini ona geçirir. Arkadaş listesi de buradadır. Denetimi `tests/hesap.test.js`, `tests/arkadas.test.js`, ekranları `tests/dostlar.test.js` |
 | `sunucu/canli.js`, `sunucu/canli.sh` | Canlı maç hizmeti ve onu kuran parça. Kuralları oyunun kendi `veri.js`, `dunya.js`, `tel.js` dosyalarıdır. Denetimi `tests/canli.test.js` |
 | `sira.sh`, `sunucu/sira.js` | Aylık sıralamaya bakmak, birini çıkarmak. Sıralamanın denetimi `tests/siralama.test.js` |
 | `sunucu/hizmet.sh`, `sunucu/ayar.js` | Hizmeti kuran parçalar (`/opt/germ-gang`, `germ-gang.service`), anahtar dosyası |
