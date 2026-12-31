@@ -1,5 +1,5 @@
 // Germ Gang: the page with mode and map is a small culture. Worlds and modes are petri dishes on a vein of the player's own virus. What is chosen is infected: the liquid lets go of the old dish, runs as a thick swelling through the vein to the new one,
-// colours the sleeping world in it and grows a germ around it. The worlds lie in a ring that turns under the finger, the chosen one is in the middle; the two modes lie still. The dishes are buttons of the page, the canvas under them (.damar) holds only the liquid.
+// colours the sleeping world in it and grows a germ around it. The worlds lie in a ring that turns under the finger, the chosen one is in the middle; the modes lie still. The dishes are buttons of the page, the canvas under them (.damar) holds only the liquid.
 // Nothing here runs in a round. Where nothing should move, the dishes are simply where they belong.
 'use strict';
 const Damar = (() => {
@@ -31,7 +31,7 @@ function row(box, ring){
 
   me.draw = () => { if ((me.fresh || me.w !== box.clientWidth || me.h !== box.clientHeight) && !measure()) return; me.dirty = false; lay(); for (const p of me.list){ const u = p.u.toFixed(3); if (p.shown !== u){ p.shown = u; p.dish.style.setProperty('--u', u); } }
     const c = Tema.now, q = Math.min(2, devicePixelRatio || 1), W = Math.round(me.w * q), H = Math.round(me.h * q); if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; } g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, me.w, me.h); if (!c) return;
-    const D = me.d, w0 = Math.max(4.2, D * .05), y0 = me.h / 2, x0 = ring ? -20 : me.list[0].x, x1 = ring ? me.w + 20 : me.list[1].x, body = new Path2D(), lit = new Path2D(), hot = me.list.filter(p => p.h > .02 || p.v > .1);
+    const D = me.d, w0 = Math.max(4.2, D * .05), y0 = ring ? me.h / 2 : me.list[0].y, x0 = ring ? -20 : me.list[0].x, x1 = ring ? me.w + 20 : me.list[me.list.length - 1].x, body = new Path2D(), lit = new Path2D(), hot = me.list.filter(p => p.h > .02 || p.v > .1);
     // the swelling on its way from the old dish to the new one
     let bx = -1e4, ba = 0; if (me.run){ const t = soft(me.run.t * 1.15), a = me.list[me.run.from], b = me.list[me.now]; bx = mix(a.x, b.x, t); ba = Math.sin(one(me.run.t) * PI) * D * .15; }
     const half = x => { let w = w0 + .8 * Math.sin(x * .034 - T * 1.5) + ba * Math.exp(-(((x - bx) / (D * .2)) ** 2)); for (const p of me.list){ const e = Math.abs(x - p.x) - p.r - D * .07 * p.h; if (e < 40) w += (p.h > .02 ? D * .13 * p.h : D * .035) * Math.exp(-((Math.max(0, e) / (D * .11)) ** 2)); } return w; };
@@ -53,10 +53,10 @@ function tick(t){ if (!shown()){ going = false; return; } const dt = Math.min(.0
   T += dt; for (const r of rows) busy = r.move(dt) || busy; if (busy || t - drawn > 33){ drawn = t; for (const r of rows) r.draw(); } if (busy || t - touched < 6e4) requestAnimationFrame(tick); else going = false; }
 const again = () => { for (const r of rows) r.fresh = r.dirty = true; wake(); }; addEventListener('resize', () => { again(); setTimeout(again, 120); }); if (document.fonts) document.fonts.ready.then(again); addEventListener('pointerdown', () => shown() && wake(), true); addEventListener('keydown', () => shown() && wake(), true);
 
-/* the worlds, each asleep under its own picture, and the two modes with the germs that play them */
+/* the worlds, each asleep under its own picture, and the modes with the germs that play them */
 map.fill(MAPS.map((m, i) => `<button role="radio" data-i="${i}" aria-label="${m.name}"><span class="kultur" style="--c:${i}"><i class="canli_"><i style="--r:url(resim/harita-${m.id}.webp)"></i></i></span></button>`).join(''));
 function dress(spirit, face){ const foes = [0, 1, 4, 2, 3, 5, 6, 7, 8].filter(i => i !== spirit), put = (i, x, y, s, k = 0) => face(i, k).replace('style="', `style="left:${x - s / 2}%;top:${y - s / 2}%;width:${s}%;`), rival = foes[0];
   const alone = put(spirit, 50, 50, 42) + foes.slice(0, 7).map((f, i) => { const a = (i / 7 - .25) * 2 * PI; return put(f, 50 + 35.5 * Math.cos(a), 50 + 35.5 * Math.sin(a), 25); }).join('');
-  const team = put(spirit, 27, 50, 35) + put(foes[2], 37, 20, 25) + put(foes[3], 37, 80, 25) + put(rival, 73, 50, 35) + put(foes[4], 63, 20, 25) + put(foes[5], 63, 80, 25), was = mode.list.map(p => p.u);
-  mode.fill(`<button role="radio" data-i="0"><span class="kip_"><b>Uyanış Turu</b><small>8 sürü</small></span><span class="kultur"><i class="yuz_">${alone}</i></span></button><button role="radio" data-i="1"><span class="kultur"><i class="yuz_ iki_" style="--k:${TONE[rival][2]}">${team}</i></span><span class="kip_"><b>3v3</b><small>2 takım</small></span></button>`); if (was.length) mode.pick(mode.now, true); }
+  const team = put(spirit, 27, 50, 35) + put(foes[2], 37, 20, 25) + put(foes[3], 37, 80, 25) + put(rival, 73, 50, 35) + put(foes[4], 63, 20, 25) + put(foes[5], 63, 80, 25), last = put(spirit, 50, 48, 46) + put(foes[1], 26, 62, 21) + put(foes[4], 72, 66, 21) + [15, 125, 235, 305].map((a, i) => put(foes[[0, 6, 3, 2][i]], 50 + 43 * Math.cos(a * PI / 180), 50 + 43 * Math.sin(a * PI / 180), 19)).join(''), was = mode.list.map(p => p.u);
+  mode.fill(`${[`<i class="yuz_">${alone}</i>`, `<i class="yuz_ iki_" style="--k:${TONE[rival][2]}">${team}</i>`, `<i class="yuz_ hayat_">${last}</i>`].map((d, i) => `<button role="radio" data-i="${i}"><span class="kultur">${d}</span><b class="kip_">${MODES[i].name}</b></button>`).join('')}`); if (was.length) mode.pick(mode.now, true); }
 return { map, mode, dress, wake, again }; })();

@@ -24,7 +24,7 @@ setInterval(() => { if (now === 'oyun' && run && !run.lost && !document.hidden){
 
 const HEAR = {
   oda(m){ now = 'bekle'; room = m; wrong = ''; end = m.kip === 'hizli' ? performance.now() + m.kalan : 0; typed = ''; show(); },
-  basla(m){ const W = Tel.uzak(MAPS[m.harita], { yer:m.yer, kim:m.kim, duo:!!m.mod, sure:m.sure, hedef:m.hedef, shown:Home.game.shown(), desen:Prog.s.desen }), r = run = { W, jeton:m.jeton, kod:m.kod, kip:m.kip, ev:!!room && room.sahip === room.ben, go:false, lost:0 }; now = 'oyun'; room = null; end = 0; W.choice = null; W.gec = m.gec | 0; // gec: the round is running already, for so many seconds
+  basla(m){ const W = Tel.uzak(MAPS[m.harita], { yer:m.yer, kim:m.kim, duo:m.mod === 1, kal:m.mod === 2, sure:m.sure, hedef:m.hedef, shown:Home.game.shown(), desen:Prog.s.desen }), r = run = { W, jeton:m.jeton, kod:m.kod, kip:m.kip, ev:!!room && room.sahip === room.ben, go:false, lost:0 }; now = 'oyun'; room = null; end = 0; W.choice = null; W.gec = m.gec | 0; // gec: the round is running already, for so many seconds
     W.split = t => { const ok = !!t.main && !t.sats.length && t.main.n >= 16; if (ok) sign(3); return ok; }; W.power = t => { if (!t.main || W.time < t.cd || t.ring || SPIRITS[t.spirit].id === 'kaplumbaga' && t.main.n < 18) return false; sign(2); return true; }; Home.game.live(W, m.kip === 'oda' ? 'oda' : 'canli', () => { if (run === r) say({ t:'hazir' }); }); },
   gir(){ run.go = true; Home.game.enter(); }, girdi(m){ Home.game.came(run.W, run.W.sit(m.k, m.y)); },
   say(m){ run.go = true; Home.game.count(m.ms / 1e3 - lag); }, dunya(m){ run.W.news(m); }, olay(m){ run.W.news(m); }, dondu(){ run.lost = 0; run.tried = false; Home.game.note(''); if (!run.go) say({ t:'hazir' }); }, evrim(m){ run.W.choice = m.ids; Home.game.offer(m.ids); },
@@ -37,7 +37,7 @@ let past = null; // the room of the round before
 function enter(first){ Pages.side(first.ne === 'hizli' ? 1 : 0); wrong = ''; now = 'bagla'; room = null; asked = first.ne; call(first); show(); }
 const alive = () => { const c = Prog.lives(); return c.n > 0 || c.free > 0; };
 function quick(){ if (!alive()) return Can.open(quick); enter({ ne:'hizli' }); }
-const rules = () => { const r = Home.rules(); return { harita:Home.map, mod:r.duo ? 1 : 0, ...(r.goal ? { hedef:r.goal } : { sure:r.time }) }; };
+const rules = () => { const r = Home.rules(); return { harita:Home.map, mod:r.duo ? 1 : r.kal ? 2 : 0, ...(r.goal ? { hedef:r.goal } : { sure:r.time }) }; };
 function open(){ if (now === 'bekle' && room.kip === 'oda') return say({ t:'ayar', ayar:rules() }); enter({ ne:'kur', ayar:rules() }); }
 const join = (kod, ev) => { typed = String(kod); kod = String(kod).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (kod.length !== 5){ wrong = 'Oda kodu beş harf ve rakamdır.'; return show(); } enter({ ne:'katil', kod, ev }); };
 function leave(){ if (!now) return; if (now === 'oyun') say({ t:'cik' }); hang(); now = ''; room = null; run = null; end = 0; wrong = ''; }
@@ -48,7 +48,7 @@ function news(){ if (!me.on || !link || !Home.idle() || Sivi.busy || Rulo.busy) 
 /* ---------- the page. The top is the table of the round: a dish for every place with a name below it, and whoever comes sits down in it ---------- */
 const seat = (p, i, mine, tap) => `<li${mine ? ' class="ben"' : ''}>${p ? small(p.ruh, p.renk) : tap ? `<button data-yer="${i}" aria-label="Bu yere geç"><span class="kap bos_"></span></button>` : '<span class="kap bos_"></span>'}<b>${p ? esc(p.ad) : ''}</b></li>`, inside = () => now === 'bekle' && room.kip === (side ? 'hizli' : 'oda');
 let side = 0; // the part that is drawn: 0 friends, 1 whoever comes
-function table(){ const wait = inside(), duo = wait && room.ayar.mod, places = Array.from({ length:duo ? 6 : 8 }, (_, i) => wait ? room.kisi.find(k => k.y === i) : i ? null : { ruh:Home.spirit, renk:Prog.skin(Home.spirit), ad:Home.known }), n = wait ? room.kisi.length : 1, row = (l, from) => l.map((p, i) => seat(p, i + from, wait ? i + from === room.ben : !(i + from), duo)).join('');
+function table(){ const wait = inside(), duo = wait && room.ayar.mod === 1, places = Array.from({ length:duo ? 6 : 8 }, (_, i) => wait ? room.kisi.find(k => k.y === i) : i ? null : { ruh:Home.spirit, renk:Prog.skin(Home.spirit), ad:Home.known }), n = wait ? room.kisi.length : 1, row = (l, from) => l.map((p, i) => seat(p, i + from, wait ? i + from === room.ben : !(i + from), duo)).join('');
   return `<div class="masa${duo ? ' karsi_' : ''}" role="group" aria-label="${n} oyuncu, ${places.length} yer">${duo ? `<ul>${row(places.slice(0, 3), 0)}</ul><ul>${row(places.slice(3), 3)}</ul>` : `<ul>${row(places, 0)}</ul>`}</div>`; }
 const hint = () => alive() ? '' : '<p class="yazi ipucu">Canın yok. Oynarsın ama bu tur iksir getirmez.</p>', bad = () => wrong ? `<p class="hata" role="alert">${wrong}</p>` : '';
 // the name the others will see, and the way to change it. Without one of one's own the game gives one
