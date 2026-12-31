@@ -58,9 +58,9 @@ Arayüz, "Kendi Rengin": ana ekran krem kâğıttır, karakterin rengi şişesin
 
 ![Paketler: Premium, Başlangıç paketi, Reklamsız](arayuz/paketler.webp)
 
-![Desenler turda: Puantiye, Yıldız tozu, Kabarcık, Zebra ve Ağustos'un deseni Petek](arayuz/desenler.webp)
+![On sekiz desen turda, zemini ve arkada bıraktığı izle: Puantiye'nin üç türü (Damla, Canlı, Mikrop), mağazanın üçü ve ayların on ikisi](arayuz/desenler.webp)
 
-![On iki ayın Sezon Kartı desenleri, Ocak'tan Aralık'a](arayuz/ay-desenleri.webp)
+![On iki ayın Sezon Kartı desenleri ve izleri, Ocak'tan Aralık'a](arayuz/ay-desenleri.webp)
 
 ![Sezon yolu: kartsız, kartlı, ödül uçarken, alındıktan sonra](arayuz/sezon-karti.webp)
 
@@ -109,7 +109,7 @@ Google ya da Apple ile isteğe bağlı giriş. Sunucuda `site/hesap.sh` çalış
 | Reklamın ve ödemenin yeri | `kasa.js`, uygulamadaki bağlantısı `kopru.js` (`KIMLIK`); paketler `veri.js` (`PAKET`, `UZUN`, `PREMIUM`, `BASLA`), örnek fiyatlar `FIYAT` |
 | Premium penceresi ve hediyesi | `premium.js`; süreleri `veri.js` (`PREMIUM`), görünümü `lobi.css` (`.premium`) |
 | Arkadaşlar | `arkadas.js`; görünümü `lobi.css` (`.dostlar`), sunucusu `site/sunucu/sunucu.js` |
-| Mağazanın desen, madde ve paket rafları | `raflar.js`; desenlerin çizimi `desen.js` (`TILE`), fiyatları `veri.js` (`DESENLER`, `GRAM`), hangi ayın hangi deseni olduğu `AYDESEN` |
+| Mağazanın desen, madde ve paket rafları | `raflar.js`; desenlerin çizimi `desen.js` (`TILE`, izleri `IZ`), Puantiye'nin türleri `BENEK`, fiyatları `veri.js` (`DESENLER`, `GRAM`), hangi ayın hangi deseni olduğu `AYDESEN` |
 | Sezon yolu ve Sezon Kartı | `sezon.js`; ödülleri `veri.js` (`BAG`) |
 | Karakterin büyümesi, uyuyan haritalar | `veri.js` (`YAS`, `ACAR`), `lab.js`, `damar.js` |
 | Canlar | `can.js`; sayıları `veri.js` (`CAN`), görünümü `lobi.css` (`#can`, `.canlar`) |
