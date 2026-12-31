@@ -35,7 +35,7 @@ Oyunun kaynağı bu klasördür, derleme istemez.
 | `premium.js` | Premium: hediyenin başı ve sonu, simgeleri |
 | `hesap.js` | İlerlemeni koru: Google ya da Apple ile isteğe bağlı giriş, ilerlemenin hesaba kopyalanması. Hizmet bağlı değilken görünmez |
 | `raflar.js` | Mağazanın desen, madde ve paket rafları (iksir, Premium, Başlangıç paketi, Reklamsız) |
-| `desen.js` | On altı desenin tek çizimi: mağazada, turda ve tur sonunda aynı desen |
+| `desen.js` | Desenlerin tek çizimi: mağazada, turda ve tur sonunda aynı desen (`TILE`), sürünün arkasında bıraktığı iz (`IZ`) |
 | `sezon.js` | Sıralama sekmesindeki sezon yolu: iki yanlı DNA sarmalı, uçan ödüller, Sezon Kartı |
 | `rulo.js` | Ana ekrandaki boya rulosu düğmesi ve onunla başlayan geçiş: büyük rulo ekranı virüslü boyayla kaplar, boya mikrop biçimli deliklerle açılır |
 | `taban.js` | Alttaki beş sekmenin yan yana akan beş sıvısı ve simgelerin içindeki sıvı |
@@ -92,7 +92,7 @@ Sahne tek bir WebGL 2 tuvalidir (`#koloni`, `sise.js`): sayfanın öğeleri kıp
 **Mağaza:** Dört rafı vardır (karakterler, desenler, maddeler, parayla alınanlar), tepenin ortasındaki simgelerle değişir. Ödeme bağlı değilken paraların rafında düğmelerin yerinde "Yakında" yazar (`Kasa.pay`). İksir sayısı burada yazmaz, ana ekrandadır.
 
 - **Karakterler:** Dört karakter yalnızca iksirle satılır. Sayfa giriş ekranının aynısıdır: karakter şişede gelir, tıpa kendiliğinden fırlar, karakter çıkar ve gücünü gösterir. Adın altında dört özelliğin tüpleri durur; birine dokununca ne işe yaradığı yazar. Alınan karakter ana ekrana, Atölye'ye ve profil resimlerine eklenir.
-- **Desenler** (`DESENLER`): Puantiye (400), Yıldız tozu (600), Kabarcık (600), Zebra (900). Boyadığın her yer bu desenle kaplanır; turda, tur sonundaki dünyada ve bütün karakterlerinde aynıdır. Kalan on ikisi satılmaz: her biri bir ayın Sezon Kartı'na aittir (`AYDESEN`). Turda desen zeminin çizimine tek bir doku olarak girer, ölçülebilir bir yavaşlama yapmaz.
+- **Desenler** (`DESENLER`): Puantiye (400), Yıldız tozu (600), Kabarcık (600), Zebra (900). Boyadığın her yer bu desenle kaplanır, sürün geçtiği yerde desenin izini bırakır (yıldızlar, petekler, kalpler gibi; birkaç saniyede söner). Turda, tur sonundaki dünyada ve bütün karakterlerinde aynıdır; yalnızca görünüştür. Puantiye üç türlüdür (`BENEK`): *Damla* (kabarık damlalar), *Canlı* (soluk alan, sen yaklaşınca büyüyen benekler, arkanda halkalar) ve *Mikrop* (gülen minik mikroplar). Alan üçünü de kullanır, sayfasında istediği an değiştirir. Kalan on ikisi satılmaz: her biri bir ayın Sezon Kartı'na aittir (`AYDESEN`). Turda desen zeminin çizimine tek bir doku olarak girer, iz en çok 48 küçük resimdir; sade görüntüde zemin düz baskıya iner.
 - **Maddeler:** Seçilen madde kalın camlı bir kavanozda, kendi renginde sıvının içinde yüzer (`raflar.js`, `jar`). Biri 60 iksir (`GRAM`). En az olan madde önde durur. Altında günün hediyesi vardır: reklam izleyince en az olan maddeden bir tane, günde bir kez.
 - **İksir ve paketler** (yalnızca ödeme bağlıyken)**:** Üç şişe (`PAKET`: 500, 1.500, 4.000 iksir); yalnızca küçük şişe, o da ilk alımda iki kat doludur (`ILKKAT`). Yanında üç paket durur:
   - *Premium* (`PREMIUM`): 30 gün sınırsız can, turlar arasında reklamsız oyun ve izlemeden gelen ödüller. Kendiliğinden yenilenmez; süresi dolmadan alınan yenisi üstüne eklenir.
