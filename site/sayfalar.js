@@ -43,6 +43,10 @@ ${r(`<h2>Reklam ve satın alma</h2>
 <p>Avrupa Ekonomik Alanı’nda, Birleşik Krallık’ta ya da İsviçre’deysen reklamdan önce Google’ın izin penceresi çıkar.</p>
 <h2>Satın alma</h2>
 <p>Bu sürümde ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`)}
+<h2>iPhone uygulamasındaki reklamlar</h2>
+<p>Germ Gang’in iPhone uygulamasında reklamları Google AdMob ve Unity Ads gösterir. Her reklam için ikisi teklif verir, seçimi Google yapar. Ödül veren reklam orada da yalnızca sen bir düğmeye basınca açılır, turların arasında kısa bir reklam çıkabilir.</p>
+<p>Uygulama açılınca ikisinin reklam aracı da çalışır. IP adresini, cihazının türünü ve ayarlarını, hangi uygulamada olduğunu ve reklamı izleyip izlemediğini ya da ona dokunup dokunmadığını görürler. Bunları reklam seçmek, gösterimleri saymak ve sahte tıklamaları ayıklamak için kullanırlar. Uygulama senden Apple’ın izleme iznini istemez, bu yüzden cihazının reklam kimliğini alamazlar.</p>
+<p>İkisinden de yalnızca çocuklara uygun ve kişiselleştirilmemiş reklam isteriz. Adını, hesabını ve ilerlemeni onlara göndermeyiz. Kendi kuralları: <a href="https://policies.google.com/technologies/ads?hl=tr">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>.</p>
 <h2>Canlı maç</h2>
 <p>Gerçek oyuncularla oynamak isteğe bağlıdır ve hesap istemez. Bir canlı maça ya da odaya girince oyun, sen çıkana kadar Germ Gang’in kendi sunucusuna bağlanır ve şunları gönderir:</p>
 ${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin', ...(h ? ['Arkadaş listeni açtıysan arkadaş kodun. Aynı maçtakiler maçtan sonra sana istek gönderebilsin diye oyunlarına iletilir'] : []))}
@@ -94,6 +98,10 @@ ${r(`<h2>Ads and purchases</h2>
 <p>If you are in the European Economic Area, the United Kingdom or Switzerland, Google asks for your consent before an ad is shown.</p>
 <h2>Purchases</h2>
 <p>This version has no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>`)}
+<h2>Ads in the iPhone app</h2>
+<p>In the iPhone app of Germ Gang, ads are shown by Google AdMob and Unity Ads. Both bid for each ad and Google picks the winner. There, too, an ad that gives a reward opens only when you press a button, and a short ad may appear between rounds.</p>
+<p>The ad tools of both run when the app opens. They see your IP address, the type and settings of your device, which app you are in, and whether you watched or tapped an ad. They use this to choose ads, to count the ads shown and to filter out fake clicks. The app does not ask for Apple’s tracking permission, so they cannot get the advertising identifier of your device.</p>
+<p>We ask both only for ads that are suitable for children and not personalised. We do not send them your name, your account or your progress. Their own rules: <a href="https://policies.google.com/technologies/ads?hl=en">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>.</p>
 <h2>Live rounds</h2>
 <p>Playing with real players is optional and needs no account. When you enter a live round or a room, the game connects to Germ Gang’s own server until you leave, and sends:</p>
 ${dizi('The player name you typed in your profile, or a nickname made up by the game if you typed none', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose', ...(h ? ['If you opened your friends list, your friend code. It is passed on to the games of the others in the round, so that they can send you a request afterwards'] : []))}
