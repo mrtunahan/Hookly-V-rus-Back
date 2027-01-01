@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id), safe = t => t.replace(/[&<>]/g, c =
 let last = null, hero = null, heroOf = '', kit = null, job = null;
 
 // the character's picture is asked for when the round starts, so that it is there at the end
-function load(spirit, skin){ const file = SPIRITS[spirit].pic + ['', '-gece', '-cimen'][skin]; if (heroOf === file) return; heroOf = file; const i = new Image(); hero = null; i.onload = () => { if (heroOf === file){ hero = i; if (last && !root.hidden) paint(); } }; i.src = `resim/${file}.webp`; }
+function load(spirit, skin){ const file = SPIRITS[spirit].pic + ['', '-gece', '-cimen'][skin]; if (heroOf === file) return; heroOf = file; const i = new Image(); hero = null; i.onload = () => { if (heroOf === file){ hero = i; if (last && !root.hidden) paint(); } }; i.src = `resim/${file}.webp?v=f18c2323f4`; }
 
 // out: what ilerleme.js made of the round
 function open(W, out){ last = { W, place:out.place }; const me = W.teams[0], rows = W.kal ? W.order().map(o => [o, W.share(o)]) : (W.duo ? [0, 3] : W.teams.map(t => t.o)).map(o => [o, W.share(o)]).sort((a, b) => b[1] - a[1] || a[0] - b[0]), top = Math.max(...rows.map(r => r[1])) || 1, awake = Math.round(rows.reduce((a, r) => a + r[1], 0)), d = out.duel, v = d && Prog.verdict(d);

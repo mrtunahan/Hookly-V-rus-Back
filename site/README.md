@@ -144,6 +144,8 @@ node tools/site.js          # site/yayin ve site/yayin-hesap: repoda durur, sunu
 node tools/site.js --dolu   # site/dolu: adres ve e-posta dolu, elle yüklenen yerler için (cPanel, Cloudflare Pages)
 ```
 
+Kod dosyaları gibi resim ve film adresleri de sürüm taşır (`resim/liderler.webp?v=…`, `tools/site.js` yazar). Tarayıcılar resmi bir gün saklar; sürüm olmasa güncellemeden sonra eski resim yeni kodla birlikte görünür ve yüzler kayar.
+
 `site/yayin/` ve `site/yayin-hesap/` **derlenmiş çıktıdır**: elle düzenleme. İkincisi, girişi açık bir sunucuda birincinin üstüne konan sayfalardır. Oyun ya da sayfalar değişince ilk komutu çalıştır ve çıktıyı da commit et; `tests/site.test.js` eski kalırsa uyarır.
 
 Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `site/ayar.yerel.json` dosyasından (git yok sayar) ya da `SITE_ILETISIM` ve `SITE_ADRES` değişkenlerinden alır. `ayar.json` içindeki `yayinci`, gizlilik sayfasında görünecek addır, boşsa o cümle çıkmaz. `tarih` "Son güncelleme" günüdür, metin değişince yenilenir; `reklamTarih` reklamlı metnin günüdür.
