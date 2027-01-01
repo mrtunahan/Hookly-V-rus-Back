@@ -29,8 +29,8 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 .su{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden}.su::before,.su::after{content:"";position:absolute;left:0;top:57%;width:300%;height:60%;background:var(--a3);opacity:.5;-webkit-mask:var(--dalgacik) 0 0/33.334% 100% repeat-x;mask:var(--dalgacik) 0 0/33.334% 100% repeat-x}.su::after{top:62%;left:-34%;opacity:.75}.canli .su::before{animation:ak 9s linear infinite}.canli .su::after{animation:ak 6.5s linear infinite reverse}@keyframes ak{to{transform:translateX(-33.334%)}}
 .kap>.kar{position:absolute;left:50%;top:50%;width:calc(100%*var(--k,1));height:auto;transform:translate(-50%,-53%)}
 .kap>.face{position:absolute;inset:1%}
-.face{display:block;aspect-ratio:1;background:url(resim/liderler.webp) calc(var(--c,0)*100%/13) calc(var(--v,0)*50%)/1400% 300%}
-.har{background:url(resim/haritalar.webp) calc(1.786% + var(--c)*10.714%)/1500% auto} /* ten worlds side by side */
+.face{display:block;aspect-ratio:1;background:url(resim/liderler.webp?v=f18c2323f4) calc(var(--c,0)*100%/13) calc(var(--v,0)*50%)/1400% 300%}
+.har{background:url(resim/haritalar.webp?v=f18c2323f4) calc(1.786% + var(--c)*10.714%)/1500% auto} /* ten worlds side by side */
 .kap.har.ana{background:var(--bos) 50%/cover}
 .kap.har.ana,#araP{border-radius:57% 43% 52% 48%/46% 55% 45% 54%}
 .yuv{width:2.9rem;height:2.9rem;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--inci);color:var(--d0);box-shadow:inset 0 0 0 var(--hat) var(--d0)}.yuv svg{width:1.45rem;height:1.45rem}
@@ -136,7 +136,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;width:min(100%,30rem)}
 #cards button{display:grid;justify-items:center;align-content:start;gap:.4rem;padding:.9rem .4rem .85rem;border-radius:2.1rem 1.5rem 1.9rem 1.6rem/1.7rem 2rem 1.6rem 2.1rem;background:var(--inci);box-shadow:0 .3rem 0 #1b0a2e59;text-align:center;animation:damla .34s backwards ease-out}#cards button:nth-child(2){border-radius:1.6rem 2rem 1.6rem 1.9rem/2rem 1.6rem 2.1rem 1.6rem;animation-delay:.05s}#cards button:nth-child(3){animation-delay:.1s}@keyframes damla{0%{scale:.5 .7}55%{scale:1.05 .96}80%{scale:.985 1.02}to{scale:1}}
 #cards button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b0a2e59}
-#cards i{width:4rem;height:4rem;margin:-.15rem 0;background:url(resim/evrimler.webp) calc(var(--c)*100%/11) 50%/1200% 100% no-repeat} /* twelve pictures side by side, in the order of EVOS (veri.js) */
+#cards i{width:4rem;height:4rem;margin:-.15rem 0;background:url(resim/evrimler.webp?v=f18c2323f4) calc(var(--c)*100%/11) 50%/1200% 100% no-repeat} /* twelve pictures side by side, in the order of EVOS (veri.js) */
 /* in a live round nothing waits while you choose: smaller cards, so that the field stays free */.net #evo h2{display:none}.net #cards i{width:2.8rem;height:2.8rem}.net #cards button{min-height:0;padding-block:.35rem .5rem}.net #cards small{display:none}/* the made-up names are longer than those of the game's swarms */.net #rank li:not(.takim,.uye){grid-template-columns:1.6rem 2.1rem minmax(0,8.5rem) minmax(1.5rem,1fr) 3.1rem}
 #cards b{font-size:1.1rem;line-height:1.1}#cards span{font-size:.94rem;line-height:1.2;color:var(--soluk);text-wrap:balance}#cards small{font-size:.875rem;color:var(--d0);font-weight:700;padding:.1rem .6rem;border-radius:1rem;background:var(--sat)}
 @keyframes rise{from{transform:translateY(40px);opacity:0}}

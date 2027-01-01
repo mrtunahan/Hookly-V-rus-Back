@@ -145,6 +145,8 @@ Geniş ekranda arkadaş odası, düello ve düello haritası:
 
 ![Geniş ekranda çevrimiçi](../../docs/inceleme/isik-surusu/arayuz/genis-cevrimici.webp)
 
+![Geniş ekranda sezon](../../docs/inceleme/isik-surusu/arayuz/genis-sezon.webp)
+
 **Profil** (sol üstteki ad): Sahip olunan karakterler, gücü ve dört özelliği. Özelliğe dokununca ne işe yaradığını yazar, "Bununla oyna" karakteri seçer. "Düzenle" adı ve resmi değiştirir.
 
 ![Profil](../../docs/inceleme/isik-surusu/arayuz/ana-ekran-3-profil.webp)

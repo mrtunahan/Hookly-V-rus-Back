@@ -6,7 +6,7 @@ const read = k => { try { return localStorage.getItem(k); } catch (e) { return n
 const wide = matchMedia('(min-aspect-ratio:21/20)'), me = { on:false, play, end, after(){}, heard:null }; let watch = 0, stuck = 0, seen = 0, blob = false;
 
 function mark(){ snd.setAttribute('aria-pressed', !film.muted); snd.setAttribute('aria-label', film.muted ? 'Sesi aç' : 'Sesi kapat'); }
-function pick(){ const n = 'giris-' + (wide.matches ? 'yatay' : 'dikey'); film.poster = `resim/${n}.webp`; film.src = `video/${n}.mp4`; blob = false; }
+function pick(){ const n = 'giris-' + (wide.matches ? 'yatay' : 'dikey'); film.poster = `resim/${n}.webp?v=f18c2323f4`; film.src = `video/${n}.mp4?v=77ec0b42b5`; blob = false; }
 // Browsers may refuse sound until the first touch: then the film goes on silently and the sound button shows it.
 function roll(){ const p = film.play(); if (p) p.catch(e => { if (!me.on || e.name === 'AbortError' || film.error) return; if (e.name === 'NotAllowedError' && !film.muted){ film.muted = true; mark(); roll(); } else end(); }); }
 function play(){ if (me.on) return; me.on = true; seen = stuck = 0; name.getAnimations().forEach(a => a.cancel()); box.className = ''; box.hidden = false; film.muted = read('isik-ses') === '0'; mark(); pick(); roll(); clearInterval(watch); watch = setInterval(look, 100); }

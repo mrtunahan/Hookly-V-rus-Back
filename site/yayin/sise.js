@@ -163,7 +163,7 @@ const SMALL = .64; // the open flask
 let lab = null, veil = null; // lab: the laboratory has the stage (lab.js). veil: the germ that comes out is still dark and locked
 let soon = 0, who = { spirit:0, skin:0, url:'', look:0 }, next = null, C = null, mode = 'closed', clock = 0, born = 9, T = 7, show = null, popped = false;
 const tones = look => { const [d0, d1, d2, hi, lamp] = TONE[look].map(rgb); return { ink:d0, deep:blend(d2, d1, .55), main:d2, mid:blend(d2, W3, .42), pale:blend(d2, W3, .7), light:hi, glow:lamp }; };
-const file = (s, skin) => `resim/${SPIRITS[s].pic}${['', '-gece', '-cimen'][skin]}.webp`;
+const file = (s, skin) => `resim/${SPIRITS[s].pic}${['', '-gece', '-cimen'][skin]}.webp?v=f18c2323f4`;
 function be(w){ who = w; C = tones(w.look); if (ok){ blow(C); pic(w.url); for (const t of crowns) if (t) gl.deleteTexture(t); crowns.length = 0; } }
 const make = (spirit, skin, look) => ({ spirit, skin, look, url:file(spirit, skin), gear:typeof Prog === 'undefined' ? null : Prog.gear(spirit) });
 function rest(d = 0){ const r = REST(); Object.assign(G, { x:r.x, y:r.y + Math.sin(T * 1.6) * 5 * U.u * (1 - d), size:r.size, turn:Math.sin(T * .9) * .03 * (1 - d), sx:1 + .012 * Math.sin(T * 3.2), sy:1 - .014 * Math.sin(T * 3.2), lean:.02 * Math.sin(T * 1.3), bend:0, flap:1, sway:1, wob:.012, lids:0, gone:0, see:1, tint:0, rise:-1 }); }
