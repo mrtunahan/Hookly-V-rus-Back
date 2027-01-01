@@ -1,6 +1,6 @@
 # Germ Gang
 
-Mikrop çetenle uyuyan dünyayı kendi rengine boyadığın, tek parmakla oynanan oyun. 10 harita, 10 karakter, canlı maç, arkadaş odası ve aylık sıralama. Şimdilik Türkçe ve tarayıcıda oynanır; iOS ve Android uygulaması sonraki iş.
+Mikrop çetenle uyuyan dünyayı kendi rengine boyadığın, tek parmakla oynanan oyun. 10 harita, 14 karakter, canlı maç, arkadaş odası ve aylık sıralama. Şimdilik Türkçe ve tarayıcıda oynanır; iOS ve Android uygulaması sonraki iş.
 
 ## Klasörler
 

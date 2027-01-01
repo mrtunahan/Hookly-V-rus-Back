@@ -9,9 +9,9 @@ const BIRTHS = 9, SOFT_N = 80, SHED = .045;               // new lights a second
 const NEAR = [95, 120, 145, 170, 195, 220, 245, 270, 295, 320]; // a fair start: how far the first lights lie from every swarm
 const speedOf = n => 178 * Math.pow(START_N / Math.max(START_N, n), .16), radiusOf = n => 7.8 * Math.sqrt(n) + 9;
 
-// Colours belong to characters: the first six rows are the six characters, then two for twins (eight swarms may meet with the same character), then the four characters of the shop.
+// Colours belong to characters: the first six rows are the six characters, then two for twins (eight swarms may meet with the same character), then the eight characters of the shop.
 const LOOKS = [['Fişek', '#f5483a', '#ffcdb8'], ['Şıpır', '#2cb0f0', '#cdf3ff'], ['Puf', '#a058f0', '#ecd6ff'], ['Lümen', '#ffb01c', '#fff0b0'], ['Çekçek', '#1fcb98', '#c4ffe8'], ['Kıvıl', '#f552a4', '#ffd0ea'], ['Gece', '#5566f2', '#d3d9ff'], ['Çimen', '#8ccf2b', '#ecffbd'],
-  ['Ayaz', '#bdeaff', '#ffffff'], ['Diken', '#a2643a', '#ffd9a8'], ['Pıtır', '#a81f50', '#ffd3cf'], ['Volt', '#e3f22a', '#ffffd0']];
+  ['Ayaz', '#bdeaff', '#ffffff'], ['Diken', '#a2643a', '#ffd9a8'], ['Pıtır', '#a81f50', '#ffd3cf'], ['Volt', '#e3f22a', '#ffffd0'], ['Zıpır', '#1d8a52', '#d8ffb0'], ['Leke', '#ff8420', '#ffe6a0'], ['Tıkır', '#12899c', '#a8f4f0'], ['Faj', '#c3adff', '#f6f0ff']];
 // the row of a character in its own colour or in Gece (1) and Çimen (2), and which of its three pictures a row asks for
 const lookOf = (spirit, skin = 0) => skin ? 5 + skin : spirit < 6 ? spirit : spirit + 2, skinOf = look => look === 6 ? 1 : look === 7 ? 2 : 0;
 // how far apart two colours look (OKLab)
@@ -92,7 +92,7 @@ const OZ = [
 ], MID = 3, POINTS = 12;
 
 /* ---------- characters: the babies follow in a shape that tells the power, and each has one power. `pic` is the picture in resim/, ids are the ones the rules use.
-   tarif: how many of each of the five substances (MADDE) it takes to make one in the laboratory; gem: the four that are only sold in the shop ---------- */
+   tarif: how many of each of the five substances (MADDE) it takes to make one in the laboratory; gem: the eight that are only sold in the shop ---------- */
 const SPIRITS = [
   { id:'kirlangic', pic:'fisek', name:'Fişek', power:'Kuyruklu yıldız', cd:11, oz:[4, 3, 2, 3], text:'İleri atılırken rakip sürülerden ışık kapar.', trait:'Hızlandıkça daha geniş bir iz bırakır.', bend:.12, tarif:[2, 1, 2, 3, 1] },
   { id:'balina', pic:'sipir', name:'Şıpır', power:'Işık dalgası', cd:13, oz:[2, 5, 3, 2], text:'Işık dalgasıyla rakipleri geriye savurur.', trait:'Geçtiği yeri daha geniş bir alanda boyar.', bend:.1, tarif:[1, 2, 1, 2, 3] },
@@ -100,12 +100,18 @@ const SPIRITS = [
   { id:'kaplumbaga', pic:'lumen', name:'Lümen', power:'Fener', cd:12, oz:[2, 4, 2, 4], text:'8 ışıkla bir fener kurup rakipleri yavaşlatır.', trait:'Fener zemini boyar ve rakiplerden ışık çalar.', bend:.06, tarif:[1, 3, 1, 1, 3] },
   { id:'deniz', pic:'cekcek', name:'Çekçek', power:'Çekim', cd:12, oz:[2, 2, 5, 3], text:'Yakındaki ışıkları ve zayıf sürüleri kendine çeker.', trait:'Işıkları daha uzaktan toplar.', bend:.16, tarif:[2, 2, 4, 1, 2] },
   { id:'ejder', pic:'kivil', name:'Kıvıl', power:'Çember', cd:9, oz:[3, 3, 3, 3], text:'Çember kapanınca içindekiler sürüsüne katılır.', trait:'Gücü daha çabuk dolar.', bend:.3, tarif:[2, 2, 2, 3, 4] },
-  // the four of the shop, for gems only. They are as strong as the others, not stronger
+  // the eight of the shop, for gems only. They are as strong as the others, not stronger
   { id:'ayaz', pic:'ayaz', name:'Ayaz', power:'Buz nefesi', cd:10, oz:[2, 3, 3, 4], text:'Çevresindeki rakipleri kısa süre dondurur.', trait:'Boyadığı yer rakipleri biraz yavaşlatır.', bend:.1, gem:500 },
   { id:'diken', pic:'diken', name:'Diken', power:'Diken zırhı', cd:9, oz:[2, 2, 3, 5], text:'Üç saniye boyunca ona dokunan ışık kaybeder.', trait:'Rakipler ondan daha zor ışık alır.', bend:.08, gem:800 },
   { id:'pitir', pic:'pitir', name:'Pıtır', power:'Spor yağmuru', cd:12, oz:[3, 4, 4, 1], text:'Uzağa spor atar, düştükleri yerde ışık açar.', trait:'Boyadığı yerler ona ışık doğurur.', bend:.12, gem:1200 },
-  { id:'volt', pic:'volt', name:'Volt', power:'Zincir şimşek', cd:10, oz:[5, 2, 3, 2], text:'Yakındaki üç rakipten şimşekle ışık çeker.', trait:'Herkesten biraz daha hızlı uçar.', bend:.2, gem:1800 }
+  { id:'volt', pic:'volt', name:'Volt', power:'Zincir şimşek', cd:10, oz:[5, 2, 3, 2], text:'Yakındaki üç rakipten şimşekle ışık çeker.', trait:'Herkesten biraz daha hızlı uçar.', bend:.2, gem:1800 },
+  { id:'zipir', pic:'zipir', name:'Zıpır', power:'Büyük sıçrayış', cd:13, oz:[5, 3, 2, 2], text:'Engellerin ve rakiplerin üstünden atlar, indiği yeri boyar.', trait:'Anıtları daha çabuk uyandırır.', bend:.1, gem:2500 },
+  { id:'leke', pic:'leke', name:'Leke', power:'Boya topu', cd:11, oz:[3, 5, 1, 3], text:'İleri koca bir boya topu yuvarlar, geçtiği yol rakip boyasının üstünü de örter.', trait:'Boyadığı yer rakiplerce daha zor değiştirilir.', bend:.1, gem:3000 },
+  { id:'tikir', pic:'tikir', name:'Tıkır', power:'Geri sarma', cd:11, oz:[3, 2, 3, 4], text:'Zamanı geri sarar: 4 saniye önceki yerine döner, kaybettiği ışığı geri alır.', trait:'Turun son 30 saniyesinde biraz daha hızlı uçar.', bend:.1, gem:3500 },
+  { id:'faj', pic:'faj', name:'Faj', power:'Ele geçirme', cd:10, oz:[2, 3, 4, 3], text:'En yakındaki rakip bölgeye tutunur, orayı kendi rengine çevirir.', trait:'Rakip boyasının üstünde biraz daha hızlı uçar.', bend:.1, gem:4000 }
 ];
+// what the newer powers measure: how long a leap and a rewind take and how fast a leap is, how fast a ball of paint rolls and how long at most, how long the phage holds on. ballAt: where a ball is at a time; the server, the phone and the drawing all ask here
+const GUCU = { zip:.72, zipV:720, rew:.6, gecmis:4, top:480, topSure:1.15, tut:1.2 }, DUELLO_N = 10, ballAt = (b, time) => { const d = (Math.min(time, b.until) - b.t) * GUCU.top; return [b.x + b.hx * d, b.y + b.hy * d]; }; // DUELLO_N: in a duel the rivals come from the first ten characters. The world of a code must never change, and codes were sent before there were more
 
 /* ---------- evolutions: chosen during the round, one of three each time ---------- */
 const STEPS = [16, 44, 84, 136, 200, 280, 380, 520, 700, 920, 1180]; // lights won in total before each choice; the last four are only reached in rounds of ten and fifteen minutes
