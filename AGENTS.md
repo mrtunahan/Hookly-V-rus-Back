@@ -8,7 +8,8 @@ Germ Gang: tek parmakla oynanan, dünyayı kendi rengine boyama oyunu. Ayrıntı
 
 - Kaynak `deneme/isik-surusu/` altındadır, derleme istemez. `site/yayin/` ve `site/yayin-hesap/` **derlenmiş çıktıdır**: elle düzenleme, `npm run site` üretir.
 - Bu oyun Hookly'den (`mrtunahan/fisherman`) ayrı bir uygulamadır. Hookly'nin repo, kimlik, reklam, satın alma ve sunucu bilgileri burada kullanılmaz.
-- iOS ve Android projesi henüz yoktur. Reklam ve mağaza kimlikleri gelince `deneme/isik-surusu/kopru.js` içine yazılır; boş olan servis kapalıdır.
+- `uygulama/`: iPhone uygulaması (Capacitor 8). Oyunun ayrı bir kopyası yoktur: `tools/uygulama.js`, `deneme/isik-surusu`'ndan `uygulama/www`'yi yazar (git dışı); uygulamaya özel her şey `uygulama/baglan.js` ve `uygulama/ios/App/App/Uygulama.swift` içindedir. Komutlar: `uygulama/README.md`. Android projesi henüz yoktur.
+- Reklam ve mağaza kimlikleri `deneme/isik-surusu/kopru.js` içine, AdMob uygulama kimliği `uygulama/ios/App/App/Info.plist` içine yazılır; boş olan servis kapalıdır. `@capacitor-community/admob` 8.2.1'de kalır: 8.3 ve sonrası gizli Apple arayüzü kullanan bir parça getirir.
 - Canlı maçta oyunla hizmet arasındaki dil (`tel.js`) değişirse `SURUM` artar.
 
 ## İş bölümü

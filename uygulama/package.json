@@ -1,0 +1,23 @@
+{
+  "name": "germ-gang-uygulama",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Germ Gang iPhone uygulaması: aynı oyun, Capacitor ile.",
+  "scripts": {
+    "hazirla": "node ../tools/uygulama.js && cap sync ios",
+    "ios": "npm run hazirla && cap open ios",
+    "yayin": "node ../tools/uygulama.js --yayin && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "8.2.1",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/haptics": "8.0.3",
+    "@capacitor/ios": "8.7.2",
+    "@capacitor/preferences": "8.0.2",
+    "@capacitor/share": "8.0.4",
+    "@revenuecat/purchases-capacitor": "15.5.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.2"
+  }
+}

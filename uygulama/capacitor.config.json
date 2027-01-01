@@ -1,0 +1,12 @@
+{
+  "appId": "com.mrtunahan.germgang",
+  "appName": "Germ Gang",
+  "webDir": "www",
+  "loggingBehavior": "debug",
+  "ios": {
+    "backgroundColor": "#171862",
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  }
+}
