@@ -137,12 +137,12 @@ function swap(on, off = {}){ const can = { ...s.can }, b = off, p = b.pre || {},
 function adopt(spirit){ const c = SPIRITS[spirit].gem; if (!c || mine(spirit) || s.gem < c) return false; s.gem -= c; s.alinan |= 1 << spirit; save(); return true; }
 
 /* ---------- duels: eight signs carry the world's number, its map, a character and a share. Whoever types them in plays the same world from the same start.
-   Codes for the first five worlds and six characters keep their first form; everything newer lies above OLD ---------- */
+   Codes for the first five worlds and six characters keep their first form; everything newer lies above OLD, and the characters that came after the tenth above NEW ---------- */
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', check = v => { let h = 7; for (let i = 0; i < 4; i++) h = (h * 31 + (Math.floor(v / 256 ** i) & 255) * 17 + 5) % 509; return h; };
-const OLD = 30 * 32768 * 1001, SEEDS = 8192;
-function encode({ seed, map, spirit, share }){ const old = map < 5 && (spirit < 6 || seed >= SEEDS), v = old ? (map * 6 + spirit % 6) * 32768 * 1001 + seed * 1001 + share : OLD + ((map * 10 + spirit) * SEEDS + seed % SEEDS) * 1001 + share; let n = v * 512 + (check(v % 4294967296) ^ (v % 512)), out = ''; for (let i = 0; i < 8; i++){ out = ABC[(n % 32 + i * 11) % 32] + out; n = Math.floor(n / 32); } return out.slice(0, 4) + '-' + out.slice(4); }
+const SEEDS = 8192, OLD = 30 * 32768 * 1001, NEW = OLD + 100 * SEEDS * 1001, LATE = 4;
+function encode({ seed, map, spirit, share }){ const old = map < 5 && (spirit < 6 || seed >= SEEDS), v = old ? (map * 6 + spirit % 6) * 32768 * 1001 + seed * 1001 + share : spirit > 9 ? NEW + ((map * LATE + spirit - 10) * SEEDS + seed % SEEDS) * 1001 + share : OLD + ((map * 10 + spirit) * SEEDS + seed % SEEDS) * 1001 + share; let n = v * 512 + (check(v % 4294967296) ^ (v % 512)), out = ''; for (let i = 0; i < 8; i++){ out = ABC[(n % 32 + i * 11) % 32] + out; n = Math.floor(n / 32); } return out.slice(0, 4) + '-' + out.slice(4); }
 function decode(t){ const c = String(t).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 8 || [...c].some(k => !ABC.includes(k))) return null; let n = 0; for (let i = 0; i < 8; i++) n = n * 32 + (ABC.indexOf(c[i]) - (7 - i) * 11 % 32 + 32) % 32; const v = Math.floor(n / 512); if ((n % 512 ^ (v % 512)) !== check(v % 4294967296)) return null;
-  const isOld = v < OLD, u = isOld ? v : v - OLD, many = isOld ? 6 : 10, seeds = isOld ? 32768 : SEEDS, share = u % 1001, seed = Math.floor(u / 1001) % seeds, k = Math.floor(u / 1001 / seeds), map = Math.floor(k / many); return map < MAPS.length ? { seed, map, spirit:k % many, share } : null; }
+  const isOld = v < OLD, isNew = v >= NEW, u = v - (isOld ? 0 : isNew ? NEW : OLD), many = isOld ? 6 : isNew ? LATE : 10, seeds = isOld ? 32768 : SEEDS, share = u % 1001, seed = Math.floor(u / 1001) % seeds, k = Math.floor(u / 1001 / seeds), map = Math.floor(k / many); return map < MAPS.length ? { seed, map, spirit:k % many + (isNew ? 10 : 0), share } : null; }
 const same = d => s.duello.find(o => o.seed === d.seed && o.map === d.map);
 function invite(map){ let seed; do seed = Math.random() * SEEDS | 0; while (same({ seed, map })); return { seed, map }; }
 // a friend's code: a new duel to play, or the friend's answer to one that was already played here

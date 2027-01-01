@@ -29,7 +29,7 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 .su{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden}.su::before,.su::after{content:"";position:absolute;left:0;top:57%;width:300%;height:60%;background:var(--a3);opacity:.5;-webkit-mask:var(--dalgacik) 0 0/33.334% 100% repeat-x;mask:var(--dalgacik) 0 0/33.334% 100% repeat-x}.su::after{top:62%;left:-34%;opacity:.75}.canli .su::before{animation:ak 9s linear infinite}.canli .su::after{animation:ak 6.5s linear infinite reverse}@keyframes ak{to{transform:translateX(-33.334%)}}
 .kap>.kar{position:absolute;left:50%;top:50%;width:calc(100%*var(--k,1));height:auto;transform:translate(-50%,-53%)}
 .kap>.face{position:absolute;inset:1%}
-.face{display:block;aspect-ratio:1;background:url(resim/liderler.webp) calc(var(--c,0)*100%/9) calc(var(--v,0)*50%)/1000% 300%}
+.face{display:block;aspect-ratio:1;background:url(resim/liderler.webp) calc(var(--c,0)*100%/13) calc(var(--v,0)*50%)/1400% 300%}
 .har{background:url(resim/haritalar.webp) calc(1.786% + var(--c)*10.714%)/1500% auto} /* ten worlds side by side */
 .kap.har.ana{background:var(--bos) 50%/cover}
 .kap.har.ana,#araP{border-radius:57% 43% 52% 48%/46% 55% 45% 54%}
