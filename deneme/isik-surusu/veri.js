@@ -135,20 +135,20 @@ const takma = t => { const [a, b, n] = Array.isArray(t) ? t : []; return TAKMA[0
 const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }, { id:'kal', name:'Hayatta Kal', text:'Yutulan oyundan çıkar, harita her dakika küçülür.', goals:[] }], TIMES = [180, 300, 600, 900];
 // survival: every so many seconds the world shrinks to this part of its size, all round and in its own shape; how long that takes, and how long before it is announced. koru: at the start nobody can be swallowed for so many seconds
 const KAL = { her:60, oran:.9, sure:8, haber:10, koru:15 };
-const LOOT = { chance:.35, when:[30, 130], stay:30, worth:10 }; // the rare gem, one at most in every three minutes of a round: how often there is one, when it appears, how long it lies there, what it is worth
+const LOOT = { chance:.35, when:[30, 130], stay:30, worth:5 }; // the rare gem, one at most in every three minutes of a round: how often there is one, when it appears, how long it lies there, what it is worth
 
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
-const PURSE = 100, GEMS = [40, 32, 26, 20, 16, 12, 10, 8]; // iksir (gem) at the very start, and for the place in a round
+const PURSE = 100, GEMS = [20, 16, 13, 10, 8, 6, 5, 4]; // iksir (gem) at the very start, and for the place in a round
 const CUPS = [30, 20, 12, 6, 0, -4, -8, -12];              // cups for the place; nobody falls out of a rank once reached
-const SIDES = { gem:[30, 14], cup:[20, -8] };               // the same for the winning and the losing side of three against three
+const SIDES = { gem:[15, 7], cup:[20, -8] };               // the same for the winning and the losing side of three against three
 // rank, cups it takes, gems for reaching it, how skilful the rivals are (0 to 1). Everyone still starts a round with the same strength
-const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 100, .4], ['Koloni', 300, 200, .6], ['Salgın', 700, 400, .8], ['Efsane', 1400, 800, 1]], EVEN = .6; // EVEN: rivals in duels and events
+const RANKS = [['Zerre', 0, 0, .2], ['Küme', 100, 50, .4], ['Koloni', 300, 100, .6], ['Salgın', 700, 200, .8], ['Efsane', 1400, 400, 1]], EVEN = .6; // EVEN: rivals in duels and events
 // the road of the ranks: three steps in every rank, one for the legend. A step can be lost again, a rank only when a season ends. r: the rank, adim: the step, kupa: where it lies, gem and madde: what it brings the first time it is reached in a season
-const ARA = [[30, 20, 60, 1], [165, 40, 230, 1], [420, 80, 560, 2], [930, 150, 1160, 2]], YOL = RANKS.flatMap(([, from, gem], r) => [{ r, adim:0, kupa:from, gem, madde:r && r + 1 }, ...(ARA[r] ? [{ r, adim:1, kupa:ARA[r][0], gem:ARA[r][1], madde:0 }, { r, adim:2, kupa:ARA[r][2], gem:0, madde:ARA[r][3] }] : [])]);
+const ARA = [[30, 10, 60, 1], [165, 20, 230, 1], [420, 40, 560, 2], [930, 80, 1160, 2]], YOL = RANKS.flatMap(([, from, gem], r) => [{ r, adim:0, kupa:from, gem, madde:r && r + 1 }, ...(ARA[r] ? [{ r, adim:1, kupa:ARA[r][0], gem:ARA[r][1], madde:0 }, { r, adim:2, kupa:ARA[r][2], gem:0, madde:ARA[r][3] }] : [])]);
 const ACAR = [0, 0, 0, 1, 1, 2, 2, 3, 3, 4]; // the rank that wakes a world, in the order of MAPS. A world once awake stays awake
-const YILDIZ = { kupa:200, gem:50 }; // beyond the legend: a star for every so many cups, without end. A star is never lost again within its season, and pays its gems when the season ends
-const SEZON = [50, 100, 200, 300, 500], AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']; // a season is a month: gems for the rank it ends with, then everybody goes on one rank lower
-const HAFTA = [[50, 60], [150, 60], [300, 180]];            // the goals of a week: cups collected since Monday (they only add up), and the iksir of each
+const YILDIZ = { kupa:200, gem:25 }; // beyond the legend: a star for every so many cups, without end. A star is never lost again within its season, and pays its gems when the season ends
+const SEZON = [25, 50, 100, 150, 250], AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']; // a season is a month: gems for the rank it ends with, then everybody goes on one rank lower
+const HAFTA = [[50, 30], [150, 30], [300, 90]];            // the goals of a week: cups collected since Monday (they only add up), and the iksir of each
 const ESKI = [300, 200, 120, 60, 60, 30, 30, 30, 30];       // what a place in the old table of the week was worth: only for a week that ended before there were goals
 const AYLIK = [500, 400, 300], AYLIK_SON = 50, aylik = yer => yer < 1 || yer > AYLIK_SON ? 0 : AYLIK[yer - 1] || (yer <= 10 ? 200 : 100); // and among the real players of a month (ay.js)
 // the laboratory. Five substances: the short name of the game and what it is in a real virus. renk: deep, main, light. art: the picture in a box of 40 (path, fill, line, width; the numbers are the colours of maddeTone in sanat.js)
@@ -188,9 +188,9 @@ const BAG = { son:30, is:2, sol:[20, [1, 1], 20, [0, 1], 20, [2, 1], 30, [4, 1],
   sag:[100, [0, 3], [3, 3], 100, { renk:1 }, 100, [1, 3], 150, { desen:3 }, 100, [2, 3], 100, [4, 3], 100, { renk:2 }, 100, [0, 3], 150, [3, 3], 100, [1, 3], 100, [2, 3], 100, 150, [4, 3], 100, [3, 3], 200, { ay:1 }] }, YERINE = { renk:100, desen:300 };
 // one task of each row every day. best: counts the best single round instead of the sum; kinds: counts different ones
 const TASKS = [
-  [{ k:'tur', text:'3 tur bitir', n:3, gem:40 }, { k:'karakter', text:'2 farklı karakterle oyna', n:2, gem:40, kinds:true }, { k:'harita', text:'2 farklı haritada oyna', n:2, gem:40, kinds:true }],
-  [{ k:'anit', text:'8 anıt uyandır', n:8, gem:50 }, { k:'evrim', text:'15 evrim seç', n:15, gem:50 }, { k:'isik', text:'800 ışık topla', n:800, gem:50 }],
-  [{ k:'ilk3', text:'2 turda ilk üçe gir', n:2, gem:70 }, { k:'yut', text:'3 rakip sürüyü yut', n:3, gem:70 }, { k:'alan', text:'Tek turda %15 uyandır', n:15, gem:70, best:true }]
+  [{ k:'tur', text:'3 tur bitir', n:3, gem:20 }, { k:'karakter', text:'2 farklı karakterle oyna', n:2, gem:20, kinds:true }, { k:'harita', text:'2 farklı haritada oyna', n:2, gem:20, kinds:true }],
+  [{ k:'anit', text:'8 anıt uyandır', n:8, gem:25 }, { k:'evrim', text:'15 evrim seç', n:15, gem:25 }, { k:'isik', text:'800 ışık topla', n:800, gem:25 }],
+  [{ k:'ilk3', text:'2 turda ilk üçe gir', n:2, gem:35 }, { k:'yut', text:'3 rakip sürüyü yut', n:3, gem:35 }, { k:'alan', text:'Tek turda %15 uyandır', n:15, gem:35, best:true }]
 ];
 // events: a world with one rule changed, for twice the gems and for substances (madde: the one it is known for). A new one every Monday, and one with fixed days. The rules read rain, wake and start from the map
 const EVENTS = [
