@@ -85,6 +85,36 @@ Aynı anda en çok 40 oda ve 400 kişi alır (`canli.js`, `ODA`, `KISI`). Durumu
 sudo systemctl status germ-gang-canli
 ```
 
+## Reklamlar
+
+Oyunun dört reklam yeri (can, iki kat iksir, günün hediyesi, turlar arası) Google'ın web oyunu reklamlarına bağlanır: AdSense, H5 Games Ads. Açılmadıkça Google'dan hiçbir şey yüklenmez; ödüllü yerlerde 5 saniyelik örnek pencere çıkar, turlar arasında reklam olmaz.
+
+```bash
+sudo bash site/reklam.sh
+```
+
+Betik aşamayı ve yayıncı numarasını sorar. Numara (`pub-…`) gizli değildir, her reklamlı sitenin kaynağında görünür. Seçim `/etc/germ-gang.ayar` içinde kalır, sonraki `kur.sh` güncellemelerinde hatırlanır.
+
+| Aşama | Ne olur |
+|---|---|
+| Başvuru | `ads.txt` ve ana sayfadaki numara yerine konur. Oyun değişmez |
+| Deneme | Google'ın deneme reklamları çıkar, para kazandırmaz. Ziyaret eden herkes görür |
+| Açık | Gerçek reklamlar |
+| Kapalı | Hepsi kalkar |
+
+Gizlilik ve destek sayfalarındaki reklam metni (tr, en) Deneme ve Açık aşamalarında kendiliğinden yerine geçer, kapanınca eskisi döner.
+
+**Google'da yapılacaklar:**
+
+1. [AdSense](https://adsense.google.com) hesabı aç, siteyi ekle. AdSense alt alan adını ayrı site olarak almayabilir; o zaman ana alan adı eklenir, onayı da o alır. `reklam.sh`'in yazdığı `ads.txt` satırı ana alan adının kökünde de durmalıdır (`kur.sh` başka sitelere dokunmaz).
+2. Numarayı `reklam.sh` ile **Başvuru** aşamasında siteye koy.
+3. Site onaylanınca H5 Games Ads için ayrıca başvur. Onay kesin değildir.
+4. "Gizlilik ve mesajlaşma" bölümünde Avrupa izin mesajını yayınla. Kişiselleştirilmemiş reklam da çerez kullandığı için gerekir; `reklam.sh` bunu sormadan reklam açmaz.
+5. "Otomatik reklamlar"ı bu site için kapalı tut. Açık kalırsa Google oyunun üstüne kendi seçtiği yerlerde de reklam koyar.
+6. **Deneme** ile dene, sonra **Açık**'ı seç. Kendi gerçek reklamlarına tıklama.
+
+Reklamlar çocuklara yönelik olarak işaretlenir (`data-tag-for-age-treatment="1"`) ve kişiselleştirilmemiş istenir. Google'ın bu işaretle ödüllü reklam verip vermediği gerçek hesapla denenmedi. Türkiye'deki oyunculardan reklam çerezi için ayrıca izin alan bir pencere henüz yoktur; gerçek reklamlar açılmadan önce bir hukukçuya sorulmalıdır.
+
 ## Aylık sıralama
 
 Hesap hizmetinin parçasıdır, giriş açılınca çalışır. Oyuncu kendi isteğiyle katılır, takma adla görünür. Kupayı telefon saydığı için sunucu oynayarak ulaşılamayacak artışı saymaz: dakikada en çok 12, günde en çok 1500 kupa. Bunun altında kalan hile elle ayıklanır. İlk otuza bakmak:
@@ -116,7 +146,7 @@ node tools/site.js --dolu   # site/dolu: adres ve e-posta dolu, elle yüklenen y
 
 `site/yayin/` ve `site/yayin-hesap/` **derlenmiş çıktıdır**: elle düzenleme. İkincisi, girişi açık bir sunucuda birincinin üstüne konan sayfalardır. Oyun ya da sayfalar değişince ilk komutu çalıştır ve çıktıyı da commit et; `tests/site.test.js` eski kalırsa uyarır.
 
-Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `site/ayar.yerel.json` dosyasından (git yok sayar) ya da `SITE_ILETISIM` ve `SITE_ADRES` değişkenlerinden alır. `ayar.json` içindeki `yayinci`, gizlilik sayfasında görünecek addır, boşsa o cümle çıkmaz. `tarih` "Son güncelleme" günüdür, metin değişince yenilenir.
+Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `site/ayar.yerel.json` dosyasından (git yok sayar) ya da `SITE_ILETISIM` ve `SITE_ADRES` değişkenlerinden alır. `ayar.json` içindeki `yayinci`, gizlilik sayfasında görünecek addır, boşsa o cümle çıkmaz. `tarih` "Son güncelleme" günüdür, metin değişince yenilenir; `reklamTarih` reklamlı metnin günüdür.
 
 ## Sayfalar
 
@@ -143,8 +173,9 @@ Destek e-postası sitede herkese açıktır ama repoya yazılmaz. `--dolu` onu `
 | `sira.sh`, `sunucu/sira.js` | Aylık sıralamaya bakmak, birini çıkarmak. Sıralamanın denetimi `tests/siralama.test.js` |
 | `sunucu/hizmet.sh`, `sunucu/ayar.js` | Hizmeti kuran parçalar (`/opt/germ-gang`, `germ-gang.service`), anahtar dosyası |
 | `hesap-baglan.js`, `canli-baglan.js` | Sitedeki oyunu hesap hizmetine ve canlı maça bağlar |
+| `reklam.sh`, `sunucu/reklam.sh`, `reklam-baglan.js` | Reklamları açan betik, sayfalara yazan parça ve oyunu Google'ın reklamlarına bağlayan köprü. Denetimi `tests/reklam.test.js` |
 | `hesap-sil.js` | Hesap silme sayfası |
 | `htaccess.txt`, `_headers` | Sunucu ayarları: ilki Apache/cPanel, ikincisi Cloudflare Pages ve Netlify için |
 | `simge-*.png`, `paylasim.jpg` | Uygulama simgeleri ve paylaşılan bağlantının resmi. Logo ya da karakterler değişirse `node tools/site-resim.js` yeniden çizer |
 
-**Gizlilik metni oyunla aynı kalmalı.** Girişi kapalı sitede oyun, canlı maç oynanmadıkça dışarıya hiçbir şey göndermez; metin bunu ve canlı maçta gönderilenleri söyler. Girişi açık sitede hesapta duranları tek tek yazan ikinci metin çıkar. Hizmetin sakladığı bir şey değişirse o metin de değişir. Reklam ağı, ödeme, istatistik ya da sunucu bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.
+**Gizlilik metni oyunla aynı kalmalı.** Girişi kapalı sitede oyun, canlı maç oynanmadıkça dışarıya hiçbir şey göndermez; metin bunu ve canlı maçta gönderilenleri söyler. Girişi açık sitede hesapta duranları tek tek yazan ikinci metin çıkar. Hizmetin sakladığı bir şey değişirse o metin de değişir. Reklamlı ve reklamsız cümleler sayfada birlikte durur (`r(…, …)`), kullanılmayanı `sunucu/reklam.sh` çıkarır. Ödeme, istatistik ya da başka bir hizmet bağlanmadan önce `sayfalar.js` içindeki iki gizlilik metni değişir.

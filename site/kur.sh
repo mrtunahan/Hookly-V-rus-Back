@@ -4,15 +4,16 @@
 #   güncelleme:   git pull && sudo bash site/kur.sh
 #   Google ve Apple ile giriş: sudo bash site/hesap.sh (isteğe bağlı). Ondan sonra bu betik kayıt hizmetini de yeniler
 #   canlı maç kendiliğinden kurulur. Kapatmak için: sudo CANLI=0 bash site/kur.sh, yeniden açmak için: sudo CANLI=1 bash site/kur.sh (seçim hatırlanır)
+#   reklamlar: sudo bash site/reklam.sh (isteğe bağlı, seçim hatırlanır)
 # Adres ve destek e-postası /etc/germ-gang.ayar dosyasında kalır. Bunlardan biri değişecekse ikisi yeniden yazılır.
 # Yalnızca kendi klasörünü (/var/www/germ-gang) ve kendi ayar dosyalarını yazar, hizmetlerin yerlerini de (site/sunucu/hizmet.sh ve canli.sh). Sunucudaki başka sitelere dokunmaz.
 # Tanımadığı bir düzen görürse hiçbir şeyi değiştirmeden durur ve ne yapılacağını söyler.
 set -euo pipefail
 AD="${1:-}"; POSTA="${2:-}"; HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; SRC="$HERE/yayin"; ROOT=/var/www/germ-gang; AYAR=/etc/germ-gang.ayar; MARK=.germ-gang; YER=adres.germ-gang.invalid
 say(){ printf '\n%s\n' "$*"; }; stop(){ printf '\nDURDU: %s\n' "$*" >&2; exit 1; }; kac(){ printf %s "$1" | sed 's/[&|\\]/\\&/g'; }
-. "$HERE/sunucu/hizmet.sh"; . "$HERE/sunucu/canli.sh"
+. "$HERE/sunucu/hizmet.sh"; . "$HERE/sunucu/canli.sh"; . "$HERE/sunucu/reklam.sh"
 
-if [ -f "$AYAR" ]; then [ -n "$AD" ] || AD="$(sed -n 1p "$AYAR")"; [ -n "$POSTA" ] || POSTA="$(sed -n 2p "$AYAR")"; [ -n "${CANLI:-}" ] || CANLI="$(sed -n 3p "$AYAR")"; fi; [ "${CANLI:-}" = 0 ] || CANLI=1
+if [ -f "$AYAR" ]; then [ -n "$AD" ] || AD="$(sed -n 1p "$AYAR")"; [ -n "$POSTA" ] || POSTA="$(sed -n 2p "$AYAR")"; [ -n "${CANLI:-}" ] || CANLI="$(sed -n 3p "$AYAR")"; [ -n "${REKLAM:-}" ] || REKLAM="$(sed -n 4p "$AYAR")"; fi; [ "${CANLI:-}" = 0 ] || CANLI=1; REKLAM="${REKLAM:-0}"; reklam_gecerli "$REKLAM" || stop "Reklam ayarı okunamadı. Yeniden seç: sudo bash site/reklam.sh"
 AD="${AD#http://}"; AD="${AD#https://}"; AD="${AD%%/*}"; AD="$(printf %s "$AD" | tr 'A-Z' 'a-z')"
 [[ "$AD" =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$ ]] || stop "Sitenin tam adresini yaz. Örnek: sudo bash site/kur.sh germgang.ornek.com destek@ornek.com"
 [[ "$POSTA" =~ ^[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$ ]] || stop "Destek e-postasını da yaz; Destek sayfasında görünür. Örnek: sudo bash site/kur.sh $AD destek@ornek.com"
@@ -49,10 +50,10 @@ CANLIDA=; if [ "$CANLI" = 1 ]; then if canli_kur "$HERE/sunucu" "$SRC" "$AD"; th
 
 # --- dosyalar: önce yana kopyalanır, sonra tek adımda yer değiştirir. Bir önceki sürüm $ROOT.eski içinde kalır
 mkdir -p /var/www; NEW="$(mktemp -d /var/www/.germ-gang.XXXXXX)"; trap 'rm -rf "$NEW"' EXIT
-cp -R "$SRC/." "$NEW/"; if [ -n "${HESAPLI[0]}" ]; then cp -R "$SRC-hesap/." "$NEW/"; grep -rlE 'data-hesap=""|germ-gang\.invalid' "$NEW" | while IFS= read -r f; do sed -i "s|data-hesap=\"\"|data-hesap=\"${HESAPLI[0]}\"|; s|yayinci\.germ-gang\.invalid|$(kac "${HESAPLI[1]}")|g; s|ulke-tr\.germ-gang\.invalid|$(kac "${HESAPLI[2]}")|g; s|ulke-en\.germ-gang\.invalid|$(kac "${HESAPLI[3]}")|g" "$f"; done; fi; [ -z "$CANLIDA" ] || sed -i 's|data-canli=""|data-canli="1"|' "$NEW/index.html"; touch "$NEW/$MARK"; rm -f "$NEW/_headers"; [ "$WEB" = apache2 ] || rm -f "$NEW/.htaccess"
+cp -R "$SRC/." "$NEW/"; if [ -n "${HESAPLI[0]}" ]; then cp -R "$SRC-hesap/." "$NEW/"; grep -rlE 'data-hesap=""|germ-gang\.invalid' "$NEW" | while IFS= read -r f; do sed -i "s|data-hesap=\"\"|data-hesap=\"${HESAPLI[0]}\"|; s|yayinci\.germ-gang\.invalid|$(kac "${HESAPLI[1]}")|g; s|ulke-tr\.germ-gang\.invalid|$(kac "${HESAPLI[2]}")|g; s|ulke-en\.germ-gang\.invalid|$(kac "${HESAPLI[3]}")|g" "$f"; done; fi; [ -z "$CANLIDA" ] || sed -i 's|data-canli=""|data-canli="1"|' "$NEW/index.html"; reklam_yaz "$NEW" "$REKLAM"; touch "$NEW/$MARK"; rm -f "$NEW/_headers"; [ "$WEB" = apache2 ] || rm -f "$NEW/.htaccess"
 grep -rlF "$YER" "$NEW" | while IFS= read -r f; do sed -i "s/destek@${YER//./\\.}/$POSTA/g; s/${YER//./\\.}/$AD/g" "$f"; done
 find "$NEW" -type d -exec chmod 755 {} +; find "$NEW" -type f -exec chmod 644 {} +
-if [ -d "$ROOT" ]; then rm -rf "$ROOT.eski"; mv "$ROOT" "$ROOT.eski"; fi; mv "$NEW" "$ROOT"; printf '%s\n%s\n%s\n' "$AD" "$POSTA" "$CANLI" > "$AYAR"; chmod 600 "$AYAR"; say "Dosyalar yerinde: $ROOT"
+if [ -d "$ROOT" ]; then rm -rf "$ROOT.eski"; mv "$ROOT" "$ROOT.eski"; fi; mv "$NEW" "$ROOT"; printf '%s\n%s\n%s\n%s\n' "$AD" "$POSTA" "$CANLI" "$REKLAM" > "$AYAR"; chmod 600 "$AYAR"; say "Dosyalar yerinde: $ROOT"
 
 # --- ayar dosyası: yalnızca ilk kurulumda yazılır, sonraki güncellemeler sertifikayı bozmaz
 if [ ! -f "$CONF" ]; then

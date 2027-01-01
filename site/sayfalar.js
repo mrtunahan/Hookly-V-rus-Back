@@ -1,8 +1,10 @@
 // Germ Gang: the words of the pages around the game. {yayinci} (a sentence, or nothing while the publisher is not named), {iletisim} and {tarih} are filled in by tools/site.js.
 // What stands here has to be true of the game as it is. Before an ad network, a payment or a server is connected, these pages change first.
+// r: words that change once there are ads, first without, then with them. Both stand in the page, the second as a comment that no browser shows; site/sunucu/reklam.sh swaps them together with the ads themselves, never one without the other.
 // There are two sets: sade for a site without accounts, hesapli (h) for a server on which players can sign in. site/kur.sh puts the second in place together with the sign-in itself, never one without the other. {ulke}: the country of that server.
 'use strict';
 const dizi = (...l) => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
+const r = (yok, var_) => `\n<!--reklamsiz-->\n${yok}\n<!--/reklamsiz-->\n<!--reklamli\n${var_}\n/reklamli-->\n`;
 const yap = h => ({
   gizlilik:{ dil:'tr', es:'privacy', renk:'puf', resim:'puf', baslik:'Gizlilik', tanim:'Germ Gang hangi bilgileri saklar, nerede saklar ve nasıl silersin.', govde:`
 <p class="kisa">${h ? 'Oynamak için hesap gerekmez, ilerlemen kendi cihazında durur. İstersen Google ya da Apple ile girersin, o zaman bir kopyası da hesabında saklanır.' : 'Germ Gang senden hesap açmanı istemez ve kim olduğunu öğrenmeye çalışmaz. İlerlemen yalnızca kendi cihazında durur.'}</p>
@@ -28,11 +30,19 @@ ${dizi('Google ya da Apple hesabının numarasından üretilmiş bir kod. Numara
 <h2>Hakların</h2>
 <p>Hakkında ne sakladığımızı sorabilir, düzeltilmesini ya da silinmesini isteyebilir, işlenmesine itiraz edebilirsin. Yanıtımız sana yetmezse ülkendeki veri koruma kurumuna başvurabilirsin; Türkiye’de bu, Kişisel Verileri Koruma Kurumu’dur.</p>` : '<p>Canlı maç oynamadıkça bunlar bize ya da başka birine gönderilmez. Biz de göremeyiz.</p>'}
 <h2>Toplamadıklarımız</h2>
-<p>${h ? 'Oyun izleme aracı ve istatistik kullanmaz. Çerezi yalnızca giriş için kullanır: hesabına girince bu cihazı tanıyan bir çerez konur, çıkınca silinir.' : 'Oyun çerez, izleme aracı ve istatistik kullanmaz.'} Konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu istemez.</p>
+${r(`<p>${h ? 'Oyun izleme aracı ve istatistik kullanmaz. Çerezi yalnızca giriş için kullanır: hesabına girince bu cihazı tanıyan bir çerez konur, çıkınca silinir.' : 'Oyun çerez, izleme aracı ve istatistik kullanmaz.'} Konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu istemez.</p>`,
+  `<p>${h ? 'Oyunun kendisi izleme aracı ve istatistik kullanmaz. Kendi çerezini yalnızca giriş için kullanır: hesabına girince bu cihazı tanıyan bir çerez konur, çıkınca silinir.' : 'Oyunun kendisi çerez, izleme aracı ve istatistik kullanmaz.'} Reklamları gösteren Google’ın koyabileceği çerezler aşağıda “Reklam” başlığında yazar. Konumunu, rehberini, fotoğraflarını, kameranı ya da mikrofonunu istemez.</p>`)}
 <h2>Sitenin sunucusu</h2>
 <p>Sayfa açılırken tarayıcın, her sitede olduğu gibi, IP adresini ve tarayıcı türünü sitenin barındırıldığı sunucuya iletir. Barındırma şirketi bunları güvenlik için kısa süreli kayıtlarda tutabilir. Biz bu kayıtları oyuncuları tanımak ya da reklam için kullanmayız.</p>
-<h2>Reklam ve satın alma</h2>
-<p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>
+${r(`<h2>Reklam ve satın alma</h2>
+<p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`,
+`<h2>Reklam</h2>
+<p>Oyundaki reklamları Google gösterir. Ödül veren reklam yalnızca sen “Reklam izle” gibi bir düğmeye basınca açılır. Turların arasında da kısa bir reklam çıkabilir.</p>
+<p>Bunun için oyun açılınca Google’ın reklam aracı yüklenir. Google o sırada IP adresini, tarayıcının ve cihazının türünü ve bu sitede olduğunu görür. Gösterilen reklamları saymak, aynı reklamı sık göstermemek ve sahte tıklamaları ayıklamak için tarayıcına çerez ya da benzeri bir kayıt koyabilir. Ayrıntısı Google’ın sayfasındadır: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google iş ortağı sitelerde bilgiyi nasıl kullanır</a>.</p>
+<p>Google’dan yalnızca çocuklara uygun ve kişiselleştirilmemiş reklam isteriz. Adını, hesabını ve ilerlemeni Google’ın reklamlarına göndermeyiz.</p>
+<p>Avrupa Ekonomik Alanı’nda, Birleşik Krallık’ta ya da İsviçre’deysen reklamdan önce Google’ın izin penceresi çıkar.</p>
+<h2>Satın alma</h2>
+<p>Bu sürümde ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`)}
 <h2>Canlı maç</h2>
 <p>Gerçek oyuncularla oynamak isteğe bağlıdır ve hesap istemez. Bir canlı maça ya da odaya girince oyun, sen çıkana kadar Germ Gang’in kendi sunucusuna bağlanır ve şunları gönderir:</p>
 ${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin', ...(h ? ['Arkadaş listeni açtıysan arkadaş kodun. Aynı maçtakiler maçtan sonra sana istek gönderebilsin diye oyunlarına iletilir'] : []))}
@@ -45,7 +55,7 @@ ${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir ta
 <p>Ayarlar’daki “Baştan başla” ilerlemeni siler${h ? ', girdiysen hesabındakini de' : ''}. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
 <h2>Bize ulaş</h2>
 <p>{yayinci}Gizlilikle ilgili sorun ya da isteğin için: {iletisim}</p>
-<p class="not">Son güncelleme: {tarih}</p>` },
+${r('<p class="not">Son güncelleme: {tarih}</p>', '<p class="not">Son güncelleme: {reklamTarih}</p>')}` },
 
   privacy:{ dil:'en', es:'gizlilik', renk:'puf', resim:'puf', baslik:'Privacy', tanim:'What Germ Gang stores, where it is stored and how to delete it.', govde:`
 <p class="kisa">${h ? 'You can play without an account, and your progress stays on your own device. If you choose to sign in with Google or Apple, a copy is also kept in your account.' : 'Germ Gang does not ask you to sign up and does not try to find out who you are. Your progress stays on your own device.'}</p>
@@ -71,11 +81,19 @@ ${dizi('A code made from the number of your Google or Apple account. We do not k
 <h2>Your rights</h2>
 <p>You can ask what we keep about you, have it corrected or deleted, and object to its use. If our answer is not enough, you can turn to the data protection authority of your country.</p>` : '<p>Unless you play live rounds, none of this is sent to us or to anyone else. We cannot see it.</p>'}
 <h2>What we do not collect</h2>
-<p>${h ? 'The game uses no tracking and no analytics. It uses cookies only for signing in: one that recognises this device is set when you sign in and removed when you sign out.' : 'The game uses no cookies, no tracking and no analytics.'} It does not ask for your location, contacts, photos, camera or microphone.</p>
+${r(`<p>${h ? 'The game uses no tracking and no analytics. It uses cookies only for signing in: one that recognises this device is set when you sign in and removed when you sign out.' : 'The game uses no cookies, no tracking and no analytics.'} It does not ask for your location, contacts, photos, camera or microphone.</p>`,
+  `<p>${h ? 'The game itself uses no tracking and no analytics. Its own cookie is only for signing in: one that recognises this device is set when you sign in and removed when you sign out.' : 'The game itself uses no cookies, no tracking and no analytics.'} The cookies that Google may set to show ads are described below under “Ads”. The game does not ask for your location, contacts, photos, camera or microphone.</p>`)}
 <h2>The web server</h2>
 <p>As on any website, your browser sends its IP address and browser type to the server that hosts the page. The hosting company may keep these in short-term logs for security. We do not use them to identify players or for advertising.</p>
-<h2>Ads and purchases</h2>
-<p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>
+${r(`<h2>Ads and purchases</h2>
+<p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>`,
+`<h2>Ads</h2>
+<p>The ads in the game are shown by Google. An ad that gives a reward opens only when you press a button such as “Reklam izle” (Watch an ad). A short ad may also appear between rounds.</p>
+<p>For this, Google’s ad script is loaded when the game opens. Google then sees your IP address, the type of your browser and device, and that you are on this site. It may store a cookie or a similar record in your browser to count the ads shown, to avoid repeating the same ad too often and to filter out fake clicks. Google explains the details here: <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites that use its services</a>.</p>
+<p>We ask Google only for ads that are suitable for children and not personalised. We do not send your name, your account or your progress to Google’s ads.</p>
+<p>If you are in the European Economic Area, the United Kingdom or Switzerland, Google asks for your consent before an ad is shown.</p>
+<h2>Purchases</h2>
+<p>This version has no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>`)}
 <h2>Live rounds</h2>
 <p>Playing with real players is optional and needs no account. When you enter a live round or a room, the game connects to Germ Gang’s own server until you leave, and sends:</p>
 ${dizi('The player name you typed in your profile, or a nickname made up by the game if you typed none', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose', ...(h ? ['If you opened your friends list, your friend code. It is passed on to the games of the others in the round, so that they can send you a request afterwards'] : []))}
@@ -88,7 +106,7 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <p>“Baştan başla” (Start over) in the settings deletes your progress${h ? ', also in your account if you are signed in' : ''}. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
 <h2>Contact</h2>
 <p>{yayinci}For privacy questions or requests: {iletisim}</p>
-<p class="not">Last updated: {tarih}</p>` },
+${r('<p class="not">Last updated: {tarih}</p>', '<p class="not">Last updated: {reklamTarih}</p>')}` },
 
   destek:{ dil:'tr', es:'support', renk:'lumen', resim:'lumen', baslik:'Destek', tanim:'Germ Gang için sık sorulanlar ve bize ulaşma yolu.', govde:`
 <p class="kisa">Takıldığın yer aşağıda yoksa bize yaz. Telefonunun modelini, kullandığın tarayıcıyı ve ne olduğunu yazarsan daha hızlı buluruz.</p>
@@ -121,7 +139,8 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <p>Ayarlar’da “Ses”in açık olduğuna bak. Tarayıcılar sesi ilk dokunuşa kadar kapalı tutar. iPhone’da sessiz anahtarı da sesi keser.</p>
 <h2>Bilgisayarda nasıl oynanır?</h2>
 <p>Ok tuşları ya da WASD ile yürü. Boşluk gücünü kullanır, E sürüyü böler, 1, 2 ve 3 evrim seçer, M haritayı kapatır, P duraklatır.</p>
-<h2>Satın alma ve reklam</h2>
+${r('', `<h2>Reklam gelmiyor</h2>
+<p>Google’da her an gösterilecek reklam olmayabilir, biraz sonra yeniden dene. Reklam engelleyici kullanıyorsan reklam ve ödülü gelmez. Uygunsuz bir reklam görürsen bize yaz.</p>`)}<h2>Satın alma ve reklam</h2>
 <p>Bu sürümde para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor.</p>` },
 
   support:{ dil:'en', es:'destek', renk:'lumen', resim:'lumen', baslik:'Support', tanim:'Common questions about Germ Gang and how to reach us.', govde:`
@@ -156,7 +175,8 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <p>Check that “Ses” (Sound) is on in the settings. Browsers keep sound off until your first tap. On an iPhone the silent switch mutes it too.</p>
 <h2>How do I play on a computer?</h2>
 <p>Move with the arrow keys or WASD. Space uses your power, E splits the swarm, 1, 2 and 3 choose an evolution, M closes the map, P pauses.</p>
-<h2>Purchases and ads</h2>
+${r('', `<h2>No ad appears</h2>
+<p>Google does not have an ad to show at every moment; try again a little later. With an ad blocker neither the ad nor its reward appears. If you see an ad that is not suitable, write to us.</p>`)}<h2>Purchases and ads</h2>
 <p>No money is taken in this version. Items marked “Yakında” (coming soon) are not on sale yet.</p>` },
 
   // the page the stores ask for: deleting the account without opening the game. hesap-sil.js fills #silme
