@@ -77,6 +77,8 @@ node AppStoreMedia/2027-01-01_01/Automation/uret.js
 
 Yeni bir çalıştırma klasörü açar, eskisine dokunmaz. Gerekenler: Node, projedeki Playwright (`npm ci`), FFmpeg, ImageMagick. `--is 3` aynı anda üç çekim yapar.
 
+Komut 1 Ocak 2027'de `--is 3` ile baştan sona denendi: 23 dakika sürdü, 20 dosyanın hepsi denetimi geçti. Ekran görüntüleri bu setle aynı anları verdi. Header, Search Results ve universal görsellerinde kompozisyon aynı, piksel piksel aynı değil (kamera birkaç piksel oynuyor). Denemenin çıktısı silindi.
+
 | Betik | İşi |
 |---|---|
 | `sahne.js`, `pilot.js`, `koreo.js` | Uygulama sayfasını açar, saati kare kare ilerletir, parmağı ve sahneyi yönetir |
