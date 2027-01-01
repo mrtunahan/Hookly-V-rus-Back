@@ -18,7 +18,7 @@ After=network-online.target
 [Service]
 DynamicUser=yes
 User=germ-gang-canli
-Environment="ADRES=https://$ad http://$ad"
+Environment="ADRES=https://$ad http://$ad capacitor://localhost"
 ExecStart=$NODE --max-old-space-size=256 $CANLI_YER/canli.js
 Restart=always
 RestartSec=3

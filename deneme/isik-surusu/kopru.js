@@ -5,15 +5,15 @@ const KIMLIK = {
   reklam:{ android:{ ara:'', odul:'' }, ios:{ ara:'', odul:'' } }, // the two ad units of each system: the one after a round and the one that is watched for a reward
   odeme:{ android:'', ios:'' },                                    // the public keys of RevenueCat
   cocuk:true,                                                      // children may play: only ads for families, never personalised. Without children it may be false, the ads stay not personalised
-  deneme:false                                                     // true: the ad network sends its test ads
+  deneme:false                                                     // true: the ad network sends its test ads, whatever units stand above. tools/uygulama.js does the same with data-reklam="deneme" in every build that is not for the store
 };
 (() => {
 const C = window.Capacitor; if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
 const os = C.getPlatform(), plug = n => C.Plugins && C.Plugins[n], PRE = 'germ_', pause = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- ads. One of each kind is fetched ahead, so that nobody waits for it. An ad that is not there is skipped after a round, and "yok" for a reward ---------- */
-async function ads(){ const P = plug('AdMob'), id = KIMLIK.reklam[os]; if (!P || !id || !id.ara && !id.odul) return; const child = KIMLIK.cocuk, more = { npa:true, isTesting:KIMLIK.deneme };
-  await P.initialize({ initializeForTesting:KIMLIK.deneme, tagForChildDirectedTreatment:child, tagForUnderAgeOfConsent:child, maxAdContentRating:'General' }); // General: suitable for families
+async function ads(){ const P = plug('AdMob'), test = KIMLIK.deneme || document.documentElement.dataset.reklam === 'deneme', id = test ? { ara:'deneme', odul:'deneme' } : KIMLIK.reklam[os]; if (!P || !id || !id.ara && !id.odul) return; const child = KIMLIK.cocuk, more = { npa:true, isTesting:test };
+  await P.initialize({ initializeForTesting:test, tagForChildDirectedTreatment:child, tagForUnderAgeOfConsent:child, maxAdContentRating:'General' }); // General: suitable for families
   try { let c = await P.requestConsentInfo({ tagForUnderAgeOfConsent:child }); if (c.isConsentFormAvailable && c.status === 'REQUIRED') c = await P.showConsentForm(); if (c.canRequestAds === false) return; } catch (e) {}
   // kind: what the plugin calls it, told: what its events are called. Shown means closed again; the reward counts only when the network has said so
   const make = (adId, kind, told) => { let ready = false, wait = 5e3, end = null, won = false; const fetch_ = async () => { try { await P['prepare' + kind]({ adId, ...more }); ready = true; wait = 5e3; } catch (e) { setTimeout(fetch_, wait); wait = Math.min(wait * 2, 3e5); } }, over = v => { const f = end; end = null; if (f) f(v); };

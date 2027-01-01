@@ -4,7 +4,8 @@
 'use strict';
 const Canli = (() => {
 const { $, esc, ico, small, outbreak } = Home, WAIT = 8e3, QUIET = 3500, AGAIN = 25e3; // ms: for a connection, without a word during a round, for finding back into one
-const SAYS = { surum:'Oyunun yeni sürümü çıktı. Sayfayı yenile.', yogun:'Şu an bütün maçlar dolu. Birazdan yeniden dene.', yok:'Bu kodla açık bir oda yok. Kodu kontrol et.', oynuyor:'Odada tur sürüyor. Bitince yeniden katıl.', dolu:'Oda dolu.', kalabalik:'3v3 odasında en çok altı kişi olur.', kapali:'Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.', kapaniyor:'Sunucu yenileniyor. Birazdan yeniden dene.' };
+const APP = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); // an app is not renewed by loading the page again
+const SAYS = { surum:APP ? 'Canlı maçlar için oyunu güncelle: App Store’da yeni sürüm var.' : 'Oyunun yeni sürümü çıktı. Sayfayı yenile.', yogun:'Şu an bütün maçlar dolu. Birazdan yeniden dene.', yok:'Bu kodla açık bir oda yok. Kodu kontrol et.', oynuyor:'Odada tur sürüyor. Bitince yeniden katıl.', dolu:'Oda dolu.', kalabalik:'3v3 odasında en çok altı kişi olur.', kapali:'Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.', kapaniyor:'Sunucu yenileniyor. Birazdan yeniden dene.' };
 let url = '', s = null, now = '' /* '' nothing, 'bagla' on the way, 'bekle' in a queue or a room, 'oyun' in a round */, room = null, wrong = '', end = 0 /* when the queue is over */, run = null, lag = .05, sent = -1, sentAt = 0, heard = 0, asked = '', clock = 0, link = '', typed = '' /* the code in the field, while the page is drawn again */;
 
 /* ---------- the connection ---------- */
@@ -52,7 +53,7 @@ function table(){ const wait = inside(), duo = wait && room.ayar.mod === 1, plac
   return `<div class="masa${duo ? ' karsi_' : ''}" role="group" aria-label="${n} oyuncu, ${places.length} yer">${duo ? `<ul>${row(places.slice(0, 3), 0)}</ul><ul>${row(places.slice(3), 3)}</ul>` : `<ul>${row(places, 0)}</ul>`}</div>`; }
 const hint = () => alive() ? '' : '<p class="yazi ipucu">Canın yok. Oynarsın ama bu tur iksir getirmez.</p>', bad = () => wrong ? `<p class="hata" role="alert">${wrong}</p>` : '';
 // the name the others will see, and the way to change it. Without one of one's own the game gives one
-const named = () => `<div class="satir takma"><span><small>Oyunda görünen adın</small>${esc(Home.known)}</span><button class="kucuk" data-adim>${Home.known === Home.nick ? 'Adını yaz' : 'Değiştir'}</button></div>`, retry = go => asked === 'surum' ? '<button class="go" data-yenile>Sayfayı yenile</button>' : go;
+const named = () => `<div class="satir takma"><span><small>Oyunda görünen adın</small>${esc(Home.known)}</span><button class="kucuk" data-adim>${Home.known === Home.nick ? 'Adını yaz' : 'Değiştir'}</button></div>`, retry = go => asked === 'surum' && !APP ? '<button class="go" data-yenile>Sayfayı yenile</button>' : go;
 function sheet(){
   if (now === 'bagla') return `<div class="ic"><h3 class="baslik">Bağlanıyor</h3><p class="yazi">Sunucuya ulaşılıyor.</p></div><button class="duz" data-cik>Vazgeç</button>`;
   if (inside() && side){ const n = room.kisi.length; return `<div class="ic" aria-live="polite"><p class="kalan" role="timer"><b>${left()}</b></p><h3 class="baslik">${n > 1 ? `${n} oyuncu hazır` : 'Oyuncular bekleniyor'}</h3><p class="yazi">${n > 7 ? 'Herkes geldi.' : n > 1 ? 'Kalan yerlere bilgisayar geçer.' : 'Kimse gelmezse bilgisayara karşı başlarsın. Sonradan gelen olursa maça katılır.'}</p></div><button class="duz" data-cik>Vazgeç</button>`; }
@@ -66,7 +67,7 @@ function show(){ Home.top(); Pages.live(); }
 // the page has been drawn: the field for the code of a friend's room
 function bind(f){ const k = $('#odaK'); k.oninput = () => { typed = k.value; }; f.onsubmit = e => { e.preventDefault(); if (!k.value.trim()) return k.focus(); join(k.value); const now_ = $('#odaK'); if (now_ && wrong) now_.focus(); }; }
 function press(b){ const d = b.dataset; if ('canli' in d) quick(); else if ('cik' in d){ leave(); asked = ''; show(); } else if ('adim' in d) Home.edit(() => { show(); const a = $('#sayfa [data-adim]'); if (a) a.focus({ preventScroll:true }); }); else if ('kur' in d || 'ayar' in d){ wrong = ''; Home.step('oda'); } else if ('yer' in d) say({ t:'yer', y:+d.yer }); else if ('odabasla' in d) say({ t:'basla' }); else if ('yenile' in d) location.reload(); else if ('dost' in d) Dost.open(); else if ('link' in d) Dost.any ? Dost.invite(link_) : link_(b); else return false; return true; }
-function link_(b){ Pages.send(`Germ Gang’de oda kurdum, gel birlikte oynayalım. Oda kodu: ${room.kod}\n${location.origin}${location.pathname}#oda=${room.kod}`, b, room.kod); }
+function link_(b){ Pages.send(`Germ Gang’de oda kurdum, gel birlikte oynayalım. Oda kodu: ${room.kod}\n${Pages.link}#oda=${room.kod}`, b, room.kod); }
 
 const me = { on:false, use(u){ url = u; me.on = true; const m = /^#oda=([a-z0-9]{5})$/i.exec(location.hash); if (m){ link = m[1]; history.replaceState(null, '', location.pathname + location.search); } setTimeout(news, 700); }, news, page, bind, press, leave, away, open, quick, waits:() => now === 'bekle' && room.kip === 'oda', join, get code(){ return now === 'bekle' && room.kip === 'oda' ? room.kod : ''; }, get here(){ return !!room && room.kip === 'oda'; },
   back(){ if (past && past.kod) join(past.kod, past.ev); }, grow:i => sign(4, i), // which evolution, and the way the thumb points: told when it has changed, no more than twenty-five times a second
