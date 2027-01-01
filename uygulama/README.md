@@ -34,7 +34,7 @@ Oyun değiştikçe `npm run ios` yeniden çalıştırılır. Aynı sürümden ik
 Gizli değildir, repoya yazılır:
 
 - `deneme/isik-surusu/kopru.js`: iki reklam birimi (`reklam.ios.ara`, `reklam.ios.odul`) ve RevenueCat'in genel anahtarı (`odeme.ios`)
-- `ios/App/App/Info.plist`: `GADApplicationIdentifier` (AdMob uygulama kimliği). Şimdilik Google'ın deneme kimliği; boş kalırsa uygulama açılırken kapanır.
+- `ios/App/App/Info.plist`: `GADApplicationIdentifier` (AdMob uygulama kimliği). Boş kalırsa uygulama açılırken kapanır.
 
 ## Parçalar
 
