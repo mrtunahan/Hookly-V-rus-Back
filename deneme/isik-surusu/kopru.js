@@ -2,7 +2,7 @@
 // They are no secrets, but they belong to Germ Gang alone: never put those of another game here. The products have the same names in the App Store and in Google Play: "germ_" and the id of veri.js, for example germ_premium. All of them are one-time purchases, none renews itself; germ_reklamsiz and germ_baslangic are lasting ones (non-consumable).
 'use strict';
 const KIMLIK = {
-  reklam:{ android:{ ara:'', odul:'' }, ios:{ ara:'', odul:'' } }, // the two ad units of each system: the one after a round and the one that is watched for a reward
+  reklam:{ android:{ ara:'', odul:'' }, ios:{ ara:'ca-app-pub-7694350832593138/7449889104', odul:'ca-app-pub-7694350832593138/9661119473' } }, // the two ad units of each system: the one after a round and the one that is watched for a reward
   odeme:{ android:'', ios:'' },                                    // the public keys of RevenueCat
   cocuk:true,                                                      // children may play: only ads for families, never personalised. Without children it may be false, the ads stay not personalised
   deneme:false                                                     // true: the ad network sends its test ads, whatever units stand above. tools/uygulama.js does the same with data-reklam="deneme" in every build that is not for the store
