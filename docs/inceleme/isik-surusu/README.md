@@ -142,6 +142,7 @@ Oyunu açmak için `deneme/isik-surusu/` klasörünü bir statik sunucuyla sun.
 - Giriş filminde karakterler oyundakinden biraz farklı: Şıpır'ın balık kuyruğu, Lümen'in ampulü, Kıvıl'ın halesi var. Filmin sağ altında Gemini'nin yıldız işareti duruyor.
 - Gerçek oyuncuların aylık tablosu, canlı maç ve arkadaş odası sitedeki sunucuyla çalışır; sunucusuz sürümde haftanın hedefleri ve kodla düello vardır.
 - İlerleme telefonda saklanır, hesaba bağlı değildir. Kod elle değiştirilirse yanlış yazılan yakalanır, ama bilerek uydurulmuş bir pay ayırt edilemez.
+- İksir ödülleri sonradan yarıya indi. Çok kareli resimlerde (`rutbe-yolu`, `rutbe-yildizlari`, `sekme-5-etkinlikler-adimlar`, `nadir-madde`, `hayatta-kal`) eski miktarlar görünür; geçerli sayılar `veri.js` içindedir.
 - Reklam ağı ve ödeme bağlı değildir: reklamın yerinde 5 saniyelik bir örnek pencere, ödemenin yerinde "para alınmaz" yazan bir pencere açılır. Fiyatlar örnektir. Canlar ve iksir telefonda sayılır.
 - Müzik henüz yok, yeri "Yakında" der.
 - 3v3'te takım arkadaşlarını da bilgisayar yönetir.
