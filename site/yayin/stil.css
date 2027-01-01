@@ -60,17 +60,21 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #intro button{box-shadow:none}
 #introS{position:absolute;right:calc(var(--r) + 16px);top:calc(var(--t) + 14px)}.snd .mute,.snd[aria-pressed=false] .wave{display:none}.snd[aria-pressed=false] .mute{display:block}
 #skip{position:absolute;right:calc(var(--r) + 16px);bottom:calc(var(--b) + 24px);display:flex;align-items:center;gap:.35rem;min-height:3rem;padding:0 1rem 0 1.3rem;border-radius:1.5rem;background:#fff;color:var(--d0);font-size:1.15rem;font-weight:700}#skip svg{width:1.4rem;height:1.4rem}
+#oynat{position:absolute;left:50%;top:62%;translate:-50%;display:none;align-items:center;gap:.5rem;min-height:3.4rem;padding:0 1.6rem 0 1.1rem;border-radius:1.8rem 1.55rem 1.75rem 1.5rem/1.6rem 1.8rem 1.5rem 1.75rem;background:#fff;color:var(--d0);font-size:1.3rem;font-weight:700;white-space:nowrap}#oynat svg{width:1.8rem;height:1.8rem}.bekler #oynat{display:flex}.bekler #introS,.out #oynat{display:none}.bekler #introT{opacity:1}@media(min-aspect-ratio:21/20){#oynat{top:auto;bottom:calc(var(--b) + 24px)}}
 #introS,#skip{transition:opacity .2s}.out{pointer-events:none}.out #film,.out #introS,.out #skip{opacity:0}
 @media(min-aspect-ratio:5/8){#introT{top:7%;width:min(46vw,24rem)}}
 @media(min-aspect-ratio:21/20){#introT{top:49%;width:min(32vw,34rem,72vh)}}
+@media(min-aspect-ratio:21/20) and (max-height:559px){.bekler #introT{top:36%}#oynat{bottom:calc(var(--b) + 10px)}}
 
 /* ---------- in the round: white pieces on the world ---------- */
 #hud{position:fixed;inset:0;pointer-events:none;--dis:#1b0a2e59}
 /* the room for everything that can be moved. --x and --y are a share of the free room, --k is the size; sizes inside are in em so that one number scales a piece */
-#alan{position:absolute;left:calc(var(--l) + 8px);right:calc(var(--r) + 8px);top:calc(var(--t) + .55rem);bottom:calc(var(--b) + 14px)}
+/* --yl, --yr: how far the buttons stay from the sides. A phone held sideways keeps a wide strip free beside its camera and round its corners; round things may reach a little into it */
+#hud{--yl:max(8px,var(--l) - 8px);--yr:max(8px,var(--r) - 8px)}#alan{position:absolute;left:var(--yl);right:var(--yr);top:calc(var(--t) + .55rem);bottom:calc(var(--b) + 14px)}
 #alan>*{position:absolute;font-size:calc(1rem*var(--k,1))}
 #alan>.tasindi{left:calc(var(--x)*100%);top:calc(var(--y)*100%);right:auto;bottom:auto;transform:translate(calc(var(--x)*-100%),calc(var(--y)*-100% + var(--press,0px)))}
-#dur{right:0;top:0;width:3em;height:3em;display:grid;place-items:center;border-radius:50%;background:var(--inci);box-shadow:0 .2em 0 var(--dis);pointer-events:auto}#dur svg{width:1.6em;height:1.6em}
+/* into the corner itself, as far as the rounding of the screen lets a circle go */
+#dur{right:calc(min(8px + var(--r),14px) - var(--yr));top:0;width:3em;height:3em;display:grid;place-items:center;border-radius:50%;background:var(--inci);box-shadow:0 .2em 0 var(--dis);pointer-events:auto}#dur svg{width:1.6em;height:1.6em}
 
 /* the petri dish: 12em of map in a ring of 14em, three drops on its rim. The white body under them is drawn by gosterge.js after the places given here. .ters: the dish stands on the right, its drops look to the left. .alt: made so big that there is no room beside it, so the drops hang below. --en: how many em it is wide; it never gets wider than the screen. .yumuk: the player folded it away, so it lies outside the screen up to a thin slice, and its drops hang at the edge (tuslar.js) */
 #petri{--en:21.4;left:0;top:0;width:calc(var(--en)*1em);height:14em;font-size:min(1rem*var(--k,1),(100vw - 16px - var(--l) - var(--r))/var(--boy,var(--en)))}
@@ -87,10 +91,10 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #evrim{left:14em;top:9.4em;width:3.4em;height:3.4em;display:grid;place-items:center;border-radius:50%;font-weight:700;line-height:1}#kac{position:relative;font-size:1.4em}
 #petri.ters #halka{left:7.4em}#petri.ters #saat{left:3.3em}#petri.ters #sira{left:0}#petri.ters #evrim{left:4em}
 #petri.alt{--en:15.4;height:17.1em}#petri.alt #halka{left:.7em}#petri.alt #saat{left:0;top:12.7em}#petri.alt #sira{left:4.75em;top:14.45em}#petri.alt #evrim{left:12em;top:12.2em}#petri.iri{--boy:15.4}#petri.dizi #evrim{left:17.9em;top:.7em}#petri.dizi.ters #evrim{left:.1em}
-#petri.yumuk{--git:calc(-12.1em - 8px);left:0;top:calc(var(--y,0)*100% + var(--kay,0px));transform:translate(var(--git),calc(var(--y,0)*-100%))}#petri.yumuk.ters{--git:calc(-100% + 12.1em + 8px);left:100%}
+#petri.yumuk{--git:calc(-12.1em - var(--yl));left:0;top:calc(var(--y,0)*100% + var(--kay,0px));transform:translate(var(--git),calc(var(--y,0)*-100%))}#petri.yumuk.ters{--git:calc(-100% + 12.1em + var(--yr));left:100%}
 #halka,#petri.yumuk>:not(#tabak){pointer-events:auto;touch-action:none;cursor:pointer}#mini,#share{transition:opacity .22s,visibility 0s}.yumuk #mini,.yumuk #share{opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
 /* the lid: the dish without its map, in the colour of the player, with an arrow on the slice that can be seen */
-#ac{left:.55em;top:.55em;width:12.9em;height:12.9em;border-radius:50%;display:flex;align-items:center;justify-content:flex-end;padding:0 .18em;background:var(--jole);color:#fff;opacity:0;transition:opacity .22s}.yumuk #ac{opacity:1}#ac svg{width:1.25em;height:1.25em;transform:scaleX(1)}.ters #ac{justify-content:flex-start}.ters #ac svg{transform:scaleX(-1)}#ac:focus-visible{opacity:1;background:none;outline:4px solid #fff;outline-offset:-2px}#ac:focus-visible svg{opacity:0}.yumuk #ac:focus-visible{background:var(--jole)}.yumuk #ac:focus-visible svg{opacity:1}.sakin :is(#mini,#share,#ac){transition:none}
+#ac{left:.55em;top:.55em;width:12.9em;height:12.9em;border-radius:50%;display:flex;align-items:center;justify-content:flex-end;padding:0 .18em;background:var(--jole);color:#fff;opacity:0;transition:opacity .22s}/* beside the camera of the phone the arrow stands a little higher */.yumuk #ac{opacity:1;padding-bottom:min(var(--l),3.2em)}#ac svg{width:1.25em;height:1.25em;transform:scaleX(1)}.ters #ac{justify-content:flex-start}.ters #ac svg{transform:scaleX(-1)}#ac:focus-visible{opacity:1;background:none;outline:4px solid #fff;outline-offset:-2px}#ac:focus-visible svg{opacity:0}.yumuk #ac:focus-visible{background:var(--jole)}.yumuk #ac:focus-visible svg{opacity:1}.sakin :is(#mini,#share,#ac){transition:none}
 
 #msg{text-wrap:balance;position:absolute;left:50%;top:calc(var(--t) + 16rem);transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:.5rem 1.15rem;border-radius:1.6rem 1.35rem 1.55rem 1.3rem/1.4rem 1.6rem 1.35rem 1.5rem;background:var(--inci);font-size:1.1rem;font-weight:600;text-align:center;opacity:0;transition:opacity .25s}
 #msg.on{opacity:1}
@@ -145,11 +149,15 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0;list-style:none}h1,h2,h3,b{font-weight:700}h
 #ara{position:fixed;inset:0;z-index:6;overflow:hidden;background:linear-gradient(#1b0a2e99,#1b0a2e4d 45%)}
 .levha{position:absolute;left:0;right:0;bottom:0;padding:5.2rem calc(var(--r) + 1.3rem) calc(var(--b) + 1.8rem) calc(var(--l) + 1.3rem);text-align:center;animation:levha .36s cubic-bezier(.2,.85,.3,1)}@keyframes levha{from{transform:translateY(110%)}}
 .levha>.kap{--s:8.6rem;--rim:9px;--golge:#1b0a2e40;position:absolute;left:50%;top:-4.6rem;transform:translateX(-50%)}
-body:has(#ara:not([hidden])) #evo{visibility:hidden}
+body:has(:is(#ara,#bakis):not([hidden])) #evo{visibility:hidden}
 /* the swarm moves up with it, so that it stays in sight */
 body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transform .36s cubic-bezier(.2,.85,.3,1)}
 #ara .icerik{display:grid;gap:.6rem;width:min(100%,24rem);margin:0 auto}
-#araT{font-size:2rem}#araM{font-size:1.1rem;color:var(--soluk)}.secim{display:grid;gap:.55rem;margin:.7rem 0 .5rem}.secim .satir{min-height:3.7rem}.secim svg{width:1.6rem;height:1.6rem}
+#araT{font-size:2rem}#araM{font-size:1.1rem;color:var(--soluk)}.secim{display:grid;gap:.55rem;margin:.7rem 0 .5rem}.secim .satir{min-height:3.5rem}.secim svg{width:1.6rem;height:1.6rem}
+/* four things to switch on and off: filled with the liquid of the germ means on, pale with a crossed picture off */
+.kutular{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}.kutu{display:flex;align-items:center;gap:.6rem;min-height:3.1rem;padding:.3rem .8rem;border-radius:1.5rem 1.25rem 1.4rem 1.2rem/1.3rem 1.5rem 1.2rem 1.45rem;background:var(--sulu);color:var(--soluk);font-weight:700;font-size:1.04rem;line-height:1.1;text-align:start;transition:scale .2s}.kutu:nth-child(even){border-radius:1.2rem 1.5rem 1.25rem 1.45rem/1.5rem 1.2rem 1.45rem 1.25rem}.kutu>svg{flex:none}.kutu:active{scale:.97 .94}.kutu[aria-checked=true]{background:linear-gradient(#ffffff80,#ffffff80) 50% .22rem/calc(100% - 2rem) .13rem no-repeat,linear-gradient(var(--zemin) 60%,var(--bos));box-shadow:inset 0 0 0 2px var(--d0);color:var(--d0)}
+/* the size of the map, here and in the settings */
+.boy{padding-right:.5rem}.boy>svg{flex:none;width:1.6rem;height:1.6rem}.boy b{min-width:3.1rem;text-align:center;font-variant-numeric:tabular-nums}.boy .yuv{flex:none;width:max(2.6rem,40px);height:max(2.6rem,40px);box-shadow:none}.boy .yuv:disabled{opacity:.4}.boy .yuv svg{width:1.35rem;height:1.35rem}.boy{gap:.5rem}.box .boy>svg{display:none}
 .kapali,[aria-checked=false]>svg .acik{display:none}[aria-checked=false]>svg .kapali{display:block}
 
 /* ---------- the end of a round: the painted world in the dish, the ranking on the sheet ---------- */
@@ -205,7 +213,11 @@ body:has(#ara:not([hidden])) #cv{transform:translateY(-11vh);transition:transfor
   #bakis{grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;width:min(100% - 24px - var(--l) - var(--r),47rem);padding:.6rem .8rem .8rem 1.2rem;bottom:calc(10px + var(--b))}#bakis h2{max-width:5rem;text-align:start}#acilar svg{width:auto;height:2.9rem}#acilar button{padding:.45rem .2rem .4rem}#bakis .go{width:auto;padding:0 1.5rem}
   .sf>.kagit{padding-top:calc(var(--t) + .5rem);padding-bottom:calc(var(--b) + .5rem)}
   #endT{font-size:1.65rem}#endS{margin:0}#endO{margin:.25rem auto 0}#endO li{min-height:1.8rem;font-size:1rem}#rank{margin:.2rem auto .4rem}#rank li{--h:1.5rem;font-size:.98rem}#rank .me{height:1.75rem}.ayak{display:flex;align-items:center;gap:.5rem}#end .go{min-height:2.8rem;font-size:1.3rem;flex:1;width:auto}#end #katla{flex:none;width:100%}#end .duz{margin:0;flex:none}
-  .levha{padding:1.1rem calc(var(--r) + 1.5rem) calc(var(--b) + 1.2rem) calc(var(--l) + 13rem)}.levha>.kap{left:calc(var(--l) + 2.6rem);top:-1.6rem;transform:none}body:has(#ara:not([hidden])) #cv{transform:translateY(-16vh)}#ara .icerik{grid-template-columns:1fr 1.15fr;align-items:center;gap:.4rem 1.3rem;width:min(100%,46rem)}.unvan{align-self:end}.secim{grid-area:1/2/3/3;margin:0}.secim .satir{min-height:3.3rem}#devam{align-self:start;min-height:3.3rem;font-size:1.35rem}
-  body:has(#evo:not([hidden])) #msg{opacity:0}.net #cards span{display:none}#say{top:80%;font-size:6rem}#msg{top:auto;bottom:calc(var(--b) + 26px);max-width:calc(100% - 26rem)}#evo{bottom:calc(var(--b) + 14px);left:9.6rem;right:12.3rem}#evo h2{font-size:1.2rem}#duzen{left:56%}
+  .levha{padding:1rem calc(var(--r) + 1.4rem) calc(max(var(--b),.5rem) + .8rem) calc(var(--l) + 1.4rem)}.levha>.kap{--s:3.5rem;--rim:5px;left:max(var(--l) + 1.4rem,50% - 23rem);top:.9rem;transform:none}body:has(#ara:not([hidden])) #cv{transform:translateY(-16vh)}
+  #ara .icerik{grid-template:"u k" auto "c a" auto "d b" auto/minmax(0,1fr) minmax(0,1.75fr);align-items:stretch;gap:.45rem 1.2rem;width:min(100%,46rem)}.unvan{grid-area:u;align-self:center;padding-left:4.3rem;text-align:start}#araT{font-size:1.45rem;line-height:1.1}#araM{font-size:.94rem;line-height:1.15}.secim{display:contents}.secim .satir{min-height:3rem;padding-block:.2rem}.kutular{grid-area:k;grid-template-columns:repeat(4,1fr);gap:.45rem}.kutu{flex-direction:column;justify-content:center;gap:.15rem;min-height:3.7rem;padding:.3rem .2rem;font-size:.88rem;text-align:center;white-space:nowrap}#araK{grid-area:a}.icerik .boy{grid-area:b}#cik{grid-area:c;padding-inline:.8rem;gap:.5rem;font-size:1rem}#cik small{font-size:.84rem}#devam{grid-area:d;min-height:3rem;font-size:1.3rem}
+  body:has(#evo:not([hidden])) #msg{opacity:0}.net #cards span{display:none}#say{top:80%;font-size:6rem}#msg{top:auto;bottom:calc(var(--b) + 26px);max-width:calc(100% - 24rem - var(--l) - var(--r))}#evo{bottom:calc(var(--b) + 14px);left:calc(max(8px,var(--l) - 8px) + 8.2rem);right:calc(max(8px,var(--r) - 8px) + 10.7rem)}#pad{font-size:calc(.84rem*var(--k,1))}#power,#split{font-size:calc(.86rem*var(--k,1))}#power span{font-size:.94em}#power.long span{font-size:.86em}#split{right:6.7rem;bottom:.25rem}#split span{font-size:1em}#evo h2{font-size:1.2rem}#duzen{left:56%}
 }
-@media(orientation:landscape) and (max-width:600px){#araT{font-size:1.75rem}}
+@media(orientation:landscape) and (max-width:620px){#araT{font-size:1.15rem}#araM{font-size:.84rem}.unvan{padding-left:3.5rem}.levha>.kap{--s:2.9rem;top:1.1rem}#cik>svg{display:none}#cik{text-align:center}.kutu{font-size:.74rem;padding-inline:0}}
+/* the pause on a low or narrow upright phone: a smaller dish, lower rows */
+@media(orientation:portrait) and (max-height:700px){.levha{padding-top:3.2rem;padding-bottom:calc(var(--b) + 1.4rem)}.levha>.kap{--s:6rem;--rim:7px;top:-3.4rem}#araT{font-size:1.6rem}#ara .icerik{gap:.4rem}.secim{gap:.45rem;margin:.3rem 0}.kutular{gap:.45rem}.secim .satir{min-height:3.1rem}.kutu{min-height:2.9rem}}
+@media(max-width:350px){.icerik .boy>svg{display:none}.boy{padding-left:.9rem}.boy b{min-width:2.8rem}.kutu{font-size:.96rem;gap:.45rem;padding-inline:.6rem;white-space:nowrap}}

@@ -18,17 +18,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="icon" type="image/svg+xml" href="resim/simge.svg">
 <link rel="stylesheet" href="yazi.css?v=101bee6591">
-<link rel="stylesheet" href="stil.css?v=599313a6c5">
-<link rel="stylesheet" href="lobi.css?v=824fbe9518">
+<link rel="stylesheet" href="stil.css?v=466c4dbaf5">
+<link rel="stylesheet" href="lobi.css?v=e3e7129e59">
 </head>
 <body>
 <section id="intro" hidden aria-label="Giriş filmi">
   <video id="film" playsinline disablepictureinpicture preload="auto" aria-hidden="true"></video>
   <svg id="introT" viewBox="0 0 1091 631" aria-hidden="true"><use href="#i-logo"/></svg>
   <button id="introS" class="yuv snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.500 9.500v5H7l4.500 4v-13l-4.500 4z"/><path class="wave" d="M15 9a4.200 4.200 0 0 1 0 6M17.700 6.300a8 8 0 0 1 0 11.400"/><path class="mute" d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
+  <button id="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.500v13l10.500-6.500z"/></svg>Filmi oynat</button>
   <button id="skip">Geç<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button>
 </section>
-<script src="giris.js?v=b88691987a"></script>
+<script src="giris.js?v=4ae0843e69"></script>
 
 <canvas id="cv" aria-label="Oyun alanı"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -164,8 +165,12 @@
   <div class="icerik">
     <div class="unvan"><h2 id="araT">Duraklatıldı</h2><p id="araM"></p></div>
     <div class="secim">
-      <button class="satir" role="switch" data-set="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.500h4l5.500-4.700v14.400L7 14.500H3z"/><path class="acik" d="M15.800 9.200a4 4 0 0 1 0 5.600M18.400 6.600a7.700 7.700 0 0 1 0 10.800"/><path class="kapali" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ses</span><i class="anahtar"></i></button>
-      <button class="satir" role="switch" data-set="muzik"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.600" fill="currentColor"/><circle cx="16.500" cy="15.500" r="2.600" fill="currentColor"/><path class="kapali" d="M3.500 3.500l17 17"/></svg><span>Müzik</span><i class="anahtar"></i></button>
+      <div class="kutular"><button class="kutu" role="switch" data-set="ses"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9.500h4l5.500-4.700v14.400L7 14.500H3z"/><path class="acik" d="M15.800 9.200a4 4 0 0 1 0 5.600M18.400 6.600a7.700 7.700 0 0 1 0 10.800"/><path class="kapali" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Ses</span></button>
+        <button class="kutu" role="switch" data-set="muzik"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.600" fill="currentColor"/><circle cx="16.500" cy="15.500" r="2.600" fill="currentColor"/><path class="kapali" d="M3.500 3.500l17 17"/></svg><span>Müzik</span></button>
+        <button class="kutu" role="switch" data-set="titresim"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M9.500 4.500h5a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500h-5A1.500 1.500 0 0 1 8 18V6a1.500 1.500 0 0 1 1.500-1.500z"/><path class="acik" d="M4.800 9v6M19.200 9v6M1.800 10.800v2.400M22.200 10.800v2.400"/><path class="kapali" d="M3.500 3.500l17 17"/></svg><span>Titreşim</span></button>
+        <button class="kutu" role="switch" data-set="sade"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3.500c3.400 4.200 5.800 7 5.800 10.400a5.800 5.800 0 0 1-11.600 0C6.200 10.500 8.600 7.700 12 3.500z"/><path class="acik" d="M9.500 14h5"/></svg><span>Sade görüntü</span></button></div>
+      <button class="satir" id="araK"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.800 12S6.500 6 12 6s9.200 6 9.200 6-3.700 6-9.200 6-9.200-6-9.200-6z"/><circle cx="12" cy="12" r="2.600" fill="currentColor"/></svg><span>Kamera açısı<small id="araA"></small></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button>
+      <div class="satir boy" role="group" aria-label="Harita boyu"><svg aria-hidden="true"><use href="#i-harita"/></svg></div>
       <button class="satir" id="cik"><svg aria-hidden="true"><use href="#i-ev"/></svg><span>Ana ekrana dön<small>Bu tur yarıda kalır.</small></span><svg aria-hidden="true"><use href="#i-ileri"/></svg></button>
     </div>
     <button id="devam" class="go">Devam et</button>
@@ -203,7 +208,7 @@
 <script src="sise.js?v=7df03f91ea"></script>
 <script src="guc.js?v=3e9feda900"></script>
 <script src="damar.js?v=bcde95026e"></script>
-<script src="ana.js?v=976f39d09a"></script>
+<script src="ana.js?v=c9945071ef"></script>
 <script src="ilerleme.js?v=7c471de73f"></script>
 <script src="kasa.js?v=4bda557eff"></script>
 <script src="premium.js?v=44840eddf6"></script>
@@ -211,19 +216,19 @@
 <script src="can.js?v=ee965fd523"></script>
 <script src="lab.js?v=89c11eeefe"></script>
 <script src="rutbe.js?v=797dc3f8f3"></script>
-<script src="etkin.js?v=2bcada38eb"></script>
+<script src="etkin.js?v=6132f87a93"></script>
 <script src="ilk.js?v=815b609183"></script>
 <script src="raflar.js?v=2bf6282341"></script>
 <script src="sezon.js?v=84cb476061"></script>
 <script src="ay.js?v=f7f6db4e37"></script>
 <script src="sekmeler.js?v=c1a8ec144d"></script>
-<script src="canli.js?v=2ef54a896a"></script>
+<script src="canli.js?v=00ba93cd56"></script>
 <script src="arkadas.js?v=36c4269951"></script>
-<script src="tuslar.js?v=06a58031bb"></script>
+<script src="tuslar.js?v=b83be69a98"></script>
 <script src="sonuc.js?v=d30ff4012f"></script>
 <script src="kopru.js?v=eedb5e8949"></script>
 <script src="muzik.js?v=b169748862"></script>
-<script src="oyun.js?v=1e0950bbac"></script>
+<script src="oyun.js?v=bbda3fd33d"></script>
 <script src="hesap-baglan.js?v=da148717ae"></script>
 <script src="canli-baglan.js?v=24e75abaa8"></script>
 <script src="reklam-baglan.js?v=944c6e8485"></script>
