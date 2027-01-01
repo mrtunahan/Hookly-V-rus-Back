@@ -18,8 +18,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="icon" type="image/svg+xml" href="resim/simge.svg">
 <link rel="stylesheet" href="yazi.css?v=101bee6591">
-<link rel="stylesheet" href="stil.css?v=466c4dbaf5">
-<link rel="stylesheet" href="lobi.css?v=e3e7129e59">
+<link rel="stylesheet" href="stil.css?v=450eefe2bf">
+<link rel="stylesheet" href="lobi.css?v=251071e9f4">
 </head>
 <body>
 <section id="intro" hidden aria-label="Giriş filmi">
@@ -82,7 +82,7 @@
   <div id="alan">
     <div id="petri">
       <canvas id="tabak" aria-hidden="true"></canvas>
-      <div id="halka"><canvas id="mini" role="img" aria-label="Dünya haritası"></canvas><canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas><button id="ac" aria-expanded="true" aria-label="Haritayı kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M9 4.500l7.500 7.500-7.500 7.500"/></svg></button></div>
+      <div id="halka"><canvas id="mini" role="img" aria-label="Dünya haritası"></canvas><canvas id="share" role="img" aria-label="Yarış: sürüler birinciden sona"></canvas><button id="ac" aria-expanded="true" aria-label="Haritayı kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.6" d="M9 4.500l7.500 7.500-7.500 7.500"/></svg></button><svg class="ay_" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.800 14.600A8.600 8.600 0 0 1 9.400 4.200a8.600 8.600 0 1 0 10.400 10.400z"/></svg></div>
       <div id="saat"><svg viewBox="0 0 88 88" aria-hidden="true"><clipPath id="kabi"><circle cx="44" cy="44" r="39"/></clipPath><circle class="govde" cx="44" cy="44" r="39"/><path id="seviye" clip-path="url(#kabi)"/></svg><b id="clock">3:00</b></div>
       <p id="sira"><b><svg aria-hidden="true"><use href="#i-kupa"/></svg><span id="yer">1.</span></b><span id="mine">%0</span></p>
       <p id="evrim" role="img" aria-label="Evrim sayın ve sonrakine kalan"><i></i><b id="kac">0</b></p>
@@ -90,6 +90,7 @@
     <button id="dur" aria-label="Duraklat"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4.200" d="M8.200 5.500v13M15.800 5.500v13"/></svg></button>
     <div id="pad" role="img" aria-label="Yön kolu"></div>
   <button id="split" aria-label="Sürüyü böl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.500" cy="16.500" r="4"/><circle cx="17.500" cy="7.500" r="4"/><path d="M13.500 16.500h6M17 14l2.500 2.500L17 19M10.500 7.500h-6M7 5L4.500 7.500 7 10"/></svg><span>Böl</span></button>
+  <button id="fisek" hidden aria-label="İşaret fişeğini at"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 3c-4.600-.2-7.900 1.300-10.300 4.700L8 11.600l4.400 4.400 3.900-2.700C19.700 10.900 21.200 7.600 21 3z"/><path fill="currentColor" d="M9.200 9.400l-3.900.4-1.800 2.900 4 .4M14.600 14.800l-.4 3.900-2.900 1.800-.4-4"/><path d="M7.400 16.600l-4 4"/></svg><span>İşaret fişeği</span><b id="fisekN"></b></button>
   <button id="power"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span></span></button>
   </div>
   <b id="say" aria-hidden="true"></b>
@@ -151,6 +152,7 @@
     <div class="ad" aria-live="polite"><h3 id="kurA"></h3><p id="kural"></p></div>
     <div class="haritalar" role="radiogroup" aria-label="Harita"></div>
     <div id="kipler" role="radiogroup" aria-label="Mod"></div>
+    <div class="iki" id="alt" role="radiogroup" aria-label="Uyanış Turu’nun türü"><button role="radio" data-i="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.300" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>Aydınlık</button><button role="radio" data-i="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.800 14.600A8.600 8.600 0 0 1 9.400 4.200a8.600 8.600 0 1 0 10.400 10.400z"/></svg>Karanlık Mod</button></div>
     <div class="sinir"><div class="iki" id="olcut" role="radiogroup" aria-label="Tur ne zaman biter"><button role="radio" data-i="0">Süre</button><button role="radio" data-i="1">Hedef</button></div><div id="tup" role="radiogroup"><button role="radio" data-i="0"></button><button role="radio" data-i="1"></button><button role="radio" data-i="2"></button><button role="radio" data-i="3"></button></div></div>
     <p id="olcutS"></p>
     <button class="go salgin" id="basla"><img class="sen" width="512" height="512" alt="" draggable="false"><span class="ne"></span></button>
@@ -193,12 +195,12 @@
 
 <p id="nogl" hidden>Bu cihazın tarayıcısı oyunun çizim motorunu (WebGL 2) açamadı. Güncel bir tarayıcıyla dene.</p>
 
-<script src="veri.js?v=bfa269ee53"></script>
-<script src="dunya.js?v=b74098b77b"></script>
-<script src="tel.js?v=fcf7663fcc"></script>
+<script src="veri.js?v=fcc04cf424"></script>
+<script src="dunya.js?v=8fe8d65bff"></script>
+<script src="tel.js?v=045ff9491e"></script>
 <script src="sanat.js?v=1ae118f58a"></script>
 <script src="desen.js?v=639677d385"></script>
-<script src="cizim.js?v=b749b10690"></script>
+<script src="cizim.js?v=1a7e112ed8"></script>
 <script src="gosterge.js?v=7c716b2c77"></script>
 <script src="sivi.js?v=985770f856"></script>
 <script src="jole.js?v=05b5b88fd4"></script>
@@ -208,7 +210,7 @@
 <script src="sise.js?v=7df03f91ea"></script>
 <script src="guc.js?v=3e9feda900"></script>
 <script src="damar.js?v=bcde95026e"></script>
-<script src="ana.js?v=c9945071ef"></script>
+<script src="ana.js?v=823fa367ab"></script>
 <script src="ilerleme.js?v=7c471de73f"></script>
 <script src="kasa.js?v=4bda557eff"></script>
 <script src="premium.js?v=44840eddf6"></script>
@@ -222,13 +224,13 @@
 <script src="sezon.js?v=84cb476061"></script>
 <script src="ay.js?v=f7f6db4e37"></script>
 <script src="sekmeler.js?v=c1a8ec144d"></script>
-<script src="canli.js?v=00ba93cd56"></script>
+<script src="canli.js?v=8b10c5a585"></script>
 <script src="arkadas.js?v=36c4269951"></script>
-<script src="tuslar.js?v=b83be69a98"></script>
+<script src="tuslar.js?v=2bb9de73ef"></script>
 <script src="sonuc.js?v=d30ff4012f"></script>
 <script src="kopru.js?v=eedb5e8949"></script>
 <script src="muzik.js?v=b169748862"></script>
-<script src="oyun.js?v=bbda3fd33d"></script>
+<script src="oyun.js?v=842da5bf31"></script>
 <script src="hesap-baglan.js?v=da148717ae"></script>
 <script src="canli-baglan.js?v=24e75abaa8"></script>
 <script src="reklam-baglan.js?v=944c6e8485"></script>

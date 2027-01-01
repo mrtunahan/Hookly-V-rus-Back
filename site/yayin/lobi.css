@@ -82,6 +82,9 @@
 .yuz_{position:absolute;inset:0;filter:saturate(calc(.12 + var(--u)*.88));opacity:calc(.4 + var(--u)*.6);background:var(--yol)}.yuz_ .face{position:absolute}.iki_{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M51 0C57 12 45 26 50 40S56 70 50 84 50 96 52 100H48C46 96 45 92 46 84S52 54 46 40 53 12 47 0z' fill='%23fff'/%3E%3C/svg%3E") 0 0/100% 100%,linear-gradient(90deg,var(--zemin) 50%,var(--k) 50%)}
 .hayat_{background:radial-gradient(circle,#fff 0 56%,var(--d0) 57% 60%,#ffc2c9 61%)}.hayat_ .face:nth-of-type(n+4){filter:grayscale(1);opacity:.6}
 #kur.kalmaca #olcut{display:none}#kur.kalmaca .sinir{grid-template-columns:1fr}
+/* the two kinds of the first mode, right under its dish; in the dark the dish shows only what a lantern shows */
+#alt{width:100%;margin:0 auto}#alt button{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.5rem;font-size:1rem;white-space:nowrap}#alt svg{flex:none;width:1.25em;height:1.25em}#alt [aria-checked=true]{background-image:none}
+.gece #kipler [data-i="0"] .yuz_{background:radial-gradient(circle,#fff3cf 0 24%,var(--zemin) 40%,#150c2b 54%)}.gece #kipler [data-i="0"] .face:nth-of-type(n+2){opacity:.12}
 #olcut{grid-area:auto;width:100%;margin:0 auto}#olcut [aria-checked=true]{background-image:none}
 .sinir{display:grid;grid-template-columns:1fr 1.3fr;gap:.6rem;align-items:stretch}#olcut button{min-height:2.5rem;font-size:1rem}
 /* how long, or how far: a measuring tube that fills up to the chosen line */
@@ -90,7 +93,7 @@
 .haritalar .uyur .canli_{display:none}.rozet{position:absolute;right:-.5rem;bottom:-.3rem;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 2.6px var(--d0);color:var(--d0)}.rozet .isaret{width:82%;height:82%}.uykuda #kurP{filter:grayscale(.84) brightness(1.2) contrast(.7)}
 #kural .acilir{display:inline-flex;align-items:center;gap:.3rem;color:var(--d0);font-weight:700}#kural .isaret{width:1.7rem;height:1.7rem}
 .salgin:disabled{--v0:#847d99!important;--v1:#cfcbdc!important;--v2:#dedae8!important;--v3:#eeebf4!important;color:#6f6885}.salgin:disabled .sen{filter:grayscale(1) brightness(1.15);opacity:.62}
-#olcutS{color:var(--soluk);font-size:.96rem;text-align:center;text-wrap:balance}#kur.duello :is(#kipler,.sinir,#olcutS){display:none}
+#olcutS{color:var(--soluk);font-size:.96rem;text-align:center;text-wrap:balance}#kur.duello :is(#kipler,#alt,.sinir,#olcutS){display:none}
 
 /* pages */
 @media(max-aspect-ratio:1/1){#sayfa{grid-template:"t" auto "k" minmax(0,1fr)/minmax(0,1fr)}#sayfa.tam{grid-template:"t" auto "s" minmax(0,1fr) "k" auto/minmax(0,1fr)}#sayfa:not(.tam)>.kagit{padding-top:var(--sis)}}
@@ -290,9 +293,12 @@
 @media(orientation:landscape) and (max-width:680px){.rutbem{gap:.4rem .55rem;padding-inline:.4rem}.rutbem .kupam{font-size:.96rem;gap:.25rem}.rutbem .kupam b{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){.zip>.kar,.box,.mujde.acik>*,.yeni .tabak,.yeni .soz>*{animation:none}#vitrin button{transition:none}}
 /* mode and map on a screen on its side: the world on the left, the rest beside it */
+/* low phones held upright: smaller dishes, so that the row of the dark finds its place */
+@media(max-aspect-ratio:1/1) and (max-height:700px){#kur{--kap:clamp(3.7rem,11.5vh,5rem);--kip:clamp(2.6rem,7.6vh,3.4rem)}}@media(max-aspect-ratio:1/1) and (max-height:600px){#kur.sf{grid-template-rows:minmax(4.5rem,1fr) auto}}
 @media(min-aspect-ratio:1/1){#kur{--kap:clamp(3.9rem,19vh,9rem);--kip:clamp(2.9rem,12.5vh,5.6rem)}#kur.sf{grid-template:"s k" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.62fr)}#kur .sahne{padding:0}#kurP{inset:0 -4rem 0 0}#kurX{top:calc(var(--t) + (var(--ust) - var(--t) - 2.9rem)/2)}
 #kur>.kagit{justify-content:center;gap:clamp(.2rem,1.6vh,1rem);padding:calc(var(--t) + .5rem) calc(var(--r) + 1.4rem) calc(var(--b) + .5rem) 2.6rem}#kur>.kagit>*{max-width:34rem}#kur .ad{width:100%;min-height:0;padding-right:3.2rem}#kur>.kagit>.haritalar{width:auto;max-width:none;margin-inline:-3.5rem calc(var(--r)*-1 - 1.4rem)}#kur>.kagit>.salgin{align-self:center;max-width:32.7rem}#kural{min-height:0}}
 @media(orientation:landscape) and (max-height:559px){#kurA{font-size:1.35rem;line-height:1.1}#kural{margin-top:0;font-size:.95rem;line-height:1.15}#kur .salgin{min-height:3.3rem!important;margin-block:.7rem .55rem!important;font-size:1.45rem;padding-left:4.4rem}#kur .salgin>.sen{width:4.5rem}#olcutS{display:none}#kipler button,#olcut button,#tup button{min-height:40px}}
+@media(orientation:landscape) and (max-height:440px){#kur{--kap:3.5rem;--kip:2.7rem}#kur>.kagit{gap:.3rem}}
 @media(orientation:landscape) and (max-height:380px){#kur{--kap:3.4rem;--kip:2.7rem}#kur>.kagit{gap:.1rem;padding-block:calc(var(--t) + .3rem) calc(var(--b) + .35rem)}#kurA{font-size:1.2rem}#kural{font-size:.86rem;line-height:1.1}#kur .salgin{min-height:2.9rem!important;margin-block:.6rem .5rem!important}}
 /* the account (hesap.js): one picture, one sentence, two buttons in the colours Google and Apple ask for */
 .gir{display:grid;justify-items:center;gap:.7rem;text-align:center}.gir .res{display:block;width:min(13.5rem,34vh);height:auto;stroke:none;overflow:visible}.gir .soz_{font-weight:600;font-size:1.2rem;line-height:1.3;color:var(--d0);max-width:19rem;text-wrap:balance}.gir .yazi{margin:0;text-wrap:balance}.gir .go{margin:.3rem 0 .1rem}

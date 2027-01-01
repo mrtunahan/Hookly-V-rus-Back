@@ -137,10 +137,12 @@ const adim = ad => { const t = String(ad ?? '').normalize('NFC').replace(/[^\p{L
   return t.replace(/\D/g, '').length > 5 || /www|\.(com|net|org|tr)\b/.test(low) || KABA.some(w => word.includes(w)) || plain.split(/[^a-z]+/).some(w => KISA.includes(w)) || KISA.includes(word) ? '' : t; };
 const takma = t => { const [a, b, n] = Array.isArray(t) ? t : []; return TAKMA[0][a] && TAKMA[1][b] && n >= 10 && n < 100 && n % 1 === 0 ? `${TAKMA[0][a]} ${TAKMA[1][b]} ${n}` : ''; }, takmaSec = () => [Math.random() * TAKMA[0].length | 0, Math.random() * TAKMA[1].length | 0, 10 + (Math.random() * 90 | 0)];
 
-/* ---------- modes: alone against seven, three against three, or survival. A round runs for a time, or until somebody owns a share of the world; survival knows only the time, and ends earlier when one swarm is left ---------- */
-const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }, { id:'kal', name:'Hayatta Kal', text:'Yutulan oyundan çıkar, harita her dakika küçülür.', goals:[] }], TIMES = [180, 300, 600, 900];
+/* ---------- modes: alone against seven, three against three, survival, or alone in the dark, which stands under the first one (ust). A round runs for a time, or until somebody owns a share of the world; survival knows only the time, and ends earlier when one swarm is left ---------- */
+const MODES = [{ id:'tek', name:'Uyanış Turu', text:'Sekiz sürü, herkes kendi başına.', goals:[15, 20, 25] }, { id:'uclu', name:'3v3', text:'İki takım, üçer sürü. Toprağınız ortak.', goals:[45, 50, 60] }, { id:'kal', name:'Hayatta Kal', text:'Yutulan oyundan çıkar, harita her dakika küçülür.', goals:[] }, { id:'kara', ust:0, name:'Karanlık Mod', text:'Yalnız fenerinin aydınlattığı yeri görürsün.', goals:[15, 20, 25] }], TIMES = [180, 300, 600, 900];
 // survival: every so many seconds the world shrinks to this part of its size, all round and in its own shape; how long that takes, and how long before it is announced. koru: at the start nobody can be swallowed for so many seconds
 const KAL = { her:60, oran:.9, sure:8, haber:10, koru:15 };
+// the dark: how far every lantern shines, the same for everybody and all round long; once in every minute (her), the first time at ilk, a signal flare lies somewhere for kal seconds; the light of a flare that was fired lasts isik seconds, for the one who fired it
+const KARA = { fener:270, her:60, ilk:15, kal:50, isik:5 };
 const LOOT = { chance:.35, when:[30, 130], stay:30, worth:5 }; // the rare gem, one at most in every three minutes of a round: how often there is one, when it appears, how long it lies there, what it is worth
 
 /* ---------- what lasts from round to round (ilerleme.js keeps it) ---------- */
