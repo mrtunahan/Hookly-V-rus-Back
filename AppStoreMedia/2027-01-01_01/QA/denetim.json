@@ -1,0 +1,185 @@
+[
+ {
+  "file": "Upload/tr/Header-and-Search-Results/header.png",
+  "ok": true,
+  "failed": [],
+  "px": "3840×1646",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 8.6
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/search-results.png",
+  "ok": true,
+  "failed": [],
+  "px": "3840×2560",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 12.9
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/universal.png",
+  "ok": true,
+  "failed": [],
+  "px": "5244×2950",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 21
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/header.mp4",
+  "ok": true,
+  "failed": [],
+  "px": "3840×1646",
+  "sn": 8,
+  "fps": 30,
+  "codec": "H.264 High 5.1",
+  "mbps": 29,
+  "ses": "AAC 48000 Hz, 2 kanal",
+  "mb": 29
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/header.mp4 (döngü)",
+  "ok": true,
+  "seam": 10.0643,
+  "top": 11.609824999999999
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/search-results.mp4",
+  "ok": true,
+  "failed": [],
+  "px": "1920×1280",
+  "sn": 8,
+  "fps": 30,
+  "codec": "H.264 High 5",
+  "mbps": 14.4,
+  "ses": "AAC 48000 Hz, 2 kanal",
+  "mb": 14.4
+ },
+ {
+  "file": "Upload/tr/Header-and-Search-Results/search-results.mp4 (döngü)",
+  "ok": true,
+  "seam": 10.4419,
+  "top": 12.775579999999998
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/01.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 3.1
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/02.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 3.4
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/03.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 3.3
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/04.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.9
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/05.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.2
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/06.png",
+  "ok": true,
+  "failed": [],
+  "px": "1320×2868",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 0.8
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/01.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.6
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/02.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.8
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/03.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.7
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/04.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 2.2
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/05.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 1.7
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-orta/06.png",
+  "ok": true,
+  "failed": [],
+  "px": "1206×2622",
+  "renk": "sRGB",
+  "png": "RGB, alfa yok",
+  "mb": 0.7
+ },
+ {
+  "file": "Aday/tr/App-Previews-and-Screenshots/iPhone-Dynamic-Island-buyuk/app-preview.mp4",
+  "ok": true,
+  "failed": [],
+  "px": "886×1920",
+  "sn": 20,
+  "fps": 30,
+  "codec": "H.264 High 4",
+  "mbps": 11,
+  "ses": "AAC 48000 Hz, 2 kanal",
+  "mb": 27.5
+ }
+]
