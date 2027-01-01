@@ -25,8 +25,8 @@ setInterval(() => { if (now === 'oyun' && run && !run.lost && !document.hidden){
 
 const HEAR = {
   oda(m){ now = 'bekle'; room = m; wrong = ''; end = m.kip === 'hizli' ? performance.now() + m.kalan : 0; typed = ''; show(); if (m.kip === 'oda' && m.sahip === m.ben) Dost.roomed(); },
-  basla(m){ const W = Tel.uzak(MAPS[m.harita], { yer:m.yer, kim:m.kim, duo:m.mod === 1, kal:m.mod === 2, sure:m.sure, hedef:m.hedef, shown:Home.game.shown(), desen:Prog.drawn(Prog.s.desen) }), r = run = { W, jeton:m.jeton, kod:m.kod, kip:m.kip, ev:!!room && room.sahip === room.ben, go:false, lost:0 }; now = 'oyun'; room = null; end = 0; W.choice = null; W.gec = m.gec | 0; // gec: the round is running already, for so many seconds
-    W.split = t => { const ok = !!t.main && !t.sats.length && t.main.n >= 16; if (ok) sign(3); return ok; }; W.power = t => { if (!t.main || W.time < t.cd || t.ring || t.main.zip > W.time || t.main.rew > W.time || SPIRITS[t.spirit].id === 'kaplumbaga' && t.main.n < 18) return false; sign(2); return true; }; Home.game.live(W, m.kip === 'oda' ? 'oda' : 'canli', () => { if (run === r) say({ t:'hazir' }); }); },
+  basla(m){ const W = Tel.uzak(MAPS[m.harita], { yer:m.yer, kim:m.kim, duo:m.mod === 1, kal:m.mod === 2, dark:m.mod === 3, sure:m.sure, hedef:m.hedef, shown:Home.game.shown(), desen:Prog.drawn(Prog.s.desen) }), r = run = { W, jeton:m.jeton, kod:m.kod, kip:m.kip, ev:!!room && room.sahip === room.ben, go:false, lost:0 }; now = 'oyun'; room = null; end = 0; W.choice = null; W.gec = m.gec | 0; // gec: the round is running already, for so many seconds
+    W.split = t => { const ok = !!t.main && !t.sats.length && t.main.n >= 16; if (ok) sign(3); return ok; }; W.power = t => { if (!t.main || W.time < t.cd || t.ring || t.main.zip > W.time || t.main.rew > W.time || SPIRITS[t.spirit].id === 'kaplumbaga' && t.main.n < 18) return false; sign(2); return true; }; W.flare = t => { const ok = !!t.main && t.fisek > 0 && !(t.isik > W.time); if (ok) sign(6); return ok; }; Home.game.live(W, m.kip === 'oda' ? 'oda' : 'canli', () => { if (run === r) say({ t:'hazir' }); }); },
   gir(){ run.go = true; Home.game.enter(); }, girdi(m){ Home.game.came(run.W, run.W.sit(m.k, m.y)); },
   say(m){ run.go = true; Home.game.count(m.ms / 1e3 - lag); }, dunya(m){ run.W.news(m); }, olay(m){ run.W.news(m); }, dondu(){ run.lost = 0; run.tried = false; Home.game.note(''); if (!run.go) say({ t:'hazir' }); }, evrim(m){ run.W.choice = m.ids; Home.game.offer(m.ids); },
   bitti(){ const r = run; run = null; now = ''; hang(); past = { kod:r.kod, ev:r.ev && r.jeton }; r.W.over = true; r.W.left = 0; Home.game.ended(); },
@@ -38,7 +38,7 @@ let past = null; // the room of the round before
 function enter(first){ Pages.side(first.ne === 'hizli' ? 1 : 0); wrong = ''; now = 'bagla'; room = null; asked = first.ne; call(first); show(); }
 const alive = () => { const c = Prog.lives(); return c.n > 0 || c.free > 0; };
 function quick(){ if (!alive()) return Can.open(quick); enter({ ne:'hizli' }); }
-const rules = () => { const r = Home.rules(); return { harita:Home.map, mod:r.duo ? 1 : r.kal ? 2 : 0, ...(r.goal ? { hedef:r.goal } : { sure:r.time }) }; };
+const rules = () => { const r = Home.rules(); return { harita:Home.map, mod:r.duo ? 1 : r.kal ? 2 : r.dark ? 3 : 0, ...(r.goal ? { hedef:r.goal } : { sure:r.time }) }; };
 function open(){ if (now === 'bekle' && room.kip === 'oda') return say({ t:'ayar', ayar:rules() }); enter({ ne:'kur', ayar:rules() }); }
 const join = (kod, ev) => { typed = String(kod); kod = String(kod).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (kod.length !== 5){ wrong = 'Oda kodu beş harf ve rakamdır.'; return show(); } enter({ ne:'katil', kod, ev }); };
 function leave(){ if (!now) return; Dost.unroomed(); if (now === 'oyun') say({ t:'cik' }); hang(); now = ''; room = null; run = null; end = 0; wrong = ''; }
