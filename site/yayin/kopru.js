@@ -3,7 +3,7 @@
 'use strict';
 const KIMLIK = {
   reklam:{ android:{ ara:'', odul:'' }, ios:{ ara:'ca-app-pub-7694350832593138/7449889104', odul:'ca-app-pub-7694350832593138/9661119473' } }, // the two ad units of each system: the one after a round and the one that is watched for a reward
-  odeme:{ android:'', ios:'' },                                    // the public keys of RevenueCat
+  odeme:{ android:'', ios:'appl_lpDSCWuoVjKKsIdZYNPWXXAoXzS' }, // the public keys of RevenueCat
   cocuk:true,                                                      // children may play: only ads for families, never personalised. Without children it may be false, the ads stay not personalised
   deneme:false                                                     // true: the ad network sends its test ads, whatever units stand above. tools/uygulama.js does the same with data-reklam="deneme" in every build that is not for the store
 };
