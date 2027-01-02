@@ -41,10 +41,12 @@ function word(){ if (!im) cut(); const c = T % 9, own = c < 3 ? 0 : c < 5 ? soft
   q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, im.wet.width, im.wet.height); units(q); q.fillStyle = blend(C.ad, '#ffffff', .42); blob(q, R + 26); q.fillStyle = C.ad; blob(q, R); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-atop'; q.drawImage(im.sheen, 0, 0); q.globalCompositeOperation = 'destination-in'; q.drawImage(im.mask, 0, 0);
   const w = BW * s, h = BH * s; g.save(); g.translate(at.x + w * .42, at.y + h); g.rotate(tilt.x * .04); g.scale(k * (1 - hop.x * .04), k * (1 + hop.x * .064)); g.translate(-w * .42, -h); for (const p of [im.word, im.wet]) g.drawImage(p, -PAD, -PAD, p.width / D, p.height / D); eyes(); g.restore(); }
 
+// on a phone on its side a small window reaches up to the logo: then it steps back, half a logo says nothing
+const under = () => W > innerHeight && innerHeight < 560 && !$('#perde').hidden;
 // a new colour spreads through the liquid like a germ, from the tab or from the logo
 function draw(){ const t = T - turnAt; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); let sea; if (old && t < .85){ pour(old); const R = soft(cap(t / .85)) * (Math.max(from, W - from) + deep) * 1.15; g.save(); g.beginPath(); for (let i = 0; i <= 72; i++){ const a = i / 72 * TAU, r = R * (1 + .07 * Math.sin(a * 9 + T * 3) + .04 * Math.sin(a * 5 - T * 2)); g.lineTo(from + Math.cos(a) * r, deep + Math.sin(a) * r); } g.clip(); g.clearRect(0, 0, W, H); sea = pour(C); g.restore(); } else { old = null; sea = pour(C); }
   g.fillStyle = '#fff'; g.globalAlpha = .85; for (const p of BODY[4]) if (p[2] * thick > 11){ const x = p[0] * W, r = p[1]; g.beginPath(); g.ellipse(x - r * .3, edge(x, T) - r * .2, r * .24, r * .46, .25, 0, TAU); g.fill(); } g.fillStyle = C.low; for (const d of drops){ g.globalAlpha = 1 - seg(d.y, d.to - 26, d.to); g.beginPath(); g.ellipse(d.x, d.y, 4.6, 6.4, 0, 0, TAU); g.fill(); } g.globalAlpha = 1;
-  if (!home || away || T < came) return; if (T - came > .8) return word(); g.save(); g.clip(sea); word(); g.restore(); } // as long as the liquid is still on its way down, the letters are only where it is already
+  if (!home || away || under() || T < came) return; if (T - came > .8) return word(); g.save(); g.clip(sea); word(); g.restore(); } // as long as the liquid is still on its way down, the letters are only where it is already
 
 /* ---------- clock ---------- */
 const spring = (o, to, k, c, dt) => { o.v += (k * (to - o.x) - c * o.v) * dt; o.x += o.v * dt; }, still = (o, to) => Math.abs(o.x - to) < .3 && Math.abs(o.v) < 2;
@@ -54,12 +56,12 @@ let going = false, last = 0, drawn = 0, touched = 0, shown = '';
 function wake(){ touched = performance.now(); if (going || !C) return; going = true; last = touched; requestAnimationFrame(tick); }
 function tick(t){ const on = seen() && !document.hidden; if (cv.hidden === on) cv.hidden = !on; /* only when it changes: the page's watchers wake up at every mark of it */ if (!on || !place()){ going = false; return; } root.classList.add('akintili');
   const film = $('#intro'), fly = !film.hidden && film.classList.contains('titled'); if (away !== fly){ away = fly; if (!fly){ came = T - .42; old = null; kx = at.x + BW * s * .4; hop.v += 6; } } // the logo of the opening film lands in the liquid
-  if (quiet()){ lv.x = deep; lv.v = tilt.x = tilt.v = hop.x = hop.v = T = 0; blink = 2; look = [.15, .9]; drops = []; came = turnAt = -99; old = null; const k = key + C.top + C.d2 + away; if (k !== shown){ shown = k; draw(); } going = false; return; }
+  if (quiet()){ lv.x = deep; lv.v = tilt.x = tilt.v = hop.x = hop.v = T = 0; blink = 2; look = [.15, .9]; drops = []; came = turnAt = -99; old = null; const k = key + C.top + C.d2 + away + under(); if (k !== shown){ shown = k; draw(); } going = false; return; }
   shown = ''; requestAnimationFrame(tick); const real = Math.max(0, t - last) / 1000; last = t; const busy = T - turnAt < 2.4 || T - came < 1 || Math.abs(hop.v) + Math.abs(tilt.v) > .3 || !still(lv, deep); if (!busy && (t - drawn < 30 || t - touched > 6e4)) return;
   const dt = busy ? Math.min(.034, real) : Math.min(.05, (t - drawn) / 1000); drawn = t; step(dt); draw(); }
 
 for (const e of ['resize', 'pointerdown']) addEventListener(e, wake, true); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); }); calm.addEventListener('change', wake); if (document.fonts) document.fonts.ready.then(wake);
-{ const eye = new MutationObserver(wake); eye.observe($('#ana'), { subtree:true, attributes:true, attributeFilter:['hidden', 'data-sayfa'] }); eye.observe($('#intro'), { attributes:true, attributeFilter:['hidden', 'class'] }); }
+{ const eye = new MutationObserver(wake); eye.observe($('#ana'), { subtree:true, attributes:true, attributeFilter:['hidden', 'data-sayfa'] }); eye.observe($('#perde'), { attributes:true, attributeFilter:['hidden'] }); eye.observe($('#intro'), { attributes:true, attributeFilter:['hidden', 'class'] }); }
 return { place, wake,
   // the colours of the page (Tema in ana.js). ad: the germ's own, light enough to be read in the dark liquid
   tint(c, tab){ const d = dark(); if (C && c.d0 === C.d0 && c.d2 === C.d2 && d === C.dark) return; let ad = c.d2; for (let t = .08; Tema.reads(ad, c.d0) < 4.5 && t < .6; t += .08) ad = blend(c.d2, '#ffffff', t); old = C; C = { ...c, ...coat(c, d), dark:d, ad }; from = tab ? tab[0] : home ? at.x + BW * s * .3 : W / 2; if (tab){ kx = from; hop.v += 6; } im = null; turnAt = T; wake(); },

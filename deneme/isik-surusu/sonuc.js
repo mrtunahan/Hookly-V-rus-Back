@@ -24,8 +24,8 @@ async function twice(){ const run = last; if (!await Kasa.reward('iki kat iksir'
 $('katla').onclick = twice;
 // a germ that is fully grown dances after a won round (its last step, YAS in veri.js); css moves it, and it stands still where nothing should move
 let dancer = false; function dance(spirit, out){ dancer = Prog.part(spirit, 'dans') > 0 && (out.duo ? out.place === 1 : out.place <= 3); $('dans').hidden = !dancer; if (dancer) $('dans').src = Home.file(spirit, Prog.skin(spirit)); }
-// on small screens the ranking can be pushed; what lies above it fades out
-const fade = $('rank').onscroll = () => $('rank').classList.toggle('kayan', $('rank').scrollTop > 3);
+// on small screens the ranking can be pushed; what lies above and below it fades out
+const fade = $('rank').onscroll = () => { const r = $('rank'); r.classList.toggle('kayan', r.scrollTop > 3); r.classList.toggle('devam', r.scrollTop + r.clientHeight < r.scrollHeight - 3); };
 // the substances that were won: one kind with its name, several kinds together
 function stuff(all){ const l = all.map((n, k) => [n, k]).filter(q => q[0]); if (!l.length) return ''; const c = MADDE[l[0][1]].renk; return `<li class="bulunan" role="listitem" aria-label="${l.map(([n, k]) => `${n} ${MADDE[k].name}`).join(', ')}" style="--m:${l.length > 1 ? '#e6dcff' : c[2]};--n:${l.length > 1 ? '#bda8fb' : c[1]}">${l.map(([n, k]) => `${Lab.sign(k)}+${n}`).join('&ensp;')}${l.length > 1 ? '' : ' ' + MADDE[l[0][1]].name}</li>`; }
 // how long somebody lasted in survival
