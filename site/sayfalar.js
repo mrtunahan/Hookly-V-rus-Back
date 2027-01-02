@@ -35,18 +35,22 @@ ${r(`<p>${h ? 'Oyun izleme aracı ve istatistik kullanmaz. Çerezi yalnızca gir
 <h2>Sitenin sunucusu</h2>
 <p>Sayfa açılırken tarayıcın, her sitede olduğu gibi, IP adresini ve tarayıcı türünü sitenin barındırıldığı sunucuya iletir. Barındırma şirketi bunları güvenlik için kısa süreli kayıtlarda tutabilir. Biz bu kayıtları oyuncuları tanımak ya da reklam için kullanmayız.</p>
 ${r(`<h2>Reklam ve satın alma</h2>
-<p>Bu sürümde reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`,
+<p>Sitedeki oyunda reklam ağı ve ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar sitede satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`,
 `<h2>Reklam</h2>
 <p>Oyundaki reklamları Google gösterir. Ödül veren reklam yalnızca sen “Reklam izle” gibi bir düğmeye basınca açılır. Turların arasında da kısa bir reklam çıkabilir.</p>
 <p>Bunun için oyun açılınca Google’ın reklam aracı yüklenir. Google o sırada IP adresini, tarayıcının ve cihazının türünü ve bu sitede olduğunu görür. Gösterilen reklamları saymak, aynı reklamı sık göstermemek ve sahte tıklamaları ayıklamak için tarayıcına çerez ya da benzeri bir kayıt koyabilir. Ayrıntısı Google’ın sayfasındadır: <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google iş ortağı sitelerde bilgiyi nasıl kullanır</a>.</p>
 <p>Google’dan yalnızca çocuklara uygun ve kişiselleştirilmemiş reklam isteriz. Adını, hesabını ve ilerlemeni Google’ın reklamlarına göndermeyiz.</p>
 <p>Avrupa Ekonomik Alanı’nda, Birleşik Krallık’ta ya da İsviçre’deysen reklamdan önce Google’ın izin penceresi çıkar.</p>
 <h2>Satın alma</h2>
-<p>Bu sürümde ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`)}
+<p>Sitedeki oyunda ödeme yoktur, para alınmaz. Mağazada “Yakında” yazanlar sitede satılmıyor. İleride eklenirse önce bu sayfa yenilenir.</p>`)}
 <h2>iPhone uygulamasındaki reklamlar</h2>
 <p>Germ Gang’in iPhone uygulamasında reklamları Google AdMob ve Unity Ads gösterir. Her reklam için ikisi teklif verir, seçimi Google yapar. Ödül veren reklam orada da yalnızca sen bir düğmeye basınca açılır, turların arasında kısa bir reklam çıkabilir.</p>
 <p>Uygulama açılınca ikisinin reklam aracı da çalışır. IP adresini, cihazının türünü ve ayarlarını, hangi uygulamada olduğunu ve reklamı izleyip izlemediğini ya da ona dokunup dokunmadığını görürler. Bunları reklam seçmek, gösterimleri saymak ve sahte tıklamaları ayıklamak için kullanırlar. Uygulama senden Apple’ın izleme iznini istemez, bu yüzden cihazının reklam kimliğini alamazlar.</p>
 <p>İkisinden de yalnızca çocuklara uygun ve kişiselleştirilmemiş reklam isteriz. Adını, hesabını ve ilerlemeni onlara göndermeyiz. Kendi kuralları: <a href="https://policies.google.com/technologies/ads?hl=tr">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>.</p>
+<h2>iPhone uygulamasında satın alma</h2>
+<p>Uygulamada iksir, sınırsız can, Premium, Sezon Kartı, Başlangıç paketi ve Reklamsız satın alınabilir. Oynamak için bir şey almak gerekmez. Ödemeyi Apple alır. Kart bilgini ve Apple hesabını görmeyiz. Bir çocuğun alımlarını Apple’ın Aile Paylaşımı ayarlarından onayına bağlayabilirsin.</p>
+<p>Alımları doğrulamak ve geri yükleyebilmek için RevenueCat’in hizmetini kullanırız. Uygulama açılınca, bir şey almasan da, RevenueCat’e bağlanır. RevenueCat sana rastgele bir numara verir, IP adresini, cihazının türünü, sistem sürümünü ve bölgeni görür. Bir şey alınca buna ürünün adı, fiyatı, tarihi ve Apple’ın işlem numarası eklenir. Oyuncu adını, Germ Gang hesabını ve ilerlemeni RevenueCat’e göndermeyiz. Kendi kuralları: <a href="https://www.revenuecat.com/privacy">RevenueCat</a>.</p>
+<p>Aldıkların ve işlem numaraları ilerlemende de yazar${h ? ', hesabına girdiysen hesabındaki kopyasında da' : ''}. RevenueCat’teki kaydının silinmesini istersen bize yaz.</p>
 <h2>Canlı maç</h2>
 <p>Gerçek oyuncularla oynamak isteğe bağlıdır ve hesap istemez. Bir canlı maça ya da odaya girince oyun, sen çıkana kadar Germ Gang’in kendi sunucusuna bağlanır ve şunları gönderir:</p>
 ${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir takma ad', 'Virüsün, rengi ve taktığın desenler', 'Mod, harita, maçtaki hareketlerin ve evrim seçimlerin', ...(h ? ['Arkadaş listeni açtıysan arkadaş kodun. Aynı maçtakiler maçtan sonra sana istek gönderebilsin diye oyunlarına iletilir'] : []))}
@@ -56,7 +60,7 @@ ${dizi('Profiline yazdığın oyuncu adı, yazmadıysan oyunun ürettiği bir ta
 <h2>Çocuklar</h2>
 <p>${h ? '16 yaşını doldurmamış olanlara hesap açılmaz. Oyunu hesapsız oynarlar, ilerlemeleri bize gelmez, aylık sıralamada yer almazlar ve arkadaş listesi açamazlar.' : 'Oyun kimseden kişisel bilgi istemez, çocuklardan da istemez.'} Canlı maçta oyuncular birbirinin oyuncu adını görür ama birbirine yazamaz. Çocuğun gerçek adının görünmesini istemiyorsan profilinden değiştir ya da boş bırak, o zaman takma ad görünür. Bir çocuğun bize e-postayla bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
 <h2>Bilgilerini silmek</h2>
-<p>Ayarlar’daki “Baştan başla” ilerlemeni siler${h ? ', girdiysen hesabındakini de' : ''}. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
+<p>Ayarlar’daki “Baştan başla” ilerlemeni siler${h ? ', girdiysen hesabındakini de' : ''}. Parayla aldıkların kalır. Her şeyi silmek için tarayıcının ayarlarından bu sitenin verilerini temizle. Bize yazdığın e-postaların silinmesini de isteyebilirsin.</p>
 <h2>Bize ulaş</h2>
 <p>{yayinci}Gizlilikle ilgili sorun ya da isteğin için: {iletisim}</p>
 ${r('<p class="not">Son güncelleme: {tarih}</p>', '<p class="not">Son güncelleme: {reklamTarih}</p>')}` },
@@ -90,18 +94,22 @@ ${r(`<p>${h ? 'The game uses no tracking and no analytics. It uses cookies only 
 <h2>The web server</h2>
 <p>As on any website, your browser sends its IP address and browser type to the server that hosts the page. The hosting company may keep these in short-term logs for security. We do not use them to identify players or for advertising.</p>
 ${r(`<h2>Ads and purchases</h2>
-<p>This version has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>`,
+<p>The game on this website has no ad network and no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale here. If this changes, this page will be updated first.</p>`,
 `<h2>Ads</h2>
 <p>The ads in the game are shown by Google. An ad that gives a reward opens only when you press a button such as “Reklam izle” (Watch an ad). A short ad may also appear between rounds.</p>
 <p>For this, Google’s ad script is loaded when the game opens. Google then sees your IP address, the type of your browser and device, and that you are on this site. It may store a cookie or a similar record in your browser to count the ads shown, to avoid repeating the same ad too often and to filter out fake clicks. Google explains the details here: <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites that use its services</a>.</p>
 <p>We ask Google only for ads that are suitable for children and not personalised. We do not send your name, your account or your progress to Google’s ads.</p>
 <p>If you are in the European Economic Area, the United Kingdom or Switzerland, Google asks for your consent before an ad is shown.</p>
 <h2>Purchases</h2>
-<p>This version has no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale yet. If this changes, this page will be updated first.</p>`)}
+<p>The game on this website has no payments, and no money is taken. Items marked “Yakında” (coming soon) in the shop are not on sale here. If this changes, this page will be updated first.</p>`)}
 <h2>Ads in the iPhone app</h2>
 <p>In the iPhone app of Germ Gang, ads are shown by Google AdMob and Unity Ads. Both bid for each ad and Google picks the winner. There, too, an ad that gives a reward opens only when you press a button, and a short ad may appear between rounds.</p>
 <p>The ad tools of both run when the app opens. They see your IP address, the type and settings of your device, which app you are in, and whether you watched or tapped an ad. They use this to choose ads, to count the ads shown and to filter out fake clicks. The app does not ask for Apple’s tracking permission, so they cannot get the advertising identifier of your device.</p>
 <p>We ask both only for ads that are suitable for children and not personalised. We do not send them your name, your account or your progress. Their own rules: <a href="https://policies.google.com/technologies/ads?hl=en">Google</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity</a>.</p>
+<h2>Purchases in the iPhone app</h2>
+<p>In the app you can buy elixir, unlimited lives, Premium, the Season Card, the starter pack and the ad-free option. You never have to buy anything to play. Apple takes the payment. We do not see your card details or your Apple account. You can make a child’s purchases depend on your approval in Apple’s Family Sharing settings.</p>
+<p>To verify purchases and to be able to restore them, we use the service of RevenueCat. The app connects to RevenueCat when it opens, even if you buy nothing. RevenueCat gives you a random number and sees your IP address, the type of your device, its system version and your region. When you buy something, the name of the product, its price, the date and Apple’s transaction number are added. We do not send your player name, your Germ Gang account or your progress to RevenueCat. Its own rules: <a href="https://www.revenuecat.com/privacy">RevenueCat</a>.</p>
+<p>What you bought and the transaction numbers are also written in your progress${h ? ', and in the copy in your account if you are signed in' : ''}. If you want your record at RevenueCat to be deleted, write to us.</p>
 <h2>Live rounds</h2>
 <p>Playing with real players is optional and needs no account. When you enter a live round or a room, the game connects to Germ Gang’s own server until you leave, and sends:</p>
 ${dizi('The player name you typed in your profile, or a nickname made up by the game if you typed none', 'Your germ, its colour and the patterns it wears', 'Mode, map, your moves and the evolutions you choose', ...(h ? ['If you opened your friends list, your friend code. It is passed on to the games of the others in the round, so that they can send you a request afterwards'] : []))}
@@ -111,7 +119,7 @@ ${dizi('The player name you typed in your profile, or a nickname made up by the 
 <h2>Children</h2>
 <p>${h ? 'Players under 16 cannot open an account. They play without one, their progress does not reach us, they are not in the monthly ranking and they have no friends list.' : 'The game asks no one for personal information, and that includes children.'} In live rounds players see each other’s player name but cannot write to each other. If you do not want a child’s real name to be seen, change it in the profile or leave it empty, and a made-up nickname is shown instead. If you think a child has sent us information by email, write to us and we will delete it.</p>
 <h2>Deleting your data</h2>
-<p>“Baştan başla” (Start over) in the settings deletes your progress${h ? ', also in your account if you are signed in' : ''}. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
+<p>“Baştan başla” (Start over) in the settings deletes your progress${h ? ', also in your account if you are signed in' : ''}. What you paid for stays. To delete everything, clear this site’s data in your browser settings. You can also ask us to delete emails you sent us.</p>
 <h2>Contact</h2>
 <p>{yayinci}For privacy questions or requests: {iletisim}</p>
 ${r('<p class="not">Last updated: {tarih}</p>', '<p class="not">Last updated: {reklamTarih}</p>')}` },
@@ -149,7 +157,9 @@ ${r('<p class="not">Last updated: {tarih}</p>', '<p class="not">Last updated: {r
 <p>Ok tuşları ya da WASD ile yürü. Boşluk gücünü kullanır, E sürüyü böler, 1, 2 ve 3 evrim seçer, M haritayı kapatır, P duraklatır.</p>
 ${r('', `<h2>Reklam gelmiyor</h2>
 <p>Google’da her an gösterilecek reklam olmayabilir, biraz sonra yeniden dene. Reklam engelleyici kullanıyorsan reklam ve ödülü gelmez. Uygunsuz bir reklam görürsen bize yaz.</p>`)}<h2>Satın alma ve reklam</h2>
-<p>Bu sürümde para alınmaz. Mağazada “Yakında” yazanlar henüz satılmıyor.</p>` },
+<p>Sitedeki oyunda para alınmaz. Mağazada “Yakında” yazanlar sitede satılmıyor.</p>
+<p>iPhone uygulamasında ödemeyi Apple alır. Telefon değiştirdiysen ya da aldığın görünmüyorsa Ayarlar’daki “Satın alımları geri yükle”ye bas: Reklamsız, Başlangıç paketi, süren Premium ve sınırsız can ile bu ayın Sezon Kartı geri gelir. Harcadığın iksir geri gelmez.</p>
+<p>Paranı geri istemek için Apple’ın <a href="https://reportaproblem.apple.com">sorun bildirme sayfasını</a> kullan. İadeye Apple karar verir.</p>` },
 
   support:{ dil:'en', es:'destek', renk:'lumen', resim:'lumen', baslik:'Support', tanim:'Common questions about Germ Gang and how to reach us.', govde:`
 <p class="kisa">If your question is not answered below, write to us. Tell us your phone model, your browser and what happened, and we can find it faster.</p>
@@ -185,7 +195,9 @@ ${r('', `<h2>Reklam gelmiyor</h2>
 <p>Move with the arrow keys or WASD. Space uses your power, E splits the swarm, 1, 2 and 3 choose an evolution, M closes the map, P pauses.</p>
 ${r('', `<h2>No ad appears</h2>
 <p>Google does not have an ad to show at every moment; try again a little later. With an ad blocker neither the ad nor its reward appears. If you see an ad that is not suitable, write to us.</p>`)}<h2>Purchases and ads</h2>
-<p>No money is taken in this version. Items marked “Yakında” (coming soon) are not on sale yet.</p>` },
+<p>No money is taken in the game on this website. Items marked “Yakında” (coming soon) are not on sale here.</p>
+<p>In the iPhone app, Apple takes the payment. If you changed phones or something you bought is missing, press “Satın alımları geri yükle” (Restore purchases) in the settings: the ad-free option, the starter pack, Premium and unlimited lives that are still running, and this month’s Season Card come back. Elixir you have spent does not.</p>
+<p>To ask for your money back, use Apple’s <a href="https://reportaproblem.apple.com">report a problem page</a>. Apple decides on refunds.</p>` },
 
   // the page the stores ask for: deleting the account without opening the game. hesap-sil.js fills #silme
   ...(h && { 'hesap-sil':{ dil:'tr', es:'delete-account', renk:'puf', resim:'puf', betik:'hesap-sil.js', baslik:'Hesabını sil', tanim:'Germ Gang hesabını ve orada saklanan ilerlemeni sil.', govde:`
@@ -196,6 +208,7 @@ ${dizi('Google ya da Apple hesabının numarasından üretilmiş kod', 'Hesabın
 <p>Hepsi hemen silinir. Apple ile girdiysen Apple’daki izin de kaldırılır.</p>
 <h2>Neler kalır?</h2>
 <p>Cihazındaki oyun kalır. Onu da silmek için Ayarlar’daki “Baştan başla”ya bas ya da tarayıcının ayarlarından bu sitenin verilerini temizle.</p>
+<p>iPhone uygulamasında bir şey aldıysan Apple’daki ve RevenueCat’teki satın alma kaydı da kalır. RevenueCat’tekinin silinmesini istersen bize yaz.</p>
 <h2>Oyunun içinden silmek</h2>
 <p>Ana ekranda sol üstteki resmine, “Hesabın”a, sonra “Hesabı sil”e bas.</p>
 <h2>Olmuyorsa</h2>
@@ -209,6 +222,7 @@ ${dizi('The code made from the number of your Google or Apple account', 'The pro
 <p>Everything is deleted at once. If you signed in with Apple, the permission at Apple is withdrawn too.</p>
 <h2>What stays?</h2>
 <p>The game on your device stays. To delete that too, press “Baştan başla” (Start over) in the settings or clear this site’s data in your browser settings.</p>
+<p>If you bought something in the iPhone app, the purchase records at Apple and RevenueCat stay as well. If you want the one at RevenueCat to be deleted, write to us.</p>
 <h2>Deleting from inside the game</h2>
 <p>Tap your picture at the top left of the first screen, press “Hesabın” (Your account), then “Hesabı sil” (Delete account).</p>
 <h2>If it does not work</h2>
