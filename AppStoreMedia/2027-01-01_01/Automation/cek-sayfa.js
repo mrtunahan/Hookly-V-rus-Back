@@ -1,0 +1,6 @@
+// A page of the app. node cek-sayfa.js <folder> <screen> <width>x<height>@<d> [name]   The page is opened by touching what a player touches; the jars hold the sample of ekranlar.js, which lives in this browser only.
+'use strict';
+const fs = require('fs'), path = require('path'), S = require('./sahne.js'), { PAGES } = require('./ekranlar.js');
+(async () => { const [out, name, size, as = name] = process.argv.slice(2), [w, h, d] = size.split(/[x@]/).map(Number), k = PAGES[name], s = await S.stage(S.build(), { w, h, d, seed:3, css:S.INSET }), p = s.p; await S.newcomer(p);
+  await p.evaluate(k => { Object.assign(Prog.s, k.sample); }, k); for (const t of k.touch){ await p.waitForSelector(t, { state:'visible' }); await p.click(t); await p.waitForTimeout(900); } await p.evaluate(() => { __saat.hold(); for (let i = 0; i < 10; i++) __saat.step(1000 / 30); }); if (k.press) await p.evaluate(t => { const b = document.querySelector(t); if (!b || b.disabled) throw Error('Basılamadı: ' + t); b.click(); }, k.press); await p.evaluate(n => { for (let i = 0; i < n; i++) __saat.step(1000 / 30); }, k.steps || 60);
+  const shot = await S.camera(p); fs.writeFileSync(path.join(out, as + '.png'), await shot()); console.log(name, s.errors); await s.close(); process.exit(0); })().catch(e => { console.error(e); process.exit(1); });

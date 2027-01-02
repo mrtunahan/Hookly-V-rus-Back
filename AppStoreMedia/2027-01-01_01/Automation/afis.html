@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><style>{{YAZI}}
+*{box-sizing:border-box;margin:0}
+html,body{width:100vw;height:100vh;overflow:hidden;background:{{ZEMIN}};font-family:Fredoka}
+/* the liquid from above, with the drops of the app's pages */
+.akan{position:absolute;inset:0 0 auto;height:19.5vh;background:{{DAMLA}}}
+.akan::after{content:"";position:absolute;left:0;top:calc(100% - 2px);width:100%;height:10.3vw;background:{{DAMLA}};-webkit-mask:{{DALGA}} 0 100%/100% auto no-repeat;transform:scaleY(-1)}
+h1{position:absolute;left:5vw;right:5vw;top:3.1vh;height:11.4vh;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:9.4vw;line-height:1.04;letter-spacing:-.005em;color:{{METIN}}}
+h1 span{text-wrap:balance}
+.ekran{position:absolute;left:50%;top:15.9vh;width:82.6vw;height:82.6vh;transform:translateX(-50%);border-radius:9.6vw;overflow:hidden;box-shadow:0 0 0 1vw {{KENAR}}}
+.ekran img{display:block;width:100%;height:100%}
+</style><body><div class="akan"></div><h1><span>{{BASLIK}}</span></h1><div class="ekran"><img alt="" src="{{RESIM}}"></div></body></html>
